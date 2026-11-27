@@ -3,5 +3,5 @@
 Documentos de las cuentas de Meta de BetPro (Honduras) y Astrobet (Ecuador). Abrir `index.html` o servir la carpeta con `python3 -m http.server`.
 
 - `betpro/`: diagnóstico de la cuenta de Meta, informe de implementación (oct 2026) guía de medición del primer depósito (nov 2026), informe de contenido (nov 2026), evolución de la cuenta y del CPA (nov 2026) y cuadro de materiales de noviembre (xlsx).
-- `astrobet/`: análisis de la cuenta de Meta (ene a sep 2026) e informe creativo (ene a oct 2026).
+- `astrobet/`: análisis de la cuenta de Meta, informe creativo, estrategia del registro al depósito y diagnóstico de pauta y plan de segmentación (nov 2026).
 - `assets/`: sistema de diseño compartido.
