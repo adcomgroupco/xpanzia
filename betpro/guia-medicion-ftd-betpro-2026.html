@@ -1,79 +1,233 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Guía para el equipo técnico de BetPro Honduras: cómo enviar a Meta el primer depósito de cada usuario con la API de Conversiones." />
-  <meta name="robots" content="noindex, nofollow" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guía para el equipo técnico de BetPro Honduras: cómo enviar a Meta el primer depósito de cada usuario con la API de Conversiones.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F7F6F2">
   <title>BetPro - Guía para medir el primer depósito</title>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="../assets/css/adcom.css">
+  <link rel="stylesheet" href="../assets/ds/fonts.css">
+  <link rel="stylesheet" href="../assets/css/adcom-v2.css?v=20261130">
   <style>
-    .app-content .head h2{max-width:28ch;font-size:clamp(1.55rem,3vw,2.4rem);line-height:1.12}
-    .ab-kick{margin:0 0 14px;font-size:var(--fs-min);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-fg)}
-    .app-main,.app-content,.grupo{min-width:0;max-width:100%}
-    .grupo p,.grupo li{max-width:var(--measure)}
-    .grupo .duo,.grupo .panel,.grupo .table-scroll,.grupo .bloque-aviso,.grupo pre,.grupo .rules,.grupo .tira-cifras{margin-top:var(--s-5)}
-    .grupo .duo .panel{margin-top:0}
-    .grupo ul,.grupo ol{padding-left:1.2em;color:var(--fg-secondary)}
-    .grupo li{margin-bottom:.4em}
-    .ab-sub{margin:var(--s-6) 0 var(--s-3);font-size:1.3rem}
-    .table-scroll{max-width:100%;overflow-x:auto}
-    .gt{width:100%;border-collapse:collapse;font-size:.92rem}
-    .gt th,.gt td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}
-    .gt thead th{font-size:var(--fs-min);font-weight:700;color:var(--fg-muted)}
-    .gt td{color:var(--fg-secondary)}
-    .gt code,.grupo p code,.grupo li code{font-family:var(--fuente-mono);font-size:.86em;background:var(--sunken);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
-    .gt-wide{min-width:760px}
-    pre.codigo{background:var(--sunken);border:1px solid var(--rule);border-radius:var(--radius);padding:16px;overflow-x:auto;max-width:100%;font-family:var(--fuente-mono);font-size:.82rem;line-height:1.55;color:var(--fg)}
-    .conf{display:inline-block;font-size:var(--fs-min);font-weight:700;padding:1px 8px;border-radius:99px;border:1px solid var(--rule-strong);color:var(--fg-muted);white-space:nowrap}
-    .linea{list-style:none;padding:0!important;margin:var(--s-5) 0 0;display:grid;gap:12px}
-    .linea li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;max-width:none;padding:12px 14px;background:var(--raised);border:1px solid var(--rule);border-radius:var(--radius);margin:0}
-    .linea b{color:var(--fg)}
-    .checks{list-style:none;padding:0!important;display:grid;gap:10px}
-    .checks li{display:flex;gap:12px;align-items:flex-start;max-width:none;margin:0}
-    .checks input{margin-top:.35em;width:18px;height:18px;flex:none}
-    details.faq{background:var(--raised);border:1px solid var(--rule);border-radius:var(--radius);margin-bottom:8px}
-    details.faq summary{cursor:pointer;padding:14px 16px;font-weight:700}
-    details.faq summary:focus-visible{outline:2px solid var(--fg);outline-offset:-2px}
-    details.faq p{margin:0;padding:0 16px 14px;color:var(--fg-secondary);max-width:none}
-    @media (max-width:760px){.linea li{grid-template-columns:1fr;gap:4px}}
-  
-.ct-note{font-size:.84rem;color:var(--fg-muted);margin:10px 0 0}
-.grupo .figure{margin-top:var(--s-5)}
-</style>
-  <script defer src="../assets/js/adcom.js"></script>
+    /* Solo lo que el kit no trae, con prefijo gm-: tokens del sistema, ningún valor suelto. */
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-padding-top:var(--nav-height)}
+    body{margin:0;background:var(--washi);color:var(--sumi)}
+    .ad-nav__links a:hover{color:var(--sumi)}
+    main p{margin:0}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--crema);padding:1px 4px;border-radius:var(--radius-input);overflow-wrap:anywhere}
+    .ad-sec--papel code{background:var(--washi)}
+    .ad-tabla tbody th{font-weight:500}
+    .ad-tabla td{color:var(--tinta-secundaria)}
+    .ad-tabla :is(td,th) code{background:var(--crema)}
+    .gm-solo{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+    .gm-lead-largo{max-width:62ch}
+    .gm-flujo>*+*{margin-block-start:var(--space-4)}
+    .gm-sub{margin:var(--space-12) 0 var(--space-4);font-size:clamp(22px,2.4vw,28px);line-height:1.2;letter-spacing:-.02em}
+
+    /* encabezado: en móvil los enlaces corren en una sola línea y el encabezado no se fija */
+    @media (max-width:760px){
+      .ad-nav{position:static}
+      .gm-links{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:var(--space-6)}
+      .gm-links a{white-space:nowrap}
+    }
+
+    /* 01 · qué ve Meta hoy y con el envío, bajo las cuatro etapas del recorrido */
+    .ad-paso :is(h3,h4){margin-block-end:0}
+    .gm-pasos{margin-block-start:var(--space-12)}
+    .ad-sec--papel .gm-pasos .ad-paso:not(:last-child) .ad-n{background:var(--papel)}
+    .gm-ve{display:grid;gap:var(--space-4) var(--space-6);margin-block-start:var(--space-10)}
+    .gm-ve__k{grid-column:1/-1;margin-block-start:var(--space-2);font-size:14px;color:var(--tinta-suave)}
+    .gm-ve__c{display:flex;flex-direction:column;gap:4px;padding:var(--space-4) var(--space-6);background:var(--papel);border:1px solid var(--sumi);border-radius:var(--radius-card)}
+    .gm-ve__c b{font-family:var(--font-display);font-size:17px;font-weight:500}
+    .gm-ve__c span{font-size:15px;color:var(--tinta-secundaria)}
+    .gm-ve__c--no{border-style:dashed}
+    .gm-ve__c--si{background:var(--sumi);color:var(--sobre-oscuro-100)}
+    .gm-ve__c--si span{color:var(--sobre-oscuro-200)}
+    @media (min-width:861px){
+      .gm-ve{grid-template-columns:repeat(4,minmax(0,1fr))}
+      .gm-ve__c--3{grid-column:span 3}
+    }
+    .gm-decision{margin-block-start:var(--space-12)}
+    .gm-decision p+p{margin-block-start:var(--space-2)}
+    .gm-decision .ad-aviso__k{margin:0 0 var(--space-2);font-family:var(--font-display);font-size:19px;font-weight:500;color:var(--sumi)}
+
+    /* 02 · carriles: quién hace cada parte */
+    .gm-carriles{display:flex;flex-direction:column;gap:var(--space-12)}
+    .gm-carril{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:var(--space-8) var(--space-8);align-items:start;padding-block-start:var(--space-6);border-top:1px solid var(--piedra)}
+    .gm-carril--propio{border-top:2px solid var(--sumi)}
+    .gm-carril__t{margin:0;font-size:19px;line-height:1.25;letter-spacing:-.01em}
+    .gm-carril .ad-pasos{grid-template-columns:repeat(4,minmax(0,1fr));margin-block-start:var(--space-4)}
+    .gm-carril .ad-paso{padding-block-end:var(--space-2)}
+    .gm-carril .ad-paso h4{margin:var(--space-2) 0 0;font-size:19px;line-height:1.2}
+    .gm-carril .ad-paso:not(.is-on) .ad-n{background:var(--washi);border-color:var(--sumi);color:var(--sumi)}
+    .gm-mono{margin-block-start:auto!important;padding-block-start:var(--space-2);border-top:1px solid var(--piedra)}
+    .gm-mono code{background:transparent;padding:0;font-size:13px;color:var(--tinta-suave)}
+    @media (max-width:1000px){
+      .gm-carril{grid-template-columns:minmax(0,1fr);gap:var(--space-2)}
+      .gm-carril .ad-pasos{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media (max-width:560px){.gm-carril .ad-pasos{grid-template-columns:minmax(0,1fr)}}
+
+    /* 03 · campos y ejemplo */
+    .gm-ancha table{min-width:760px}
+    .gm-ancha{margin-block-start:var(--space-4)}
+    .gm-par{margin-block-start:var(--space-8)}
+    .gm-par .ad-lectura__k{font-family:var(--font-display);font-size:19px;font-weight:500;color:var(--sumi)}
+    .gm-par .ad-lectura p+p{margin-block-start:var(--space-2)}
+    .gm-codigo{margin:var(--space-8) 0 0;padding:var(--space-4);background:var(--crema);border:1px solid var(--piedra);border-radius:var(--radius-card);overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--sumi)}
+    .gm-codigo code{background:transparent;padding:0;font-size:inherit;overflow-wrap:normal}
+    .gm-nota{margin-block-start:var(--space-4);font-size:14px;color:var(--tinta-suave)}
+
+    .gm-clave th{width:220px}
+    @media (max-width:640px){
+      .gm-clave tr{display:block;padding-block:var(--space-2);border-bottom:1px solid var(--piedra)}
+      .gm-clave tbody tr:last-child{border-bottom:0}
+      .gm-clave :is(th,td){display:block;width:auto;border:0;padding:4px var(--space-4)}
+    }
+
+    /* 04 · criterios de aceptación */
+    .gm-lista{margin:0;padding:0;list-style:none;border-top:1px solid var(--piedra)}
+    .gm-lista li{position:relative;padding:var(--space-4) 0 var(--space-4) var(--space-8);border-bottom:1px solid var(--piedra);color:var(--tinta-secundaria)}
+    .gm-lista li::before{content:"";position:absolute;left:0;top:calc(var(--space-4) + .45em);width:12px;height:12px;border:1.5px solid var(--sumi);border-radius:var(--radius-circle)}
+
+    /* 06 · lo que hay que confirmar, sobre fondo oscuro */
+    .ad-sec--oscuro :focus-visible{outline-color:var(--sobre-oscuro-100)}
+    .ad-sec--oscuro code{background:transparent;border:1px solid var(--tinta-secundaria);color:var(--sobre-oscuro-100)}
+    .gm-checks{margin:0;padding:0;list-style:none;border-top:1px solid var(--tinta-secundaria)}
+    .gm-checks li{display:flex;gap:var(--space-4);align-items:flex-start;padding:var(--space-2) 0;border-bottom:1px solid var(--tinta-secundaria)}
+    .gm-checks input{flex:none;width:24px;height:24px;margin:10px 0 0;accent-color:var(--lima)}
+    .gm-checks label{flex:1;min-height:var(--target-min);padding-block:10px;color:var(--sobre-oscuro-100);cursor:pointer}
+    .gm-ficha{margin-block-start:var(--space-12);text-align:left}
+    .ad-foot__in a{color:var(--tinta-suave)}
+  </style>
+  <link rel="icon" type="image/png" href="../assets/favicon-adcom.png">
+  <link rel="apple-touch-icon" href="../assets/ds/logos/apple-touch-icon.png">
 </head>
-<body class="con-shell">
-  <a class="skip-link" href="#contenido">Ir al contenido</a>
-  <nav class="app-sidebar"><div class="app-sidebar-top"><a class="app-sidebar-brand" href="../index.html"><i></i>Adcom</a>
-<div class="app-sidebar-client"><span class="app-sidebar-client-label">Cliente</span><strong class="app-sidebar-client-name">BetPro Honduras</strong><span class="app-sidebar-client-period">Propuesta, nov 2026</span></div></div>
-<div class="app-sidebar-nav"><span class="app-sidebar-nav-title">Contenido</span><a href='#pedimos'><b></b>Qué pedimos<small>01</small></a><a href='#viaja'><b></b>Cómo viaja el dato<small>02</small></a><a href='#enviar'><b></b>Qué enviar<small>03</small></a><a href='#prueba'><b></b>Prueba y aceptación<small>04</small></a><a href='#reglas'><b></b>Reglas rápidas<small>05</small></a><a href='#confirmar'><b></b>Qué confirmar<small>06</small></a></div><div class="app-sidebar-foot">Preparado por Adcom para BetPro</div></nav>
-<div class="app-main"><div class="app-topbar"><span class="app-topbar-crumb">Medición del primer depósito</span><span class="app-topbar-section">Meta Ads</span></div>
-<main class="app-content wrap" id="contenido">
-<header class="opening"><h1>Medir el <em>primer depósito</em> en Meta</h1>
-<p class="lede">Qué debe enviar el servidor de BetPro a Meta con la API de Conversiones, y qué hace cada parte para que las campañas aprendan a buscar clientes nuevos.</p></header><hr class="divider">
+<body>
+<a class="skip-link" href="#contenido">Ir al contenido</a>
 
-<section class="grupo" id="pedimos"><div class="head"><p class="ab-kick">01 · Qué pedimos</p><h2>Que Meta vea el primer depósito</h2>
-<p class="lede">El píxel envía <code>Purchase</code> en cada depósito (cerca de 8.700 en dos semanas) y casi no dispara el registro (36). Meta no sabe cuál es el primero, y la campaña de depósito termina buscando a quien deposita seguido. Pedimos un evento por usuario, enviado desde su servidor.</p></div>
-<figure class="figure"><div class="table-scroll" style="width:0;min-width:100%"><svg viewBox="0 0 1040 330" width="1040" role="img" aria-labelledby="rec-t rec-d" style="width:100%;min-width:720px;height:auto"><title id="rec-t">El recorrido de un jugador y qué parte ve Meta</title><desc id="rec-d">Cuatro etapas: ve el anuncio, hace clic, se registra y hace su primer depósito. Hoy Meta ve las tres primeras y recibe cada depósito sin distinguir el primero. Con el envío del servidor sigue viendo lo mismo y además recibe el primer depósito.</desc><line x1="150" y1="34" x2="370" y2="34" stroke="var(--rule-strong)" stroke-width="1.5"/><circle cx="130" cy="34" r="18" fill="var(--ground)" stroke="var(--ink)" stroke-width="1.5"/><text x="130" y="39" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">1</text><text x="130" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">Ve el anuncio</text><text x="130" y="104" text-anchor="middle" font-size="13" fill="var(--fg-secondary)">en Facebook o Instagram</text><line x1="410" y1="34" x2="630" y2="34" stroke="var(--rule-strong)" stroke-width="1.5"/><circle cx="390" cy="34" r="18" fill="var(--ground)" stroke="var(--ink)" stroke-width="1.5"/><text x="390" y="39" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">2</text><text x="390" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">Hace clic</text><text x="390" y="104" text-anchor="middle" font-size="13" fill="var(--fg-secondary)">y llega al sitio</text><line x1="670" y1="34" x2="890" y2="34" stroke="var(--rule-strong)" stroke-width="1.5"/><circle cx="650" cy="34" r="18" fill="var(--ground)" stroke="var(--ink)" stroke-width="1.5"/><text x="650" y="39" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">3</text><text x="650" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">Se registra</text><text x="650" y="104" text-anchor="middle" font-size="13" fill="var(--fg-secondary)">y crea su cuenta</text><circle cx="910" cy="34" r="18" fill="var(--ground)" stroke="var(--ink)" stroke-width="1.5"/><text x="910" y="39" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">4</text><text x="910" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">Primer depósito</text><text x="910" y="104" text-anchor="middle" font-size="13" fill="var(--fg-secondary)">el paso que genera valor</text><text x="10" y="150" font-size="13" font-weight="700" fill="var(--fg-secondary)">Hoy, lo que Meta alcanza a ver</text><rect x="10" y="160" width="770" height="54" rx="2" fill="var(--sunken)" stroke="var(--ink)" stroke-width="1"/><text x="395" y="183" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">Lo ve</text><text x="395" y="201" text-anchor="middle" font-size="12.5" fill="var(--ink)">el píxel: visitas, registros y cada depósito como «compra»</text><rect x="790" y="160" width="240" height="54" rx="2" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="910" y="183" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">No distingue</text><text x="910" y="201" text-anchor="middle" font-size="12.5" fill="var(--ink)">cuál depósito es el primero</text><text x="10" y="248" font-size="13" font-weight="700" fill="var(--fg-secondary)">Con este envío</text><rect x="10" y="258" width="770" height="54" rx="2" fill="var(--sunken)" stroke="var(--ink)" stroke-width="1"/><text x="395" y="281" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">Lo siguen viendo igual</text><text x="395" y="299" text-anchor="middle" font-size="12.5" fill="var(--ink)">el píxel no se toca</text><rect x="790" y="258" width="240" height="54" rx="2" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><text x="910" y="281" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">Ahora lo ve</text><text x="910" y="299" text-anchor="middle" font-size="12.5" fill="var(--ink)">su servidor se lo avisa</text></svg></div></figure>
-<div class="bloque-aviso"><h4>Decisión a confirmar con Adcom: el nombre del evento</h4>
-<p><b>Proponemos un evento propio, <code>FirstDeposit</code></b>, para no mezclarlo con el <code>Purchase</code> que el píxel ya envía en cada depósito. La alternativa es <code>Purchase</code> con una marca de primer depósito; no la recomendamos.</p>
-<p>Para usarlo como objetivo de una campaña, Meta permite crear una conversión personalizada sobre el evento. <span class="conf">A confirmar en la prueba</span> con eventos enviados desde el servidor.</p></div></section>
+<header class="ad-nav">
+  <nav class="ad-nav__in" aria-label="Secciones de la guía">
+    <a class="ad-marca" href="../index.html"><img src="../assets/logos/adcom-wordmark.png" alt="Adcom" width="96" height="22"><i>BetPro · medición del primer depósito</i></a>
+    <div class="ad-nav__links gm-links"><a href="#pedimos">Qué pedimos</a><a href="#viaja">Cómo viaja el dato</a><a href="#enviar">Qué enviar</a><a href="#prueba">Prueba y aceptación</a><a href="#reglas">Reglas rápidas</a><a href="#confirmar">Qué confirmar</a></div>
+  </nav>
+</header>
 
-<section class="grupo" id="viaja"><div class="head"><p class="ab-kick">02 · Cómo viaja el dato</p><h2>Quién hace cada parte</h2></div>
-<figure class="figure"><div class="table-scroll" style="width:0;min-width:100%"><svg viewBox="0 0 1040 626" width="1040" role="img" aria-labelledby="car-t car-d" style="width:100%;min-width:720px;height:auto"><title id="car-t">Cómo viaja el dato de primer depósito, por responsable</title><desc id="car-d">Tres carriles. Adcom entrega el acceso y el código de prueba. En el carril de BetPro: el clic trae un código, el registro lo guarda, el primer depósito se marca una sola vez y el servidor envía el evento. En el carril de Meta: recibe y deduplica, atribuye al anuncio y la campaña aprende.</desc><defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker></defs><rect x="1" y="16" width="1038" height="170" rx="2" fill="var(--sunken)" fill-opacity="0.25" stroke="var(--rule-strong)" stroke-width="1"/><text x="14" y="40" text-anchor="start" font-size="13" font-weight="700" fill="var(--fg-secondary)">Adcom: habilita el envío</text><rect x="1" y="226" width="1038" height="170" rx="2" fill="var(--sunken)" fill-opacity="0.5" stroke="var(--ink)" stroke-width="2"/><text x="14" y="250" text-anchor="start" font-size="13" font-weight="700" fill="var(--fg-secondary)">BetPro: el dato nace aquí</text><rect x="1" y="436" width="1038" height="170" rx="2" fill="var(--sunken)" fill-opacity="0.25" stroke="var(--rule-strong)" stroke-width="1"/><text x="14" y="460" text-anchor="start" font-size="13" font-weight="700" fill="var(--fg-secondary)">Meta: lo recibe y aprende</text><rect x="550" y="56" width="210" height="112" rx="2" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><text x="655" y="83" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">A. Entrega el acceso</text><text x="655" y="104" text-anchor="middle" font-size="12.5" fill="var(--ink)">ID del conjunto de datos</text><text x="655" y="120" text-anchor="middle" font-size="12.5" fill="var(--ink)">y token, canal seguro</text><line x1="562" y1="136" x2="748" y2="136" stroke="var(--rule)" stroke-width="1" stroke-opacity=".45"/><text x="655" y="155" text-anchor="middle" font-size="11" font-family="var(--fuente-mono)" fill="var(--ink)">no va por correo</text><rect x="820" y="56" width="210" height="112" rx="2" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><text x="925" y="83" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">B. Entrega la prueba</text><text x="925" y="104" text-anchor="middle" font-size="12.5" fill="var(--ink)">Código de prueba y</text><text x="925" y="120" text-anchor="middle" font-size="12.5" fill="var(--ink)">lista de aceptación</text><line x1="832" y1="136" x2="1018" y2="136" stroke="var(--rule)" stroke-width="1" stroke-opacity=".45"/><text x="925" y="155" text-anchor="middle" font-size="11" font-family="var(--fuente-mono)" fill="var(--ink)">test_event_code</text><line x1="760" y1="112" x2="820" y2="112" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#punta)"/><rect x="10" y="266" width="210" height="112" rx="2" fill="var(--ground)" stroke="var(--ink)" stroke-width="1"/><text x="115" y="293" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">1. El clic</text><text x="115" y="314" text-anchor="middle" font-size="12.5" fill="var(--ink)">El enlace del anuncio</text><text x="115" y="330" text-anchor="middle" font-size="12.5" fill="var(--ink)">trae un código</text><line x1="22" y1="346" x2="208" y2="346" stroke="var(--rule)" stroke-width="1" stroke-opacity=".45"/><text x="115" y="365" text-anchor="middle" font-size="11" font-family="var(--fuente-mono)" fill="var(--ink)">fbclid → _fbc · _fbp</text><rect x="280" y="266" width="210" height="112" rx="2" fill="var(--ground)" stroke="var(--ink)" stroke-width="1"/><text x="385" y="293" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">2. El registro</text><text x="385" y="314" text-anchor="middle" font-size="12.5" fill="var(--ink)">Se guardan el código, IP</text><text x="385" y="330" text-anchor="middle" font-size="12.5" fill="var(--ink)">y navegador con el usuario</text><line x1="292" y1="346" x2="478" y2="346" stroke="var(--rule)" stroke-width="1" stroke-opacity=".45"/><text x="385" y="365" text-anchor="middle" font-size="11" font-family="var(--fuente-mono)" fill="var(--ink)">fbc · fbp · ip · agente</text><rect x="550" y="266" width="210" height="112" rx="2" fill="var(--ground)" stroke="var(--ink)" stroke-width="1"/><text x="655" y="293" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">3. El primer depósito</text><text x="655" y="314" text-anchor="middle" font-size="12.5" fill="var(--ink)">Se marca una sola vez</text><text x="655" y="330" text-anchor="middle" font-size="12.5" fill="var(--ink)">por usuario, ya acreditado</text><line x1="562" y1="346" x2="748" y2="346" stroke="var(--rule)" stroke-width="1" stroke-opacity=".45"/><text x="655" y="365" text-anchor="middle" font-size="11" font-family="var(--fuente-mono)" fill="var(--ink)">ftd_enviado = true</text><rect x="820" y="266" width="210" height="112" rx="2" fill="var(--ground)" stroke="var(--ink)" stroke-width="1"/><text x="925" y="293" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">4. El envío</text><text x="925" y="314" text-anchor="middle" font-size="12.5" fill="var(--ink)">Su servidor envía el</text><text x="925" y="330" text-anchor="middle" font-size="12.5" fill="var(--ink)">evento a Meta</text><line x1="832" y1="346" x2="1018" y2="346" stroke="var(--rule)" stroke-width="1" stroke-opacity=".45"/><text x="925" y="365" text-anchor="middle" font-size="11" font-family="var(--fuente-mono)" fill="var(--ink)">POST /{dataset}/events</text><line x1="220" y1="322" x2="280" y2="322" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#punta)"/><line x1="490" y1="322" x2="550" y2="322" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#punta)"/><line x1="760" y1="322" x2="820" y2="322" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#punta)"/><line x1="925" y1="168" x2="925" y2="266" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#punta)"/><rect x="820" y="476" width="210" height="112" rx="2" fill="var(--ground)" stroke="var(--ink)" stroke-width="1"/><text x="925" y="503" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">5. Recibe y suma</text><text x="925" y="524" text-anchor="middle" font-size="12.5" fill="var(--ink)">Deduplica por</text><text x="925" y="540" text-anchor="middle" font-size="12.5" fill="var(--ink)">nombre + event_id</text><line x1="832" y1="556" x2="1018" y2="556" stroke="var(--rule)" stroke-width="1" stroke-opacity=".45"/><text x="925" y="575" text-anchor="middle" font-size="11" font-family="var(--fuente-mono)" fill="var(--ink)">FirstDeposit</text><rect x="550" y="476" width="210" height="112" rx="2" fill="var(--ground)" stroke="var(--ink)" stroke-width="1"/><text x="655" y="503" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">6. Atribuye</text><text x="655" y="524" text-anchor="middle" font-size="12.5" fill="var(--ink)">Une el depósito con</text><text x="655" y="540" text-anchor="middle" font-size="12.5" fill="var(--ink)">el anuncio del clic</text><line x1="562" y1="556" x2="748" y2="556" stroke="var(--rule)" stroke-width="1" stroke-opacity=".45"/><text x="655" y="575" text-anchor="middle" font-size="11" font-family="var(--fuente-mono)" fill="var(--ink)">fbc · fbp · em · ph</text><rect x="280" y="476" width="210" height="112" rx="2" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><text x="385" y="503" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">7. Aprende</text><text x="385" y="524" text-anchor="middle" font-size="12.5" fill="var(--ink)">Adcom optimiza sobre</text><text x="385" y="540" text-anchor="middle" font-size="12.5" fill="var(--ink)">FirstDeposit</text><line x1="292" y1="556" x2="478" y2="556" stroke="var(--rule)" stroke-width="1" stroke-opacity=".45"/><text x="385" y="575" text-anchor="middle" font-size="11" font-family="var(--fuente-mono)" fill="var(--ink)">busca más como ellos</text><line x1="925" y1="378" x2="925" y2="476" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#punta)"/><line x1="820" y1="532" x2="760" y2="532" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#punta)"/><line x1="550" y1="532" x2="490" y2="532" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#punta)"/></svg></div></figure>
-<div class="duo">
-<div class="panel panel-hi"><h3>Lo que decide si funciona: guardar el clic al registrarse</h3><p>El depósito llega días después del clic y ya sin el navegador. Al registrarse, guarden <code>_fbc</code>, <code>_fbp</code>, IP y navegador junto al usuario, y envíenlos con el depósito. Sin eso Meta no atribuye. Ejemplo: Ana hace clic y se registra el lunes 3, deposita el sábado 8; el evento sale el 8 con el <code>fbc</code> guardado el 3.</p></div>
-<div class="panel"><h3>Qué es un primer depósito</h3><p>El primer depósito <b>acreditado</b> de cada usuario, enviado <b>una sola vez</b>. No cuentan los siguientes, ni los rechazados, pendientes o revertidos. Guarden una marca «FTD ya enviado» por usuario; un reintento lleva el mismo <code>event_id</code>.</p></div></div></section>
+<main id="contenido" tabindex="-1">
 
-<section class="grupo" id="enviar"><div class="head"><p class="ab-kick">03 · Qué enviar</p><h2>Los campos del evento</h2></div>
-<div class="table-scroll"><table class="gt gt-wide"><thead><tr><th scope="col">Campo</th><th scope="col">Valor, con ejemplo ficticio</th><th scope="col">¿Obligatorio?</th></tr></thead><tbody><tr><th scope='row'><code>event_name</code></th><td>FirstDeposit</td><td>Sí</td></tr><tr><th scope='row'><code>event_time</code></th><td>1763000000 (segundos, UTC; hora real del depósito)</td><td>Sí</td></tr><tr><th scope='row'><code>event_id</code></th><td>ftd-U000123 (único por usuario; evita duplicados)</td><td>Sí</td></tr><tr><th scope='row'><code>action_source</code></th><td>website</td><td>Sí</td></tr><tr><th scope='row'><code>event_source_url</code></th><td>https://www.ejemplo-betpro.test/deposito</td><td>Sí, web</td></tr><tr><th scope='row'><code>client_user_agent</code></th><td>Mozilla/5.0 (…)</td><td>Sí, web</td></tr><tr><th scope='row'><code>em · ph · external_id</code></th><td>correo, teléfono (504 + 8 dígitos) e ID propio, cifrados</td><td>Al menos uno</td></tr><tr><th scope='row'><code>fbc · fbp</code></th><td>fb.1.1762000000000.AbCdEjemplo (del registro; no se cifran)</td><td>Muy recomendado</td></tr><tr><th scope='row'><code>client_ip_address</code></th><td>203.0.113.10 (la de la persona; no se cifra)</td><td>Recomendado</td></tr><tr><th scope='row'><code>value · currency</code></th><td>500.00 · HNL</td><td>Recomendado</td></tr><tr><th scope='row'><code>order_id</code></th><td>TX-000456</td><td>Recomendado</td></tr></tbody></table></div>
-<div class="duo">
-<div class="panel"><h3>Cifrado de los datos personales</h3><p>Correo, teléfono e ID propio van con <b>SHA-256</b>, en texto hexadecimal minúsculo. Antes de cifrar: correo sin espacios y en minúsculas; teléfono solo dígitos, con código de país y sin ceros a la izquierda. IP, navegador, <code>fbc</code> y <code>fbp</code> no se cifran.</p></div>
-<div class="panel"><h3>Dónde se envía</h3><p><code>POST https://graph.facebook.com/{VERSIÓN}/{ID_CONJUNTO_DE_DATOS}/events?access_token={TOKEN}</code></p><p>ID y token los comparte Adcom por un canal seguro. El token vive solo en su servidor.</p></div></div>
-<pre class="codigo"><code>{
+  <section class="ad-hero ad-hero--centro" aria-labelledby="titulo">
+    <div class="ad-wrap">
+      <p class="ad-eyebrow">BetPro Honduras · Meta Ads</p>
+      <h1 id="titulo">
+        <span class="ad-ln">Medir el</span>
+        <span class="ad-ln"><span class="ad-hl">primer depósito</span> en Meta</span>
+      </h1>
+      <p class="ad-lead">Qué debe enviar el servidor de BetPro a Meta con la API de Conversiones, y qué hace cada parte para que las campañas aprendan a buscar clientes nuevos.</p>
+      <div class="ad-hero__acciones">
+        <a class="ad-btn ad-btn--accent" href="#pedimos">Qué pedimos</a>
+        <a class="ad-link" href="#confirmar">Qué confirmar ›</a>
+      </div>
+      <dl class="ad-ficha gm-ficha">
+        <div><dt>Cliente</dt><dd>BetPro Honduras</dd></div>
+        <div><dt>Propuesta</dt><dd>nov 2026</dd></div>
+        <div><dt>Canal</dt><dd>Meta Ads</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="ad-sec ad-sec--papel" id="pedimos" aria-labelledby="t-pedimos">
+    <div class="ad-wrap">
+      <header class="ad-sec-cab ad-sec-cab--grande">
+        <p class="ad-eyebrow">01 · Qué pedimos</p>
+        <h2 id="t-pedimos">Que Meta vea el primer depósito</h2>
+        <p class="ad-lead gm-lead-largo">El píxel envía <code>Purchase</code> en cada depósito (cerca de 8.700 en dos semanas) y casi no dispara el registro (36). Meta no sabe cuál es el primero, y la campaña de depósito termina buscando a quien deposita seguido. Pedimos un evento por usuario, enviado desde su servidor.</p>
+      </header>
+
+      <div role="group" aria-label="El recorrido de un jugador y qué parte ve Meta" aria-describedby="rec-d">
+      <p class="gm-solo" id="rec-d">Cuatro etapas: ve el anuncio, hace clic, se registra y hace su primer depósito. Hoy Meta ve las tres primeras y recibe cada depósito sin distinguir el primero. Con el envío del servidor sigue viendo lo mismo y además recibe el primer depósito.</p>
+      <ol class="ad-pasos gm-pasos">
+        <li class="ad-paso"><span class="ad-n ad-n--lg" aria-hidden="true">1</span><h3>Ve el anuncio</h3><p>en Facebook o Instagram</p></li>
+        <li class="ad-paso"><span class="ad-n ad-n--lg" aria-hidden="true">2</span><h3>Hace clic</h3><p>y llega al sitio</p></li>
+        <li class="ad-paso"><span class="ad-n ad-n--lg" aria-hidden="true">3</span><h3>Se registra</h3><p>y crea su cuenta</p></li>
+        <li class="ad-paso"><span class="ad-n ad-n--lg" aria-hidden="true">4</span><h3>Primer depósito</h3><p>el paso que genera valor</p></li>
+      </ol>
+      <div class="gm-ve">
+        <p class="gm-ve__k">Hoy, lo que Meta alcanza a ver</p>
+        <div class="gm-ve__c gm-ve__c--3"><b>Lo ve</b><span>el píxel: visitas, registros y cada depósito como «compra»</span></div>
+        <div class="gm-ve__c gm-ve__c--no"><b>No distingue</b><span>cuál depósito es el primero</span></div>
+        <p class="gm-ve__k">Con este envío</p>
+        <div class="gm-ve__c gm-ve__c--3"><b>Lo siguen viendo igual</b><span>el píxel no se toca</span></div>
+        <div class="gm-ve__c gm-ve__c--si"><b>Ahora lo ve</b><span>su servidor se lo avisa</span></div>
+      </div>
+      </div>
+
+      <div class="ad-aviso gm-decision">
+        <h3 class="ad-aviso__k">Decisión a confirmar con Adcom: el nombre del evento</h3>
+        <p><b>Proponemos un evento propio, <code>FirstDeposit</code></b>, para no mezclarlo con el <code>Purchase</code> que el píxel ya envía en cada depósito. La alternativa es <code>Purchase</code> con una marca de primer depósito; no la recomendamos.</p>
+        <p>Para usarlo como objetivo de una campaña, Meta permite crear una conversión personalizada sobre el evento. <span class="ad-estado ad-estado--pendiente">A confirmar en la prueba</span> con eventos enviados desde el servidor.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ad-sec" id="viaja" aria-labelledby="t-viaja">
+    <div class="ad-wrap">
+      <header class="ad-sec-cab ad-sec-cab--grande">
+        <p class="ad-eyebrow">02 · Cómo viaja el dato</p>
+        <h2 id="t-viaja">Quién hace cada parte</h2>
+      </header>
+
+      <p class="gm-solo" id="car-d">Tres carriles. Adcom entrega el acceso y el código de prueba. En el carril de BetPro: el clic trae un código, el registro lo guarda, el primer depósito se marca una sola vez y el servidor envía el evento. En el carril de Meta: recibe y deduplica, atribuye al anuncio y la campaña aprende.</p>
+      <div class="gm-carriles" role="group" aria-label="Cómo viaja el dato de primer depósito, por responsable" aria-describedby="car-d">
+        <div class="gm-carril">
+          <h3 class="gm-carril__t">Adcom: habilita el envío</h3>
+          <ol class="ad-pasos">
+            <li class="ad-paso"><span class="ad-n ad-n--lg">A</span><h4>Entrega el acceso</h4><p>ID del conjunto de datos y token, canal seguro</p><p class="gm-mono"><code>no va por correo</code></p></li>
+            <li class="ad-paso"><span class="ad-n ad-n--lg">B</span><h4>Entrega la prueba</h4><p>Código de prueba y lista de aceptación</p><p class="gm-mono"><code>test_event_code</code></p></li>
+          </ol>
+        </div>
+        <div class="gm-carril gm-carril--propio">
+          <h3 class="gm-carril__t">BetPro: el dato nace aquí</h3>
+          <ol class="ad-pasos">
+            <li class="ad-paso"><span class="ad-n ad-n--lg">1</span><h4>El clic</h4><p>El enlace del anuncio trae un código</p><p class="gm-mono"><code>fbclid → _fbc · _fbp</code></p></li>
+            <li class="ad-paso"><span class="ad-n ad-n--lg">2</span><h4>El registro</h4><p>Se guardan el código, IP y navegador con el usuario</p><p class="gm-mono"><code>fbc · fbp · ip · agente</code></p></li>
+            <li class="ad-paso"><span class="ad-n ad-n--lg">3</span><h4>El primer depósito</h4><p>Se marca una sola vez por usuario, ya acreditado</p><p class="gm-mono"><code>ftd_enviado = true</code></p></li>
+            <li class="ad-paso"><span class="ad-n ad-n--lg">4</span><h4>El envío</h4><p>Su servidor envía el evento a Meta</p><p class="gm-mono"><code>POST /{dataset}/events</code></p></li>
+          </ol>
+        </div>
+        <div class="gm-carril">
+          <h3 class="gm-carril__t">Meta: lo recibe y aprende</h3>
+          <ol class="ad-pasos">
+            <li class="ad-paso"><span class="ad-n ad-n--lg">5</span><h4>Recibe y suma</h4><p>Deduplica por nombre + event_id</p><p class="gm-mono"><code>FirstDeposit</code></p></li>
+            <li class="ad-paso"><span class="ad-n ad-n--lg">6</span><h4>Atribuye</h4><p>Une el depósito con el anuncio del clic</p><p class="gm-mono"><code>fbc · fbp · em · ph</code></p></li>
+            <li class="ad-paso is-on"><span class="ad-n ad-n--lg">7</span><h4>Aprende</h4><p>Adcom optimiza sobre FirstDeposit</p><p class="gm-mono"><code>busca más como ellos</code></p></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="ad-grid gm-par" style="--col:380px">
+        <div class="ad-lectura"><h3 class="ad-lectura__k">Lo que decide si funciona: guardar el clic al registrarse</h3><p>El depósito llega días después del clic y ya sin el navegador. Al registrarse, guarden <code>_fbc</code>, <code>_fbp</code>, IP y navegador junto al usuario, y envíenlos con el depósito. Sin eso Meta no atribuye. Ejemplo: Ana hace clic y se registra el lunes 3, deposita el sábado 8; el evento sale el 8 con el <code>fbc</code> guardado el 3.</p></div>
+        <div class="ad-lectura"><h3 class="ad-lectura__k">Qué es un primer depósito</h3><p>El primer depósito <b>acreditado</b> de cada usuario, enviado <b>una sola vez</b>. No cuentan los siguientes, ni los rechazados, pendientes o revertidos. Guarden una marca «FTD ya enviado» por usuario; un reintento lleva el mismo <code>event_id</code>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ad-sec ad-sec--papel" id="enviar" aria-labelledby="t-enviar">
+    <div class="ad-wrap">
+      <header class="ad-sec-cab ad-sec-cab--grande">
+        <p class="ad-eyebrow">03 · Qué enviar</p>
+        <h2 id="t-enviar">Los campos del evento</h2>
+      </header>
+      <div class="ad-tabla gm-ancha" role="region" aria-label="Los campos del evento" tabindex="0">
+        <table>
+          <caption>Los campos del evento · ejemplos ficticios</caption><thead><tr><th scope="col">Campo</th><th scope="col">Valor, con ejemplo ficticio</th><th scope="col">¿Obligatorio?</th></tr></thead><tbody><tr><th scope='row'><code>event_name</code></th><td>FirstDeposit</td><td>Sí</td></tr><tr><th scope='row'><code>event_time</code></th><td>1763000000 (segundos, UTC; hora real del depósito)</td><td>Sí</td></tr><tr><th scope='row'><code>event_id</code></th><td>ftd-U000123 (único por usuario; evita duplicados)</td><td>Sí</td></tr><tr><th scope='row'><code>action_source</code></th><td>website</td><td>Sí</td></tr><tr><th scope='row'><code>event_source_url</code></th><td>https://www.ejemplo-betpro.test/deposito</td><td>Sí, web</td></tr><tr><th scope='row'><code>client_user_agent</code></th><td>Mozilla/5.0 (…)</td><td>Sí, web</td></tr><tr><th scope='row'><code>em · ph · external_id</code></th><td>correo, teléfono (504 + 8 dígitos) e ID propio, cifrados</td><td>Al menos uno</td></tr><tr><th scope='row'><code>fbc · fbp</code></th><td>fb.1.1762000000000.AbCdEjemplo (del registro; no se cifran)</td><td>Muy recomendado</td></tr><tr><th scope='row'><code>client_ip_address</code></th><td>203.0.113.10 (la de la persona; no se cifra)</td><td>Recomendado</td></tr><tr><th scope='row'><code>value · currency</code></th><td>500.00 · HNL</td><td>Recomendado</td></tr><tr><th scope='row'><code>order_id</code></th><td>TX-000456</td><td>Recomendado</td></tr></tbody></table>
+      </div>
+      <div class="ad-grid gm-par" style="--col:380px">
+        <div class="ad-lectura"><h3 class="ad-lectura__k">Cifrado de los datos personales</h3><p>Correo, teléfono e ID propio van con <b>SHA-256</b>, en texto hexadecimal minúsculo. Antes de cifrar: correo sin espacios y en minúsculas; teléfono solo dígitos, con código de país y sin ceros a la izquierda. IP, navegador, <code>fbc</code> y <code>fbp</code> no se cifran.</p></div>
+        <div class="ad-lectura"><h3 class="ad-lectura__k">Dónde se envía</h3><p><code>POST https://graph.facebook.com/{VERSIÓN}/{ID_CONJUNTO_DE_DATOS}/events?access_token={TOKEN}</code></p><p>ID y token los comparte Adcom por un canal seguro. El token vive solo en su servidor.</p></div>
+      </div>
+      <pre class="gm-codigo" tabindex="0" aria-label="Ejemplo de solicitud en JSON"><code>{
   &quot;data&quot;: [{
     &quot;event_name&quot;: &quot;FirstDeposit&quot;,
     &quot;event_time&quot;: 1763000000,
@@ -93,38 +247,75 @@
   }],
   &quot;test_event_code&quot;: &quot;[solo en pruebas: lo entrega Adcom]&quot;
 }</code></pre>
-<p class="ct-note">Los textos cifrados del ejemplo son de mentira. Hasta 1.000 eventos por solicitud; para este caso basta uno por depósito.</p></section>
+      <p class="gm-nota">Los textos cifrados del ejemplo son de mentira. Hasta 1.000 eventos por solicitud; para este caso basta uno por depósito.</p>
+    </div>
+  </section>
 
-<section class="grupo" id="prueba"><div class="head"><p class="ab-kick">04 · Prueba y aceptación</p><h2>Primero con el código de prueba</h2>
-<p class="lede">Con <code>test_event_code</code> Adcom ve cada evento llegar en el Administrador de eventos. Meta no descarta esos eventos: el código se quita al pasar a producción.</p></div>
-<ul class="checks">
-<li><span>Llega <code>FirstDeposit</code> desde el servidor, con todos los campos obligatorios y sin advertencias.</span></li>
-<li><span>Valor y moneda (<code>HNL</code>) coinciden con el depósito de prueba.</span></li>
-<li><span>Sin duplicados: un solo evento por usuario. Si el píxel enviara el mismo, nombre e <code>event_id</code> deben ser idénticos (Meta deduplica dentro de 48 horas).</span></li>
-<li><span>El <code>fbc</code> y el <code>fbp</code> guardados al registrarse llegan en el evento, probado con registro y depósito separados por un día.</span></li>
-<li><span>Calidad de coincidencia (puntuación sobre 10) en «Bueno» o mejor. <span class="conf">A confirmar</span> qué puntuación corresponde a cada nivel.</span></li>
-<li><span>El evento llega a Meta poco después del depósito; proponemos máximo 1 hora.</span></li></ul></section>
+  <section class="ad-sec" id="prueba" aria-labelledby="t-prueba">
+    <div class="ad-wrap ad-split ad-split--arriba">
+      <header class="ad-sec-cab ad-sec-cab--grande" style="margin:0">
+        <p class="ad-eyebrow">04 · Prueba y aceptación</p>
+        <h2 id="t-prueba">Primero con el código de prueba</h2>
+        <p class="ad-lead">Con <code>test_event_code</code> Adcom ve cada evento llegar en el Administrador de eventos. Meta no descarta esos eventos: el código se quita al pasar a producción.</p>
+      </header>
+      <ul class="gm-lista">
+        <li>Llega <code>FirstDeposit</code> desde el servidor, con todos los campos obligatorios y sin advertencias.</li>
+        <li>Valor y moneda (<code>HNL</code>) coinciden con el depósito de prueba.</li>
+        <li>Sin duplicados: un solo evento por usuario. Si el píxel enviara el mismo, nombre e <code>event_id</code> deben ser idénticos (Meta deduplica dentro de 48 horas).</li>
+        <li>El <code>fbc</code> y el <code>fbp</code> guardados al registrarse llegan en el evento, probado con registro y depósito separados por un día.</li>
+        <li>Calidad de coincidencia (puntuación sobre 10) en «Bueno» o mejor. <span class="ad-estado ad-estado--pendiente">A confirmar</span> qué puntuación corresponde a cada nivel.</li>
+        <li>El evento llega a Meta poco después del depósito; proponemos máximo 1 hora.</li>
+      </ul>
+    </div>
+  </section>
 
-<section class="grupo" id="reglas"><div class="head"><p class="ab-kick">05 · Reglas rápidas</p><h2>Tiempos, volumen y privacidad</h2></div>
-<div class="table-scroll"><table class="gt"><tbody>
+  <section class="ad-sec ad-sec--papel" id="reglas" aria-labelledby="t-reglas">
+    <div class="ad-wrap">
+      <header class="ad-sec-cab ad-sec-cab--grande">
+        <p class="ad-eyebrow">05 · Reglas rápidas</p>
+        <h2 id="t-reglas">Tiempos, volumen y privacidad</h2>
+      </header>
+      <div class="ad-tabla gm-clave">
+        <table>
+          <caption>Reglas de envío · tiempos, volumen y privacidad</caption>
+          <tbody>
 <tr><th scope="row">Ventana de envío</th><td>Meta acepta eventos de hasta <b>7 días</b>. Un solo evento más viejo hace fallar toda la solicitud; no acumulen envíos.</td></tr>
 <tr><th scope="row">Si falla</th><td>Cola de reintentos con el mismo <code>event_id</code>; alerta si hay errores seguidos. Intervalos propuestos: 5 min, 30 min y 2 h. <span class="conf">A confirmar</span> la documentación no los fija.</td></tr>
 <tr><th scope="row">Volumen</th><td>Meta toma como referencia unos <b>50 eventos de optimización por conjunto de anuncios en la semana</b> tras el último cambio importante (aproximado). Necesitamos saber cuántos primeros depósitos tienen al mes.</td></tr>
 <tr><th scope="row">Datos personales</th><td>Solo los campos de la tabla, siempre cifrados, y no se envía a quien retiró su consentimiento. Su área legal valida el uso.</td></tr>
 <tr><th scope="row">Plazos propuestos</th><td>Día 0: respuesta y acceso. Semana 1: guardar el clic y preparar el envío. Semana 2: pruebas. Semana 3: producción y campaña sobre <code>FirstDeposit</code>. Sin retroactivo: Meta solo acepta 7 días atrás.</td></tr>
-</tbody></table></div></section>
+</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
-<section class="grupo" id="confirmar"><div class="head"><p class="ab-kick">06 · Qué confirmar</p><h2>Lo que necesitamos de BetPro</h2></div>
-<ul class="checks">
-<li><input type="checkbox" id="c1"><label for="c1">Aceptan el evento <code>FirstDeposit</code> (o prefieren <code>Purchase</code> con marca).</label></li>
-<li><input type="checkbox" id="c2"><label for="c2">Su sistema sabe con certeza si un depósito es el primero del usuario.</label></li>
-<li><input type="checkbox" id="c3"><label for="c3">Cuántos primeros depósitos tienen al mes, en los últimos tres meses.</label></li>
-<li><input type="checkbox" id="c4"><label for="c4">Dónde ocurre el depósito: sitio web, app o sistema externo (define <code>action_source</code>).</label></li>
-<li><input type="checkbox" id="c5"><label for="c5">Pueden guardar <code>fbc</code>, <code>fbp</code>, IP y navegador al registrarse, y tienen correo, teléfono e ID propio.</label></li>
-<li><input type="checkbox" id="c6"><label for="c6">Cómo tratan un depósito revertido o confirmado tarde.</label></li>
-<li><input type="checkbox" id="c7"><label for="c7">Contacto técnico, canal seguro para el token y fecha de inicio con ambiente de pruebas.</label></li></ul></section>
+  <section class="ad-sec ad-sec--oscuro" id="confirmar" aria-labelledby="t-confirmar">
+    <div class="ad-wrap ad-split ad-split--arriba">
+      <header class="ad-sec-cab ad-sec-cab--grande" style="margin:0">
+        <p class="ad-eyebrow ad-eyebrow--dark">06 · Qué confirmar</p>
+        <h2 id="t-confirmar">Lo que necesitamos de BetPro</h2>
+      </header>
+      <ul class="gm-checks">
+        <li><input type="checkbox" id="c1"><label for="c1">Aceptan el evento <code>FirstDeposit</code> (o prefieren <code>Purchase</code> con marca).</label></li>
+        <li><input type="checkbox" id="c2"><label for="c2">Su sistema sabe con certeza si un depósito es el primero del usuario.</label></li>
+        <li><input type="checkbox" id="c3"><label for="c3">Cuántos primeros depósitos tienen al mes, en los últimos tres meses.</label></li>
+        <li><input type="checkbox" id="c4"><label for="c4">Dónde ocurre el depósito: sitio web, app o sistema externo (define <code>action_source</code>).</label></li>
+        <li><input type="checkbox" id="c5"><label for="c5">Pueden guardar <code>fbc</code>, <code>fbp</code>, IP y navegador al registrarse, y tienen correo, teléfono e ID propio.</label></li>
+        <li><input type="checkbox" id="c6"><label for="c6">Cómo tratan un depósito revertido o confirmado tarde.</label></li>
+        <li><input type="checkbox" id="c7"><label for="c7">Contacto técnico, canal seguro para el token y fecha de inicio con ambiente de pruebas.</label></li>
+      </ul>
+    </div>
+  </section>
 </main>
-    <footer class="footer"><span>BetPro Honduras, medición del primer depósito</span><span>Juega con responsabilidad, +21</span></footer>
+
+<footer class="ad-foot">
+  <div class="ad-foot__in">
+    <span>BetPro Honduras, medición del primer depósito</span>
+    <span>Preparado por Adcom para BetPro</span>
+    <span>Juega con responsabilidad, +21</span>
+    <a href="../index.html">Volver al portal</a>
   </div>
+</footer>
 </body>
 </html>
