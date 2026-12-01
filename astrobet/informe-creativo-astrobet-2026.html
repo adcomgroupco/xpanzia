@@ -1,864 +1,1016 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Qué ángulos de venta traen registros en la cuenta de Meta de Astrobet, qué piezas los sostienen y qué explorar después.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#f4f4f1">
+  <meta name="theme-color" content="#F7F6F2">
   <title>Astrobet | Informe creativo</title>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="../assets/css/adcom.css">
-  <script defer src="../assets/js/adcom.js"></script>
+  <link rel="stylesheet" href="../assets/ds/fonts.css">
+  <link rel="stylesheet" href="../assets/css/adcom-v2.css?v=20261130">
+  <style>
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-padding-top:calc(var(--nav-height) + var(--space-12))}
+    body{margin:0;background:var(--washi);color:var(--sumi)}
+    dl,dd{margin:0}
+    .mb-doc :where(h2,h3,h4,p,figure){margin:0}
+    .ad-nav__links a:hover{color:var(--sumi)}
+    .ad-nav__links{gap:var(--space-2) var(--space-4)}
+    .ad-nav__links a{gap:6px}
+    .mb-nav-n{font-size:12px;color:var(--tinta-suave);font-variant-numeric:tabular-nums}
+    .mb-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    @media (max-width:900px){
+      .ad-nav__links{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:var(--space-6)}
+      .ad-nav__links a{white-space:nowrap}
+    }
+    @media (max-width:640px){ .ad-nav{position:static} }
+
+    /* portada: el titular de un informe de datos es de la escala statement, no la del portal */
+    .mb-portada h1{font-size:clamp(36px,5.5vw,72px);line-height:1.04;letter-spacing:-.035em}
+    .mb-portada .ad-lead{max-width:62ch}
+    .mb-portada .ad-ficha{margin-block-start:var(--space-10)}
+
+    /* ritmo: papel y washi se alternan, y entre piezas hay aire */
+    .mb-doc > .ad-sec:nth-of-type(odd):not(.ad-sec--oscuro){--sec-bg:var(--papel)}
+    .mb-doc .ad-sec > .ad-wrap > :not(.mb-tit, .mb-nota) + *{margin-block-start:var(--space-12)}
+    .mb-doc .ad-sec > .ad-wrap > .ad-sec-cab{margin-block-end:var(--space-10)}
+    .ad-sec--oscuro a:not(.ad-btn):not(.ad-go){color:var(--sobre-oscuro-100)}
+
+    /* titulo y nota de una pieza */
+    .mb-tit{margin:0 0 var(--space-2);font-size:26px;line-height:1.2}
+    .mb-nota{margin:0 0 var(--space-6);max-width:var(--measure);color:var(--tinta-secundaria)}
+    .mb-pieza > .mb-nota{margin-block-end:var(--space-4)}
+    .mb-tit + .ad-tabla{margin-block-start:var(--space-4)}
+
+    /* lectura o aviso con titulo */
+    .mb-lect-t{margin:0 0 var(--space-2);font-size:17px;font-weight:500;color:var(--sumi)}
+    .ad-lectura p,.ad-aviso p{max-width:var(--measure)}
+    .ad-aviso{background:var(--crema)}
+
+    /* texto en columnas: titulo, nota y puntos */
+    .mb-col{border-top:1px solid var(--sumi);padding-block-start:var(--space-6)}
+    .mb-col p{color:var(--tinta-secundaria)}
+    .mb-columnas{--col:250px;--gap:var(--space-8)}
+    .mb-paneles{--col:280px;--gap:var(--space-8)}
+    .mb-lista{margin:0;padding:0 0 0 1.25em;color:var(--tinta-secundaria);font-size:16px}
+    .mb-lista li{padding-inline-start:4px}
+    .mb-lista li + li{margin-block-start:var(--space-2)}
+    .mb-lista--punto{list-style:disc}
+    .mb-lista--punto li::marker{color:var(--tinta-suave)}
+
+    /* cita con su explicacion */
+    .mb-cita-sub{margin-block-start:var(--space-2);max-width:var(--measure);font-size:17px;color:var(--tinta-secundaria)}
+
+    /* el momento invertido: tres llamados sobre el fondo oscuro */
+    .mb-llamados{--col:280px;--gap:var(--space-6)}
+    .mb-llamado{gap:var(--space-4)}
+    .mb-llamado .ad-card__t{margin-block-start:0;padding-block-start:0;font-size:22px}
+    .mb-llamado .ad-card__d{font-size:16px}
+    .mb-veredicto{margin:auto 0 0;padding-block-start:var(--space-4);border-top:1px solid var(--tinta-suave);font-family:var(--font-display);font-size:17px;font-weight:500;line-height:1.3;color:var(--sobre-oscuro-100)}
+    .mb-slab-pie{max-width:var(--measure);margin-block-start:var(--space-8);color:var(--sobre-oscuro-200)}
+    .mb-slab-pie b{font-weight:500;color:var(--sobre-oscuro-100)}
+
+    /* barras: nombre, valor, pista y nota */
+    .mb-barras{gap:var(--space-4)}
+    .mb-barra{display:grid;gap:6px}
+    .mb-barra-cab{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-4);font-size:15px}
+    .mb-barra-nombre{color:var(--tinta-secundaria)}
+    .mb-barra-val{font-weight:500;font-variant-numeric:tabular-nums}
+    .mb-barra-nota{font-size:13px;color:var(--tinta-suave)}
+    .mb-barras .ad-barra{height:16px}
+    .mb-barras .ad-barra>span,.mb-cmp .ad-barra>span{background:var(--tinta-secundaria)}
+    .mb-barras .ad-barra--on>span{background:var(--lima)}
+    .mb-barras .mb-b--sobre>span{background:var(--neg)}
+
+    /* las barras se dibujan al entrar en pantalla, solo donde el navegador lo permite */
+    @keyframes mb-crece{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    @media (prefers-reduced-motion:no-preference){
+      @supports (animation-timeline:view()){
+        .mb-crece .ad-barra>span{transform-origin:left;animation:mb-crece linear both;
+          animation-timeline:view();animation-range:entry 0% entry 70%}
+      }
+    }
+
+    /* tablas: ya traen scroll local; el foco llega por teclado */
+    .ad-tabla:focus-visible{outline:2px solid var(--sumi);outline-offset:3px}
+    .ad-tabla tbody th{font-weight:500;text-align:left}
+    .ad-tabla tr.mb-total > *{font-weight:500;border-top:1px solid var(--sumi)}
+    .ad-tabla td b{font-weight:500}
+    .ad-datos .ad-tabla{margin-block-start:var(--space-2)}
+    .ad-datos > summary::after{content:"+";margin-inline-start:var(--space-2);font-size:20px;line-height:1;color:var(--tinta-suave)}
+    .ad-datos[open] > summary::after{content:"−"}
+
+    /* pie: la nota de uso va en su propia linea */
+    .mb-foot-uso{flex-basis:100%}
+
+    /* diagramas: scroll local en el telefono, nunca de la pagina */
+    .mb-scroll{max-width:100%;overflow-x:auto}
+    .mb-scroll:focus-visible{outline:2px solid var(--sumi);outline-offset:3px}
+    .mb-svg{display:block;width:100%;min-width:720px;height:auto}
+    .mb-figura-dg{margin:0}
+    .mb-figura-dg figcaption{margin-block-start:var(--space-4);max-width:var(--measure);font-size:14px;color:var(--tinta-secundaria)}
+
+    /* informe creativo de Astrobet: lo particular del documento */
+    .cr-eje{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-4);
+      margin:0 0 var(--space-4);padding-block-end:var(--space-2);border-bottom:1px solid var(--sumi);
+      font-size:14px;color:var(--tinta-suave)}
+    .cr-eje b{font-size:17px;font-weight:500;color:var(--sumi)}
+    .cr-duo{--col:340px;--gap:var(--space-8) var(--space-12);align-items:start}
+    .mb-paneles .ad-lectura{align-self:start}
+    .mb-paneles .ad-lectura .mb-lect-t,.mb-paneles .ad-cap h3{font-size:22px;line-height:1.2}
+    .mb-paneles .ad-cap p + p{margin-block-start:var(--space-2)}
+
+    /* ficha de un angulo: titulo, cifras, lecturas y las piezas que la respaldan */
+    .cr-ficha{display:grid;gap:var(--space-8)}
+    .mb-doc .ad-sec .ad-wrap > .cr-ficha + .cr-ficha{margin-block-start:var(--space-24)}
+    .cr-ficha > h3{margin:0;font-size:clamp(28px,3vw,36px);line-height:1.1;letter-spacing:-.025em}
+    .cr-ficha > .mb-nota{margin:calc(var(--space-6) * -1) 0 0}
+    .cr-grupo > .mb-nota{margin-block-end:var(--space-6)}
+
+    /* pieza: la imagen conserva su proporcion 4:5 y debajo van su razon y sus cifras */
+    .cr-piezas{grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));
+      --gap:var(--space-8) var(--space-6);align-items:start}
+    .cr-pieza{display:flex;flex-direction:column;gap:var(--space-4)}
+    .cr-pieza figure{margin:0;border:1px solid var(--piedra);border-radius:var(--radius-card);overflow:hidden;background:var(--sumi)}
+    .cr-pieza img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain}
+    .cr-pieza__tipo{margin:0;font-size:13px;color:var(--tinta-suave)}
+    .cr-pieza h4{margin:0;font-size:17px;line-height:1.3}
+    .cr-pieza__razon{margin:0;font-size:14px;color:var(--tinta-secundaria)}
+    .cr-pieza__datos{margin:0;padding-block-start:var(--space-2);border-top:1px solid var(--piedra);
+      display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2) var(--space-4)}
+    .cr-pieza__datos dt{font-size:13px;color:var(--tinta-suave)}
+    .cr-pieza__datos dd{font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}
+
+    /* oportunidades: el titulo a un lado, los cuatro argumentos al otro */
+    .cr-ordenes{list-style:none;margin:0;padding:0;counter-reset:o}
+    .cr-ordenes > li{counter-increment:o;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+      gap:var(--space-4) var(--space-12);padding-block:var(--space-8);border-top:1px solid var(--sumi)}
+    .cr-ordenes > li:last-child{border-bottom:1px solid var(--piedra)}
+    .cr-ordenes h3{margin:0;font-size:clamp(22px,2.4vw,28px);line-height:1.15;letter-spacing:-.02em}
+    .cr-ordenes h3::before{content:counter(o);display:grid;place-items:center;width:30px;height:30px;
+      margin-block-end:var(--space-4);border:1px solid var(--sumi);border-radius:var(--radius-circle);
+      font-size:14px;font-weight:500;letter-spacing:0}
+    .cr-ordenes p{margin:0;max-width:var(--measure);font-size:16px;color:var(--tinta-secundaria)}
+    .cr-ordenes p + p{margin-block-start:var(--space-2)}
+    .cr-ordenes p b{color:var(--sumi)}
+    @media (max-width:760px){.cr-ordenes > li{grid-template-columns:minmax(0,1fr)}}
+
+    /* colofon: como se hizo el analisis */
+    .cr-colofon{--col:260px;--gap:var(--space-8);margin:0}
+    .cr-colofon dd{margin:0;font-size:16px;line-height:1.5;color:var(--tinta-secundaria)}
+  </style>
+  <link rel="icon" type="image/png" href="../assets/favicon-adcom.png">
+  <link rel="apple-touch-icon" href="../assets/ds/logos/apple-touch-icon.png">
 </head>
 <body>
-<a class="skip-link" href="#decidir">Ir a las decisiones</a>
+<a class="skip-link" href="#contenido">Ir al contenido</a>
 
-<header class="masthead">
-  <a class="wordmark" href="../index.html"><i></i>Astrobet <span>informe creativo</span></a>
-  <nav aria-label="Secciones"><a href="#decidir">Decisiones</a><a href="#agrupacion">Ángulos</a><a href="#fichas">Fichas</a><a href="#clics">Clics</a><a href="#piezas">Piezas</a><a href="#oportunidades">Oportunidades</a></nav>
-  <span class="stamp">Enero a noviembre 2026</span>
-</header>
+<header class="ad-nav">
+    <nav class="ad-nav__in" aria-label="Secciones del documento">
+      <a class="ad-marca" href="../index.html"><img src="../assets/logos/adcom-wordmark.png" alt="Adcom" width="96" height="22"><i>Astrobet · informe creativo</i></a>
+      <div class="ad-nav__links"><a href="#decidir"><small class="mb-nav-n">01</small>Decisiones</a><a href="#agrupacion"><small class="mb-nav-n">02</small>Ángulos</a><a href="#fichas"><small class="mb-nav-n">03</small>Fichas</a><a href="#clics"><small class="mb-nav-n">04</small>Clics</a><a href="#piezas"><small class="mb-nav-n">05</small>Piezas</a><a href="#oportunidades"><small class="mb-nav-n">06</small>Oportunidades</a></div>
+    </nav>
+  </header>
 
-<main id="top">
-
-<section class="opening wrap">
-  <h1>La recompensa recurrente trae <em>el 79% de los registros.</em></h1>
-  <p class="lede">Revisamos una por una las 43 piezas que compitieron por el registro entre el 1 de enero y el 26 de noviembre de 2026, y las agrupamos por lo que dicen, no por su formato. Las que prometen un premio por volver, como los 100 giros diarios, trajeron el 79% de los registros y costaron 40% menos que el resto de la cuenta en esos mismos meses.</p>
-  <div class="opening-meta">
-    <div><b>43</b>piezas revisadas una por una</div>
-    <div><b>USD 35.133</b>invertidos en captación</div>
-    <div><b>15.909</b>registros</div>
-    <div><b>USD 2,21</b>por registro en el período</div>
-  </div>
-</section>
-
-<section class="slab" id="decidir">
-  <div class="wrap">
-    <h2>Seis decisiones que salen de este ejercicio</h2>
-    <p class="lede">Cada una dice qué hacer y con qué evidencia. El índice compara el costo por registro contra el resto de la cuenta en los mismos meses: 100 es igual, menos de 100 es más barato y más de 100 es más caro.</p>
-    <div class="calls">
-      <div class="call">
-        <h3>Priorizar la recompensa recurrente</h3>
-        <p>Siete piezas, el 79% de los registros y 40% más baratas que el resto de la cuenta en los mismos meses. RETO salió en octubre y los 100 giros con modelo sostuvieron el ángulo a USD 1,75 y 1,84 por registro.</p>
-        <span class="verdict">Priorizar, índice 60</span>
+<main class="mb-doc" id="contenido" tabindex="-1">
+    <header class="ad-hero mb-portada">
+      <div class="ad-wrap">
+        <p class="ad-eyebrow">Astrobet Ecuador · Enero a noviembre 2026</p>
+        <h1 id="titulo">La recompensa recurrente trae el <span class="ad-hl">79%</span> de los registros.</h1>
+        <p class="ad-lead">Revisamos una por una las 43 piezas que compitieron por el registro entre el 1 de enero y el 26 de noviembre de 2026, y las agrupamos por lo que dicen, no por su formato. Las que prometen un premio por volver, como los 100 giros diarios, trajeron el 79% de los registros y costaron 40% menos que el resto de la cuenta en esos mismos meses.</p>
+        <dl class="ad-ficha">
+          <div><dt>Piezas revisadas una por una</dt><dd>43</dd></div>
+          <div><dt>Invertidos en captación</dt><dd>USD 35.133</dd></div>
+          <div><dt>Registros</dt><dd>15.909</dd></div>
+          <div><dt>Por registro en el período</dt><dd>USD 2,21</dd></div>
+        </dl>
       </div>
-      <div class="call">
-        <h3>Renovar antes de que la pieza se gaste</h3>
-        <p>RETO pasó de USD 1,43 por registro en julio a 2,14 en agosto. En noviembre la pieza de Emmy repite la curva. Pasó de 1,61 a 1,91 al recibir el 74% de la inversión.</p>
-        <span class="verdict">Rotar cada 6 a 8 semanas</span>
+    </header>
+
+    <section class="ad-sec ad-sec--oscuro" id="decidir" aria-labelledby="t-decidir">
+      <div class="ad-wrap">
+      <header class="ad-sec-cab">
+        
+        <h2 id="t-decidir">Seis decisiones que salen de este ejercicio</h2>
+        <p>Cada una dice qué hacer y con qué evidencia. El índice compara el costo por registro contra el resto de la cuenta en los mismos meses: 100 es igual, menos de 100 es más barato y más de 100 es más caro.</p>
+      </header>
+      <div class="ad-grid mb-llamados">
+        <article class="ad-card ad-card--dark mb-llamado">
+          <h3 class="ad-card__t">Priorizar la recompensa recurrente</h3>
+          <p class="ad-card__d">Siete piezas, el 79% de los registros y 40% más baratas que el resto de la cuenta en los mismos meses. RETO salió en octubre y los 100 giros con modelo sostuvieron el ángulo a USD 1,75 y 1,84 por registro.</p>
+          <p class="mb-veredicto">Priorizar, índice 60</p>
+        </article>
+        <article class="ad-card ad-card--dark mb-llamado">
+          <h3 class="ad-card__t">Renovar antes de que la pieza se gaste</h3>
+          <p class="ad-card__d">RETO pasó de USD 1,43 por registro en julio a 2,14 en agosto. En noviembre la pieza de Emmy repite la curva. Pasó de 1,61 a 1,91 al recibir el 74% de la inversión.</p>
+          <p class="mb-veredicto">Rotar cada 6 a 8 semanas</p>
+        </article>
+        <article class="ad-card ad-card--dark mb-llamado">
+          <h3 class="ad-card__t">Rotar creadoras en las piezas de bono</h3>
+          <p class="ad-card__d">Con Emmy dentro de la pieza, los 30 giros costaron USD 1,61 en octubre; con un modelo genérico la misma oferta queda en índice 147 y con deportistas en 214. La cara funciona, pero una sola cara se gasta.</p>
+          <p class="mb-veredicto">Optimizar el bono</p>
+        </article>
+        <article class="ad-card ad-card--dark mb-llamado">
+          <h3 class="ad-card__t">Video para clics, imagen para registros</h3>
+          <p class="ad-card__d">El video de creadora consigue cinco veces más clics por impresión que las imágenes con la cifra, pero de cada 100 clics registra 1,7 personas. Las imágenes registran entre 11 y 15.</p>
+          <p class="mb-veredicto">Cifra fija en pantalla</p>
+        </article>
+        <article class="ad-card ad-card--dark mb-llamado">
+          <h3 class="ad-card__t">Darle volumen al sorteo con premio seguro</h3>
+          <p class="ad-card__d">Los sorteos solos siguen en índice 192. La moto 0 km que además entrega freebets registró 125 personas con USD 133, a USD 1,13 y 0,93 en sus dos versiones.</p>
+          <p class="mb-veredicto">Presupuesto propio</p>
+        </article>
+        <article class="ad-card ad-card--dark mb-llamado">
+          <h3 class="ad-card__t">Medir el fútbol como marca</h3>
+          <p class="ad-card__d">Las piezas del Mundial y la Selección invirtieron USD 328 con índice 324. Es poco para concluir, pero suficiente para no pedirles registros.</p>
+          <p class="mb-veredicto">Separar el objetivo</p>
+        </article>
       </div>
-      <div class="call">
-        <h3>Rotar creadoras en las piezas de bono</h3>
-        <p>Con Emmy dentro de la pieza, los 30 giros costaron USD 1,61 en octubre; con un modelo genérico la misma oferta queda en índice 147 y con deportistas en 214. La cara funciona, pero una sola cara se gasta.</p>
-        <span class="verdict">Optimizar el bono</span>
       </div>
-      <div class="call">
-        <h3>Video para clics, imagen para registros</h3>
-        <p>El video de creadora consigue cinco veces más clics por impresión que las imágenes con la cifra, pero de cada 100 clics registra 1,7 personas. Las imágenes registran entre 11 y 15.</p>
-        <span class="verdict">Cifra fija en pantalla</span>
+    </section>
+
+<section class="ad-sec" id="agrupacion" aria-labelledby="t-agrupacion">
+      <div class="ad-wrap">
+      <header class="ad-sec-cab">
+        
+        <h2 id="t-agrupacion">Cómo agrupamos las piezas</h2>
+        <p>Una pieza es un creativo único: el mismo video o la misma imagen, sumado en todos los conjuntos donde corrió. Miramos cada una y leímos su copy, sin fiarnos del nombre del anuncio, y la pusimos en uno de seis ángulos según el argumento principal que usa para convencer. El formato (video o imagen) y el recurso (creadora, modelo, ilustración) se analizan aparte.</p>
+      </header>
+
+      <div class="ad-grid mb-paneles">
+        <div class="ad-cap mb-col">
+          <h3>Recompensa recurrente</h3>
+          <p>Un premio que se renueva y da una razón para volver. 100 giros diarios, jueves de giros, martes y sábado de freebets.</p>
+        </div>
+        <div class="ad-cap mb-col">
+          <h3>Bono de primera recarga</h3>
+          <p>El incentivo sobre el primer depósito. 500% adicional, 30 giros gratis, recarga desde $5.</p>
+        </div>
+        <div class="ad-cap mb-col">
+          <h3>Sorteos y premios</h3>
+          <p>Ganar algo grande que no está garantizado. Viajes VIP al partido, una moto, cajas y efectivo, premios semanales.</p>
+        </div>
+        <div class="ad-cap mb-col">
+          <h3>Fútbol y Selección</h3>
+          <p>El partido como protagonista. El Mundial, la Selección, el campeonato nacional, pronosticar como hincha.</p>
+        </div>
+        <div class="ad-cap mb-col">
+          <h3>Marca y entretenimiento</h3>
+          <p>Humor, la mascota o la promesa &quot;aquí ganan todos los ecuatorianos&quot;, sin una oferta en pantalla.</p>
+        </div>
+        <div class="ad-cap mb-col">
+          <h3>Experiencia de producto</h3>
+          <p>Mostrar el juego en vez de una oferta, como la mesa de casino en vivo.</p>
+        </div>
       </div>
-      <div class="call">
-        <h3>Darle volumen al sorteo con premio seguro</h3>
-        <p>Los sorteos solos siguen en índice 192. La moto 0 km que además entrega freebets registró 125 personas con USD 133, a USD 1,13 y 0,93 en sus dos versiones.</p>
-        <span class="verdict">Presupuesto propio</span>
+      
       </div>
-      <div class="call">
-        <h3>Medir el fútbol como marca</h3>
-        <p>Las piezas del Mundial y la Selección invirtieron USD 328 con índice 324. Es poco para concluir, pero suficiente para no pedirles registros.</p>
-        <span class="verdict">Separar el objetivo</span>
+    </section>
+
+<section class="ad-sec" id="lectura" aria-labelledby="t-lectura">
+      <div class="ad-wrap">
+      <header class="ad-sec-cab">
+        
+        <h2 id="t-lectura">Cómo leer los números</h2>
+        <p>El costo por registro de la cuenta bajó de USD 6,21 en febrero a 1,53 en julio y en octubre y noviembre se mantuvo entre 1,74 y 1,87. Con ese cambio, comparar una pieza de enero con una de noviembre dice más del mes que de la pieza.</p>
+      </header>
+
+      <div><p class="cr-eje"><b>Costo por registro de las campañas de captación, por mes</b><span>USD</span></p><figure class="ad-figura mb-barras mb-crece">
+        <div class="mb-barra">
+          <div class="mb-barra-cab"><span class="mb-barra-nombre">ene 2026</span><b class="mb-barra-val">5,60</b></div>
+          <div class="ad-barra" style="--v:90.1%" role="img" aria-label="ene 2026: 5,60"><span></span></div>
+          <span class="mb-barra-nota">USD 1.125 y 201 registros</span>
+        </div><div class="mb-barra">
+          <div class="mb-barra-cab"><span class="mb-barra-nombre">feb 2026</span><b class="mb-barra-val">6,21</b></div>
+          <div class="ad-barra" style="--v:100.0%" role="img" aria-label="feb 2026: 6,21"><span></span></div>
+          <span class="mb-barra-nota">USD 2.075 y 334 registros</span>
+        </div><div class="mb-barra">
+          <div class="mb-barra-cab"><span class="mb-barra-nombre">mar 2026</span><b class="mb-barra-val">4,61</b></div>
+          <div class="ad-barra" style="--v:74.3%" role="img" aria-label="mar 2026: 4,61"><span></span></div>
+          <span class="mb-barra-nota">USD 3.378 y 732 registros</span>
+        </div><div class="mb-barra">
+          <div class="mb-barra-cab"><span class="mb-barra-nombre">abr 2026</span><b class="mb-barra-val">2,60</b></div>
+          <div class="ad-barra" style="--v:41.9%" role="img" aria-label="abr 2026: 2,60"><span></span></div>
+          <span class="mb-barra-nota">USD 3.786 y 1.455 registros</span>
+        </div><div class="mb-barra">
+          <div class="mb-barra-cab"><span class="mb-barra-nombre">may 2026</span><b class="mb-barra-val">2,30</b></div>
+          <div class="ad-barra" style="--v:37.0%" role="img" aria-label="may 2026: 2,30"><span></span></div>
+          <span class="mb-barra-nota">USD 3.559 y 1.547 registros</span>
+        </div><div class="mb-barra">
+          <div class="mb-barra-cab"><span class="mb-barra-nombre">jun 2026</span><b class="mb-barra-val">1,64</b></div>
+          <div class="ad-barra" style="--v:26.4%" role="img" aria-label="jun 2026: 1,64"><span></span></div>
+          <span class="mb-barra-nota">USD 3.435 y 2.092 registros</span>
+        </div><div class="mb-barra">
+          <div class="mb-barra-cab"><span class="mb-barra-nombre">jul 2026</span><b class="mb-barra-val">1,53</b></div>
+          <div class="ad-barra" style="--v:24.6%" role="img" aria-label="jul 2026: 1,53"><span></span></div>
+          <span class="mb-barra-nota">USD 4.067 y 2.659 registros</span>
+        </div><div class="mb-barra">
+          <div class="mb-barra-cab"><span class="mb-barra-nombre">ago 2026</span><b class="mb-barra-val">2,30</b></div>
+          <div class="ad-barra" style="--v:37.1%" role="img" aria-label="ago 2026: 2,30"><span></span></div>
+          <span class="mb-barra-nota">USD 3.817 y 1.657 registros</span>
+        </div><div class="mb-barra">
+          <div class="mb-barra-cab"><span class="mb-barra-nombre">sep 2026</span><b class="mb-barra-val">2,10</b></div>
+          <div class="ad-barra" style="--v:33.8%" role="img" aria-label="sep 2026: 2,10"><span></span></div>
+          <span class="mb-barra-nota">USD 3.488 y 1.662 registros</span>
+        </div><div class="mb-barra">
+          <div class="mb-barra-cab"><span class="mb-barra-nombre">oct 2026</span><b class="mb-barra-val">1,74</b></div>
+          <div class="ad-barra" style="--v:28.0%" role="img" aria-label="oct 2026: 1,74"><span></span></div>
+          <span class="mb-barra-nota">USD 3.618 y 2.077 registros</span>
+        </div><div class="mb-barra">
+          <div class="mb-barra-cab"><span class="mb-barra-nombre">nov 2026</span><b class="mb-barra-val">1,87</b></div>
+          <div class="ad-barra" style="--v:30.0%" role="img" aria-label="nov 2026: 1,87"><span></span></div>
+          <span class="mb-barra-nota">USD 2.785 y 1.493 registros</span>
+        </div>
+        
+      <figcaption>Nov 2026 va del 1 al 26.</figcaption>
+      </figure></div>
+
+      <div class="ad-grid mb-paneles"><div class="ad-lectura"><h3 class="ad-lectura__k mb-lect-t">El índice</h3><p>Por eso todo va en índice. Cada pieza se compara contra el resto de la cuenta en los mismos meses en que estuvo activa, sin incluirse a sí misma. 100 es igual al resto; 80 es 20% más barato; 150 es 50% más caro. Quitar a la pieza de su propia comparación importa aquí porque RETO sola es el 53% de la inversión y arrastraría cualquier promedio hacia ella.</p></div><div class="ad-cap mb-col"><h3>Los estados</h3><p>Una pieza necesita USD 150 y 40 registros para tener evidencia suficiente. Con eso es ganadora si su índice es 85 o menos y de bajo desempeño desde 120. Una pieza barata que aún no llega al umbral, pero tiene al menos USD 30 y 15 registros, es prometedora.</p></div></div>
+      
+      </div>
+    </section>
+
+<section class="ad-sec" id="angulos" aria-labelledby="t-angulos">
+      <div class="ad-wrap">
+      <header class="ad-sec-cab">
+        
+        <h2 id="t-angulos">El mapa de ángulos</h2>
+        <p>Seis ángulos de venta, ordenados del más eficiente al menos eficiente. El costo consolidado es la inversión del grupo dividida por sus registros, nunca un promedio de costos.</p>
+      </header>
+
+      <div><p class="cr-eje"><b>Índice frente al resto de la cuenta, mismos meses</b><span>menos es mejor; la marca es 100</span></p><figure class="ad-figura mb-barras mb-crece">
+        <div class="mb-barra">
+          <div class="mb-barra-cab"><span class="mb-barra-nombre">Recompensa recurrente</span><b class="mb-barra-val">60</b></div>
+          <div class="ad-barra ad-barra--on" style="--v:17.1%;--meta:28.6%" role="img" aria-label="Recompensa recurrente: 60"><span></span><i></i></div>
+          <span class="mb-barra-nota">USD 24.543 en 7 piezas · USD 1,96 por registro</span>
+        </div><div class="mb-barra">
+          <div class="mb-barra-cab"><span class="mb-barra-nombre">Bono de primera recarga</span><b class="mb-barra-val">116</b></div>
+          <div class="ad-barra" style="--v:33.0%;--meta:28.6%" role="img" aria-label="Bono de primera recarga: 116"><span></span><i></i></div>
+          <span class="mb-barra-nota">USD 8.614 en 12 piezas · USD 2,91 por registro</span>
+        </div><div class="mb-barra">
+          <div class="mb-barra-cab"><span class="mb-barra-nombre">Sorteos y premios</span><b class="mb-barra-val">192</b></div>
+          <div class="ad-barra mb-b--sobre" style="--v:54.9%;--meta:28.6%" role="img" aria-label="Sorteos y premios: 192"><span></span><i></i></div>
+          <span class="mb-barra-nota">USD 1.374 en 9 piezas · USD 4,58 por registro</span>
+        </div><div class="mb-barra">
+          <div class="mb-barra-cab"><span class="mb-barra-nombre">Fútbol y Selección</span><b class="mb-barra-val">327</b></div>
+          <div class="ad-barra mb-b--sobre" style="--v:93.4%;--meta:28.6%" role="img" aria-label="Fútbol y Selección: 327"><span></span><i></i></div>
+          <span class="mb-barra-nota">USD 343 en 5 piezas · USD 4,77 por registro</span>
+        </div><div class="mb-barra">
+          <div class="mb-barra-cab"><span class="mb-barra-nombre">Marca y entretenimiento</span><b class="mb-barra-val">101</b></div>
+          <div class="ad-barra" style="--v:28.9%;--meta:28.6%" role="img" aria-label="Marca y entretenimiento: 101"><span></span><i></i></div>
+          <span class="mb-barra-nota">USD 253 en 9 piezas, sin evidencia suficiente · USD 4,86 por registro</span>
+        </div><div class="mb-barra">
+          <div class="mb-barra-cab"><span class="mb-barra-nombre">Experiencia de producto</span><b class="mb-barra-val">175</b></div>
+          <div class="ad-barra" style="--v:49.9%;--meta:28.6%" role="img" aria-label="Experiencia de producto: 175"><span></span><i></i></div>
+          <span class="mb-barra-nota">USD 7 en 1 pieza, sin evidencia suficiente · USD 3,35 por registro</span>
+        </div>
+        
+      <figcaption>La recompensa recurrente se lleva el <b>70%</b> de la inversión y el <b>79%</b> de los registros. El bono de primera recarga queda <b>16%</b> por encima del resto en sus mismos meses; su pieza más grande, la de Emmy, llegó a índice <b>101</b> al escalar.</figcaption>
+      </figure></div>
+
+      
+      <div class="ad-tabla" tabindex="0" role="region" aria-label="Resultados por ángulo de venta · USD · Enero a noviembre 2026">
+        <table>
+          <caption>Resultados por ángulo de venta · USD · Enero a noviembre 2026</caption>
+          <thead><tr><th scope="col">Ángulo</th><th scope="col" class="valor">Por registro</th><th scope="col" class="valor">Índice</th><th scope="col" class="valor">Registros</th><th scope="col" class="valor">Inversión</th><th scope="col" class="valor">Piezas</th><th scope="col" class="valor">Lectura</th></tr></thead>
+          <tbody>
+            <tr class="is-on"><th scope="row">Recompensa recurrente</th><td class="valor">USD 1,96</td><td class="valor">60</td><td class="valor">78,7%</td><td class="valor">69,9%</td><td class="valor">7</td><td class="valor">Priorizar</td></tr><tr><th scope="row">Bono de primera recarga</th><td class="valor">USD 2,91</td><td class="valor">116</td><td class="valor">18,6%</td><td class="valor">24,5%</td><td class="valor">12</td><td class="valor">Optimizar</td></tr><tr><th scope="row">Sorteos y premios</th><td class="valor">USD 4,58</td><td class="valor">192</td><td class="valor">1,9%</td><td class="valor">3,9%</td><td class="valor">9</td><td class="valor">Replantear</td></tr><tr><th scope="row">Fútbol y Selección</th><td class="valor">USD 4,77</td><td class="valor">327</td><td class="valor">0,5%</td><td class="valor">1,0%</td><td class="valor">5</td><td class="valor">Replantear</td></tr><tr><th scope="row">Marca y entretenimiento</th><td class="valor">USD 4,86</td><td class="valor">101</td><td class="valor">0,3%</td><td class="valor">0,7%</td><td class="valor">9</td><td class="valor">Sin evidencia</td></tr><tr><th scope="row">Experiencia de producto</th><td class="valor">USD 3,35</td><td class="valor">175</td><td class="valor">0,0%</td><td class="valor">0,0%</td><td class="valor">1</td><td class="valor">Sin evidencia</td></tr>
+          </tbody>
+        </table>
+      </div>
+      
+      </div>
+    </section>
+
+<section class="ad-sec" id="fichas" aria-labelledby="t-fichas">
+      <div class="ad-wrap">
+      <header class="ad-sec-cab">
+        
+        <h2 id="t-fichas">Ángulo por ángulo</h2>
+        <p>Qué observamos, qué podría explicarlo y qué oportunidad abre. Las piezas de cada ficha son las que respaldan la lectura.</p>
+      </header>
+
+      <div class="cr-ficha">
+      <h3>Recompensa recurrente</h3>
+      <p class="mb-nota">Un premio que se renueva y da una razón para volver. 100 giros diarios, jueves de giros, martes y sábado de freebets.</p>
+      <dl class="ad-kpis"><div class="ad-kpi"><dt class="ad-kpi__l">Por registro</dt><dd class="ad-kpi__n">USD 1,96</dd><dd class="ad-kpi__m">Período: <b>USD 2,21</b></dd></div><div class="ad-kpi"><dt class="ad-kpi__l">Índice</dt><dd class="ad-kpi__n">60</dd><dd class="ad-kpi__m">Frente al resto, <b>mismos meses</b></dd></div><div class="ad-kpi"><dt class="ad-kpi__l">Registros</dt><dd class="ad-kpi__n">12.524</dd><dd class="ad-kpi__m"><b>78,7%</b> del total</dd></div><div class="ad-kpi"><dt class="ad-kpi__l">Piezas</dt><dd class="ad-kpi__n">7</dd><dd class="ad-kpi__m"><b>USD 24.543</b> invertidos</dd></div></dl>
+      <div class="ad-grid mb-paneles">
+        <div class="ad-cap mb-col"><h3>Qué podría explicarlo</h3><p>Un premio que vuelve cada día es fácil de entender y no pide decidir hoy: se recibe por estar. Eso puede bajar la fricción del registro y además le da a la persona una razón para volver. Es una hipótesis; lo observado es que el ángulo costó menos que el resto de la cuenta en cada uno de los meses en que compitió.</p></div>
+        <div class="ad-cap mb-col"><h3>Qué tienen en común</h3><p>La cifra ocupa media pieza y se lee antes que cualquier otra cosa.</p><p>Una sola promesa por pieza, sin sumar bono, sorteo y partido.</p><p>Personajes ilustrados de tragamonedas, sin personas reales, en la pieza que más escaló.</p></div>
+        <div class="ad-lectura"><h3 class="ad-lectura__k mb-lect-t">La oportunidad</h3><p>La mecánica funciona; la cara se gasta. Explorar nuevas maneras de contar un premio que se repite: el calendario de la semana, un contador de días o un personaje que entrega los giros, sin depender de una sola ilustración.</p></div>
+      </div>
+      <div class="ad-grid cr-piezas">
+<article class="cr-pieza">
+  <figure><img src="assets/creatividad/p01.jpg" alt="Anuncio RETO" width="600" height="750" loading="lazy"></figure>
+  <div class="cr-pieza__cuerpo">
+    <p class="cr-pieza__tipo">#1, recompensa recurrente, gráfico ilustrado</p>
+    <h4>RETO</h4>
+    <p class="cr-pieza__razon">100 giros diarios, la suerte es tuya; dioses de tragamonedas ilustrados.</p>
+  </div>
+  <dl class="cr-pieza__datos">
+    <div><dt>Índice</dt><dd>55</dd></div>
+    <div><dt>Por registro</dt><dd>USD 1,86</dd></div>
+    <div><dt>Registros</dt><dd>9.964</dd></div>
+    <div><dt>Inversión</dt><dd>USD 18.509</dd></div>
+  </dl>
+</article>
+<article class="cr-pieza">
+  <figure><img src="assets/creatividad/p02.jpg" alt="Anuncio Imagen Estática | Bono | 100 Giros Diarios | 18-09-2026" width="600" height="750" loading="lazy"></figure>
+  <div class="cr-pieza__cuerpo">
+    <p class="cr-pieza__tipo">#2, recompensa recurrente, gráfico con modelo</p>
+    <h4>Imagen Estática | Bono | 100 Giros Diarios | 18-09-2026</h4>
+    <p class="cr-pieza__razon">100 giros diarios, diviértete ya; modelo frente a tragamonedas.</p>
+  </div>
+  <dl class="cr-pieza__datos">
+    <div><dt>Índice</dt><dd>99</dd></div>
+    <div><dt>Por registro</dt><dd>USD 1,79</dd></div>
+    <div><dt>Registros</dt><dd>1.923</dd></div>
+    <div><dt>Inversión</dt><dd>USD 3.435</dd></div>
+  </dl>
+</article>
+<article class="cr-pieza">
+  <figure><img src="assets/creatividad/p41.jpg" alt="Anuncio V4 – 100 giros diarios" width="600" height="750" loading="lazy"></figure>
+  <div class="cr-pieza__cuerpo">
+    <p class="cr-pieza__tipo">#41, recompensa recurrente, gráfico con modelo</p>
+    <h4>V4 – 100 giros diarios</h4>
+    <p class="cr-pieza__razon">Mismo arte que #6: 100 giros diarios.</p>
+  </div>
+  <dl class="cr-pieza__datos">
+    <div><dt>Índice</dt><dd>83</dd></div>
+    <div><dt>Por registro</dt><dd>USD 1,74</dd></div>
+    <div><dt>Registros</dt><dd>20</dd></div>
+    <div><dt>Inversión</dt><dd>USD 35</dd></div>
+  </dl>
+</article>
+<article class="cr-pieza">
+  <figure><img src="assets/creatividad/p05.jpg" alt="Anuncio PROMO VIDEO - CARLA 500% 23/01" width="600" height="750" loading="lazy"></figure>
+  <div class="cr-pieza__cuerpo">
+    <p class="cr-pieza__tipo">#5, recompensa recurrente, creadora a cámara</p>
+    <h4>PROMO VIDEO - CARLA 500% 23/01</h4>
+    <p class="cr-pieza__razon">El rótulo dice &#x27;Cumpliendo el reto casinero&#x27; aunque el anuncio se llama 500%.</p>
+  </div>
+  <dl class="cr-pieza__datos">
+    <div><dt>Índice</dt><dd>117</dd></div>
+    <div><dt>Por registro</dt><dd>USD 4,63</dd></div>
+    <div><dt>Registros</dt><dd>476</dd></div>
+    <div><dt>Inversión</dt><dd>USD 2.203</dd></div>
+  </dl>
+</article>
       </div>
     </div>
-  </div>
-</section>
 
-<section class="band wrap" id="agrupacion">
-  <div class="head">
-    <h2>Cómo agrupamos las piezas</h2>
-    <p class="lede">Una pieza es un creativo único: el mismo video o la misma imagen, sumado en todos los conjuntos donde corrió. Miramos cada una y leímos su copy, sin fiarnos del nombre del anuncio, y la pusimos en uno de seis ángulos según el argumento principal que usa para convencer. El formato (video o imagen) y el recurso (creadora, modelo, ilustración) se analizan aparte.</p>
+      <div class="cr-ficha">
+      <h3>Bono de primera recarga</h3>
+      <p class="mb-nota">El incentivo sobre el primer depósito. 500% adicional, 30 giros gratis, recarga desde $5.</p>
+      <dl class="ad-kpis"><div class="ad-kpi"><dt class="ad-kpi__l">Por registro</dt><dd class="ad-kpi__n">USD 2,91</dd><dd class="ad-kpi__m">Período: <b>USD 2,21</b></dd></div><div class="ad-kpi"><dt class="ad-kpi__l">Índice</dt><dd class="ad-kpi__n">116</dd><dd class="ad-kpi__m">Frente al resto, <b>mismos meses</b></dd></div><div class="ad-kpi"><dt class="ad-kpi__l">Registros</dt><dd class="ad-kpi__n">2.959</dd><dd class="ad-kpi__m"><b>18,6%</b> del total</dd></div><div class="ad-kpi"><dt class="ad-kpi__l">Piezas</dt><dd class="ad-kpi__n">12</dd><dd class="ad-kpi__m"><b>USD 8.614</b> invertidos</dd></div></dl>
+      <div class="ad-grid mb-paneles">
+        <div class="ad-cap mb-col"><h3>Qué podría explicarlo</h3><p>El bono pide una decisión ahora: recargar para recibir. Eso exige más confianza que un premio diario. Dentro del ángulo la diferencia la hace la ejecución: con una creadora conocida dentro del diseño la oferta costó USD 1,61 en octubre; con un modelo genérico quedó en índice 147 y con deportistas, 214. Al escalar en noviembre, la pieza de Emmy subió a 1,91: la cara ayuda a arrancar, no evita el desgaste.</p></div>
+        <div class="ad-cap mb-col"><h3>Qué tienen en común</h3><p>Dos cifras a la vez (30 giros y 500%) solo funcionan con una cara reconocible.</p><p>El 500% solo, sin giros, fue la versión más cara.</p><p>En video de creadora queda cerca del resto (111) una vez que se descuenta el mes.</p></div>
+        <div class="ad-lectura"><h3 class="ad-lectura__k mb-lect-t">La oportunidad</h3><p>Mantener el bono como segundo mensaje y llevar dos o tres creadoras distintas a piezas estáticas, con la cifra grande y una sola oferta por pieza, para repartir la frecuencia entre caras.</p></div>
+      </div>
+      <div class="ad-grid cr-piezas">
+<article class="cr-pieza">
+  <figure><img src="assets/creatividad/p03.jpg" alt="Anuncio Imagen Estática | Beneficio | 30 Giros Gratis + 500% V2 | 24-09-2026" width="600" height="750" loading="lazy"></figure>
+  <div class="cr-pieza__cuerpo">
+    <p class="cr-pieza__tipo">#3, bono de primera recarga, gráfico con modelo</p>
+    <h4>Imagen Estática | Beneficio | 30 Giros Gratis + 500% V2 | 24-09-2026</h4>
+    <p class="cr-pieza__razon">Gana 30 giros gratis +500%; la creadora Emmy dentro del diseño.</p>
   </div>
-  <div class="duo">
-      <div class="panel"><h3>Recompensa recurrente</h3><p>Un premio que se renueva y da una razón para volver. 100 giros diarios, jueves de giros, martes y sábado de freebets.</p></div>
-      <div class="panel"><h3>Bono de primera recarga</h3><p>El incentivo sobre el primer depósito. 500% adicional, 30 giros gratis, recarga desde $5.</p></div>
-      <div class="panel"><h3>Sorteos y premios</h3><p>Ganar algo grande que no está garantizado. Viajes VIP al partido, una moto, cajas y efectivo, premios semanales.</p></div>
-      <div class="panel"><h3>Fútbol y Selección</h3><p>El partido como protagonista. El Mundial, la Selección, el campeonato nacional, pronosticar como hincha.</p></div>
-      <div class="panel"><h3>Marca y entretenimiento</h3><p>Humor, la mascota o la promesa &quot;aquí ganan todos los ecuatorianos&quot;, sin una oferta en pantalla.</p></div>
-      <div class="panel"><h3>Experiencia de producto</h3><p>Mostrar el juego en vez de una oferta, como la mesa de casino en vivo.</p></div>
+  <dl class="cr-pieza__datos">
+    <div><dt>Índice</dt><dd>101</dd></div>
+    <div><dt>Por registro</dt><dd>USD 1,79</dd></div>
+    <div><dt>Registros</dt><dd>1.780</dd></div>
+    <div><dt>Inversión</dt><dd>USD 3.192</dd></div>
+  </dl>
+</article>
+<article class="cr-pieza">
+  <figure><img src="assets/creatividad/p06.jpg" alt="Anuncio Imagen Estática | Bono | 30 Giros Gratis | 18-08-2026" width="600" height="750" loading="lazy"></figure>
+  <div class="cr-pieza__cuerpo">
+    <p class="cr-pieza__tipo">#6, bono de primera recarga, gráfico con modelo</p>
+    <h4>Imagen Estática | Bono | 30 Giros Gratis | 18-08-2026</h4>
+    <p class="cr-pieza__razon">30 giros, regístrate y recarga desde $5; modelo en mesa de casino.</p>
   </div>
-</section>
+  <dl class="cr-pieza__datos">
+    <div><dt>Índice</dt><dd>147</dd></div>
+    <div><dt>Por registro</dt><dd>USD 2,94</dd></div>
+    <div><dt>Registros</dt><dd>394</dd></div>
+    <div><dt>Inversión</dt><dd>USD 1.159</dd></div>
+  </dl>
+</article>
+<article class="cr-pieza">
+  <figure><img src="assets/creatividad/p14.jpg" alt="Anuncio 500%" width="600" height="750" loading="lazy"></figure>
+  <div class="cr-pieza__cuerpo">
+    <p class="cr-pieza__tipo">#14, bono de primera recarga, gráfico de fútbol</p>
+    <h4>500%</h4>
+    <p class="cr-pieza__razon">500% adicional, recarga desde $5; deportistas en acción.</p>
+  </div>
+  <dl class="cr-pieza__datos">
+    <div><dt>Índice</dt><dd>214</dd></div>
+    <div><dt>Por registro</dt><dd>USD 4,57</dd></div>
+    <div><dt>Registros</dt><dd>105</dd></div>
+    <div><dt>Inversión</dt><dd>USD 480</dd></div>
+  </dl>
+</article>
+<article class="cr-pieza">
+  <figure><img src="assets/creatividad/p04.jpg" alt="Anuncio PROMO VIDEO - EMMY 23/01" width="600" height="750" loading="lazy"></figure>
+  <div class="cr-pieza__cuerpo">
+    <p class="cr-pieza__tipo">#4, bono de primera recarga, creadora a cámara</p>
+    <h4>PROMO VIDEO - EMMY 23/01</h4>
+    <p class="cr-pieza__razon">Rótulo &#x27;Tu primer depósito desde $5&#x27; sobre la creadora.</p>
+  </div>
+  <dl class="cr-pieza__datos">
+    <div><dt>Índice</dt><dd>110</dd></div>
+    <div><dt>Por registro</dt><dd>USD 5,76</dd></div>
+    <div><dt>Registros</dt><dd>444</dd></div>
+    <div><dt>Inversión</dt><dd>USD 2.558</dd></div>
+  </dl>
+</article>
+      </div>
+    </div>
 
-<section class="band wrap" id="lectura">
-  <hr class="divider">
-  <div class="head">
-    <h2>Cómo leer los números</h2>
-    <p class="lede">El costo por registro de la cuenta bajó de USD 6,21 en febrero a 1,53 en julio y en octubre y noviembre se mantuvo entre 1,74 y 1,87. Con ese cambio, comparar una pieza de enero con una de noviembre dice más del mes que de la pieza.</p>
+      <div class="cr-ficha">
+      <h3>Sorteos y premios</h3>
+      <p class="mb-nota">Ganar algo grande que no está garantizado. Viajes VIP al partido, una moto, cajas y efectivo, premios semanales.</p>
+      <dl class="ad-kpis"><div class="ad-kpi"><dt class="ad-kpi__l">Por registro</dt><dd class="ad-kpi__n">USD 4,58</dd><dd class="ad-kpi__m">Período: <b>USD 2,21</b></dd></div><div class="ad-kpi"><dt class="ad-kpi__l">Índice</dt><dd class="ad-kpi__n">192</dd><dd class="ad-kpi__m">Frente al resto, <b>mismos meses</b></dd></div><div class="ad-kpi"><dt class="ad-kpi__l">Registros</dt><dd class="ad-kpi__n">300</dd><dd class="ad-kpi__m"><b>1,9%</b> del total</dd></div><div class="ad-kpi"><dt class="ad-kpi__l">Piezas</dt><dd class="ad-kpi__n">9</dd><dd class="ad-kpi__m"><b>USD 1.374</b> invertidos</dd></div></dl>
+      <div class="ad-grid mb-paneles">
+        <div class="ad-cap mb-col"><h3>Qué podría explicarlo</h3><p>Un viaje VIP o una moto son aspiracionales, pero el usuario sabe que lo más probable es no ganar. Frente a un premio seguro, el sorteo pierde. La excepción lo confirma: la moto 0 km que además entrega freebets registró a USD 1,13 y 0,93, porque el premio seguro va en la misma pieza.</p></div>
+        <div class="ad-cap mb-col"><h3>Qué tienen en común</h3><p>Hinchas y estadio como escena, con el premio en segundo plano.</p><p>Tres o cuatro mensajes por pieza.</p><p>Las de estadio y viaje VIP consiguen pocos clics y pocos registros por clic.</p><p>La moto con freebets es la única con un beneficio garantizado en pantalla.</p></div>
+        <div class="ad-lectura"><h3 class="ad-lectura__k mb-lect-t">La oportunidad</h3><p>La moto con freebets ya muestra el camino. Darle presupuesto propio hasta superar la evidencia mínima y repetir la fórmula con otros premios: recarga, recibe tu beneficio y además participa.</p></div>
+      </div>
+      <div class="ad-grid cr-piezas">
+<article class="cr-pieza">
+  <figure><img src="assets/creatividad/p25.jpg" alt="Anuncio Imagen Estática | Premio | Sorteo Moto | 29-09-2026" width="600" height="750" loading="lazy"></figure>
+  <div class="cr-pieza__cuerpo">
+    <p class="cr-pieza__tipo">#25, sorteos y premios, gráfico con modelo</p>
+    <h4>Imagen Estática | Premio | Sorteo Moto | 29-09-2026</h4>
+    <p class="cr-pieza__razon">Participa por 1 moto 0 km y freebets recargando con Agente Astrobet.</p>
   </div>
-  <figure class="figure grow">
-    <div class="axis"><span>Costo por registro de las campañas de captación, por mes</span><span>USD</span></div>
-    <div class="bars"><div class="bar-row">
-    <div class="bar-head"><span class="name">ene 2026</span><span class="val">5,60</span></div>
-    <div class="bar-track"><i class="" style="width:90.1%"></i></div>
-    <div class="bar-foot"><span>USD 1.125 y 201 registros</span></div>
+  <dl class="cr-pieza__datos">
+    <div><dt>Índice</dt><dd>63</dd></div>
+    <div><dt>Por registro</dt><dd>USD 1,13</dd></div>
+    <div><dt>Registros</dt><dd>84</dd></div>
+    <div><dt>Inversión</dt><dd>USD 95</dd></div>
+  </dl>
+</article>
+<article class="cr-pieza">
+  <figure><img src="assets/creatividad/p10.jpg" alt="Anuncio CREYENTES 13/04 - #3" width="600" height="750" loading="lazy"></figure>
+  <div class="cr-pieza__cuerpo">
+    <p class="cr-pieza__tipo">#10, sorteos y premios, gráfico de fútbol</p>
+    <h4>CREYENTES 13/04 - #3</h4>
+    <p class="cr-pieza__razon">Participa por 1 de 5 viajes VIP para ver Ecuador vs Alemania; hincha con bandera.</p>
   </div>
-<div class="bar-row">
-    <div class="bar-head"><span class="name">feb 2026</span><span class="val">6,21</span></div>
-    <div class="bar-track"><i class="" style="width:100.0%"></i></div>
-    <div class="bar-foot"><span>USD 2.075 y 334 registros</span></div>
+  <dl class="cr-pieza__datos">
+    <div><dt>Índice</dt><dd>226</dd></div>
+    <div><dt>Por registro</dt><dd>USD 5,14</dd></div>
+    <div><dt>Registros</dt><dd>149</dd></div>
+    <div><dt>Inversión</dt><dd>USD 766</dd></div>
+  </dl>
+</article>
+<article class="cr-pieza">
+  <figure><img src="assets/creatividad/p20.jpg" alt="Anuncio ¿QUIERES MAS?" width="600" height="750" loading="lazy"></figure>
+  <div class="cr-pieza__cuerpo">
+    <p class="cr-pieza__tipo">#20, sorteos y premios, gráfico con modelo</p>
+    <h4>¿QUIERES MAS?</h4>
+    <p class="cr-pieza__razon">¿Quieres más de 360 cajas de Biela y $6.000? Pro-nos-tica; hombre en la playa.</p>
   </div>
-<div class="bar-row">
-    <div class="bar-head"><span class="name">mar 2026</span><span class="val">4,61</span></div>
-    <div class="bar-track"><i class="" style="width:74.3%"></i></div>
-    <div class="bar-foot"><span>USD 3.378 y 732 registros</span></div>
-  </div>
-<div class="bar-row">
-    <div class="bar-head"><span class="name">abr 2026</span><span class="val">2,60</span></div>
-    <div class="bar-track"><i class="" style="width:41.9%"></i></div>
-    <div class="bar-foot"><span>USD 3.786 y 1.455 registros</span></div>
-  </div>
-<div class="bar-row">
-    <div class="bar-head"><span class="name">may 2026</span><span class="val">2,30</span></div>
-    <div class="bar-track"><i class="" style="width:37.0%"></i></div>
-    <div class="bar-foot"><span>USD 3.559 y 1.547 registros</span></div>
-  </div>
-<div class="bar-row">
-    <div class="bar-head"><span class="name">jun 2026</span><span class="val">1,64</span></div>
-    <div class="bar-track"><i class="" style="width:26.4%"></i></div>
-    <div class="bar-foot"><span>USD 3.435 y 2.092 registros</span></div>
-  </div>
-<div class="bar-row">
-    <div class="bar-head"><span class="name">jul 2026</span><span class="val">1,53</span></div>
-    <div class="bar-track"><i class="" style="width:24.6%"></i></div>
-    <div class="bar-foot"><span>USD 4.067 y 2.659 registros</span></div>
-  </div>
-<div class="bar-row">
-    <div class="bar-head"><span class="name">ago 2026</span><span class="val">2,30</span></div>
-    <div class="bar-track"><i class="" style="width:37.1%"></i></div>
-    <div class="bar-foot"><span>USD 3.817 y 1.657 registros</span></div>
-  </div>
-<div class="bar-row">
-    <div class="bar-head"><span class="name">sep 2026</span><span class="val">2,10</span></div>
-    <div class="bar-track"><i class="" style="width:33.8%"></i></div>
-    <div class="bar-foot"><span>USD 3.488 y 1.662 registros</span></div>
-  </div>
-<div class="bar-row">
-    <div class="bar-head"><span class="name">oct 2026</span><span class="val">1,74</span></div>
-    <div class="bar-track"><i class="" style="width:28.0%"></i></div>
-    <div class="bar-foot"><span>USD 3.618 y 2.077 registros</span></div>
-  </div>
-<div class="bar-row">
-    <div class="bar-head"><span class="name">nov 2026</span><span class="val">1,87</span></div>
-    <div class="bar-track"><i class="" style="width:30.0%"></i></div>
-    <div class="bar-foot"><span>USD 2.785 y 1.493 registros</span></div>
-  </div></div>
-    <figcaption>Nov 2026 va del 1 al 26.</figcaption>
-  </figure>
-  <div class="duo" style="margin-top:var(--s-5)">
-    <div class="panel panel-hi"><h3>El índice</h3><p>Por eso todo va en índice. Cada pieza se compara contra el resto de la cuenta en los mismos meses en que estuvo activa, sin incluirse a sí misma. 100 es igual al resto; 80 es 20% más barato; 150 es 50% más caro. Quitar a la pieza de su propia comparación importa aquí porque RETO sola es el 53% de la inversión y arrastraría cualquier promedio hacia ella.</p></div>
-    <div class="panel"><h3>Los estados</h3><p>Una pieza necesita USD 150 y 40 registros para tener evidencia suficiente. Con eso es ganadora si su índice es 85 o menos y de bajo desempeño desde 120. Una pieza barata que aún no llega al umbral, pero tiene al menos USD 30 y 15 registros, es prometedora.</p></div>
-  </div>
-</section>
+  <dl class="cr-pieza__datos">
+    <div><dt>Índice</dt><dd>351</dd></div>
+    <div><dt>Por registro</dt><dd>USD 17,91</dd></div>
+    <div><dt>Registros</dt><dd>8</dd></div>
+    <div><dt>Inversión</dt><dd>USD 143</dd></div>
+  </dl>
+</article>
+      </div>
+    </div>
 
-<section class="band wrap" id="angulos">
-  <hr class="divider">
-  <div class="head">
-    <h2>El mapa de ángulos</h2>
-    <p class="lede">Seis ángulos de venta, ordenados del más eficiente al menos eficiente. El costo consolidado es la inversión del grupo dividida por sus registros, nunca un promedio de costos.</p>
+      <div class="cr-ficha">
+      <h3>Fútbol y Selección</h3>
+      <p class="mb-nota">El partido como protagonista. El Mundial, la Selección, el campeonato nacional, pronosticar como hincha.</p>
+      <dl class="ad-kpis"><div class="ad-kpi"><dt class="ad-kpi__l">Por registro</dt><dd class="ad-kpi__n">USD 4,77</dd><dd class="ad-kpi__m">Período: <b>USD 2,21</b></dd></div><div class="ad-kpi"><dt class="ad-kpi__l">Índice</dt><dd class="ad-kpi__n">327</dd><dd class="ad-kpi__m">Frente al resto, <b>mismos meses</b></dd></div><div class="ad-kpi"><dt class="ad-kpi__l">Registros</dt><dd class="ad-kpi__n">72</dd><dd class="ad-kpi__m"><b>0,5%</b> del total</dd></div><div class="ad-kpi"><dt class="ad-kpi__l">Piezas</dt><dd class="ad-kpi__n">5</dd><dd class="ad-kpi__m"><b>USD 343</b> invertidos</dd></div></dl>
+      <div class="ad-grid mb-paneles">
+        <div class="ad-cap mb-col"><h3>Qué podría explicarlo</h3><p>El partido genera conversación y clics (3,4 por cada 100 impresiones), pero no dice qué se gana al registrarse. Estas piezas venían de la campaña Creyentes, que también tenía un trabajo de marca.</p></div>
+        <div class="ad-cap mb-col"><h3>Qué tienen en común</h3><p>El Mundial, la Selección o el campeonato como protagonista.</p><p>Sin cifra en pantalla o con la cifra pequeña.</p></div>
+        <div class="ad-lectura"><h3 class="ad-lectura__k mb-lect-t">La oportunidad</h3><p>Para registro, amarrar el partido a la recompensa: los giros del día del partido. Para marca, medirlas con alcance y recordación, no con registros.</p></div>
+      </div>
+      <div class="ad-grid cr-piezas">
+<article class="cr-pieza">
+  <figure><img src="assets/creatividad/p19.jpg" alt="Anuncio CREYENTES 7/07 - #3 Video" width="600" height="750" loading="lazy"></figure>
+  <div class="cr-pieza__cuerpo">
+    <p class="cr-pieza__tipo">#19, fútbol y selección, gráfico de fútbol</p>
+    <h4>CREYENTES 7/07 - #3 Video</h4>
+    <p class="cr-pieza__razon">El Mundial continúa y tú puedes seguir ganando; hinchas celebrando.</p>
   </div>
-  <figure class="figure grow">
-    <div class="axis"><span>Índice frente al resto de la cuenta, mismos meses</span><span>menos es mejor; la marca es 100</span></div>
-    <div class="bars"><div class="bar-row">
-    <div class="bar-head"><span class="name">Recompensa recurrente</span><span class="val">60</span></div>
-    <div class="bar-track"><i class="is-best" style="width:17.1%"></i><span class="bar-mark" style="left:28.6%"></span></div>
-    <div class="bar-foot"><span>USD 24.543 en 7 piezas</span><span>USD 1,96 por registro</span></div>
+  <dl class="cr-pieza__datos">
+    <div><dt>Índice</dt><dd>285</dd></div>
+    <div><dt>Por registro</dt><dd>USD 4,25</dd></div>
+    <div><dt>Registros</dt><dd>38</dd></div>
+    <div><dt>Inversión</dt><dd>USD 162</dd></div>
+  </dl>
+</article>
+<article class="cr-pieza">
+  <figure><img src="assets/creatividad/p22.jpg" alt="Anuncio CREYENTES 3/07 - #2" width="600" height="750" loading="lazy"></figure>
+  <div class="cr-pieza__cuerpo">
+    <p class="cr-pieza__tipo">#22, fútbol y selección, gráfico de fútbol</p>
+    <h4>CREYENTES 3/07 - #2</h4>
+    <p class="cr-pieza__razon">El Mundial continúa; grupo de hinchas. Copy sobre Neymar y adoptar selección.</p>
   </div>
-<div class="bar-row">
-    <div class="bar-head"><span class="name">Bono de primera recarga</span><span class="val">116</span></div>
-    <div class="bar-track"><i class="" style="width:33.0%"></i><span class="bar-mark" style="left:28.6%"></span></div>
-    <div class="bar-foot"><span>USD 8.614 en 12 piezas</span><span>USD 2,91 por registro</span></div>
+  <dl class="cr-pieza__datos">
+    <div><dt>Índice</dt><dd>357</dd></div>
+    <div><dt>Por registro</dt><dd>USD 5,34</dd></div>
+    <div><dt>Registros</dt><dd>24</dd></div>
+    <div><dt>Inversión</dt><dd>USD 128</dd></div>
+  </dl>
+</article>
+<article class="cr-pieza">
+  <figure><img src="assets/creatividad/p57.jpg" alt="Anuncio Imagen Estática | Deportivo | Campeonato Nacional V3 | 24-09-2026" width="600" height="750" loading="lazy"></figure>
+  <div class="cr-pieza__cuerpo">
+    <p class="cr-pieza__tipo">#57, fútbol y selección, gráfico de fútbol</p>
+    <h4>Imagen Estática | Deportivo | Campeonato Nacional V3 | 24-09-2026</h4>
+    <p class="cr-pieza__razon">¿Vas a vivir la recta final del Campeonato Nacional sin ganar? Pro-nos-tica.</p>
   </div>
-<div class="bar-row">
-    <div class="bar-head"><span class="name">Sorteos y premios</span><span class="val">192</span></div>
-    <div class="bar-track"><i class="is-over" style="width:54.9%"></i><span class="bar-mark" style="left:28.6%"></span></div>
-    <div class="bar-foot"><span>USD 1.374 en 9 piezas</span><span>USD 4,58 por registro</span></div>
-  </div>
-<div class="bar-row">
-    <div class="bar-head"><span class="name">Fútbol y Selección</span><span class="val">327</span></div>
-    <div class="bar-track"><i class="is-over" style="width:93.4%"></i><span class="bar-mark" style="left:28.6%"></span></div>
-    <div class="bar-foot"><span>USD 343 en 5 piezas</span><span>USD 4,77 por registro</span></div>
-  </div>
-<div class="bar-row">
-    <div class="bar-head"><span class="name">Marca y entretenimiento</span><span class="val">101</span></div>
-    <div class="bar-track"><i class="" style="width:28.9%"></i><span class="bar-mark" style="left:28.6%"></span></div>
-    <div class="bar-foot"><span>USD 253 en 9 piezas, sin evidencia suficiente</span><span>USD 4,86 por registro</span></div>
-  </div>
-<div class="bar-row">
-    <div class="bar-head"><span class="name">Experiencia de producto</span><span class="val">175</span></div>
-    <div class="bar-track"><i class="" style="width:49.9%"></i><span class="bar-mark" style="left:28.6%"></span></div>
-    <div class="bar-foot"><span>USD 7 en 1 pieza, sin evidencia suficiente</span><span>USD 3,35 por registro</span></div>
-  </div></div>
-    <figcaption>La recompensa recurrente se lleva el <b>70%</b> de la inversión y el <b>79%</b> de los registros. El bono de primera recarga queda <b>16%</b> por encima del resto en sus mismos meses; su pieza más grande, la de Emmy, llegó a índice <b>101</b> al escalar.</figcaption>
-  </figure>
-  <div class="table-scroll" style="margin-top:var(--s-5)">
-    <table>
-      <thead><tr><th scope="col">Ángulo</th><th scope="col">Por registro</th><th scope="col">Índice</th><th scope="col">Registros</th><th scope="col">Inversión</th><th scope="col">Piezas</th><th scope="col">Lectura</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Recompensa recurrente</th><td class="tnum">USD 1,96</td><td class="tnum">60</td><td class="tnum">78,7%</td><td class="tnum">69,9%</td><td class="tnum">7</td><td>Priorizar</td></tr>
-        <tr><th scope="row">Bono de primera recarga</th><td class="tnum">USD 2,91</td><td class="tnum">116</td><td class="tnum">18,6%</td><td class="tnum">24,5%</td><td class="tnum">12</td><td>Optimizar</td></tr>
-        <tr><th scope="row">Sorteos y premios</th><td class="tnum">USD 4,58</td><td class="tnum">192</td><td class="tnum">1,9%</td><td class="tnum">3,9%</td><td class="tnum">9</td><td>Replantear</td></tr>
-        <tr><th scope="row">Fútbol y Selección</th><td class="tnum">USD 4,77</td><td class="tnum">327</td><td class="tnum">0,5%</td><td class="tnum">1,0%</td><td class="tnum">5</td><td>Replantear</td></tr>
-        <tr><th scope="row">Marca y entretenimiento</th><td class="tnum">USD 4,86</td><td class="tnum">101</td><td class="tnum">0,3%</td><td class="tnum">0,7%</td><td class="tnum">9</td><td>Sin evidencia</td></tr>
-        <tr><th scope="row">Experiencia de producto</th><td class="tnum">USD 3,35</td><td class="tnum">175</td><td class="tnum">0,0%</td><td class="tnum">0,0%</td><td class="tnum">1</td><td>Sin evidencia</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
+  <dl class="cr-pieza__datos">
+    <div><dt>Índice</dt><dd>148</dd></div>
+    <div><dt>Por registro</dt><dd>USD 2,70</dd></div>
+    <div><dt>Registros</dt><dd>2</dd></div>
+    <div><dt>Inversión</dt><dd>USD 5</dd></div>
+  </dl>
+</article>
+      </div>
+    </div>
 
-<section class="band wrap" id="fichas">
-  <hr class="divider">
-  <div class="head">
-    <h2>Ángulo por ángulo</h2>
-    <p class="lede">Qué observamos, qué podría explicarlo y qué oportunidad abre. Las piezas de cada ficha son las que respaldan la lectura.</p>
+      <div class="cr-ficha">
+      <h3>Marca y entretenimiento</h3>
+      <p class="mb-nota">Humor, la mascota o la promesa &quot;aquí ganan todos los ecuatorianos&quot;, sin una oferta en pantalla.</p>
+      <dl class="ad-kpis"><div class="ad-kpi"><dt class="ad-kpi__l">Por registro</dt><dd class="ad-kpi__n">USD 4,86</dd><dd class="ad-kpi__m">Período: <b>USD 2,21</b></dd></div><div class="ad-kpi"><dt class="ad-kpi__l">Índice</dt><dd class="ad-kpi__n">101</dd><dd class="ad-kpi__m">Frente al resto, <b>mismos meses</b></dd></div><div class="ad-kpi"><dt class="ad-kpi__l">Registros</dt><dd class="ad-kpi__n">52</dd><dd class="ad-kpi__m"><b>0,3%</b> del total</dd></div><div class="ad-kpi"><dt class="ad-kpi__l">Piezas</dt><dd class="ad-kpi__n">9</dd><dd class="ad-kpi__m"><b>USD 253</b> invertidos</dd></div></dl>
+      <div class="ad-grid mb-paneles">
+        <div class="ad-cap mb-col"><h3>Qué podría explicarlo</h3><p>Humor, la mascota y la promesa de marca consiguen la mayor tasa de clics de la cuenta (7 por cada 100 impresiones) y el registro más bajo por clic (1 de cada 100). Ninguna pieza llegó a la evidencia mínima.</p></div>
+        <div class="ad-cap mb-col"><h3>Qué tienen en común</h3><p>Creadora contando un chiste o el perro de la marca.</p><p>Sin oferta en pantalla.</p></div>
+        <div class="ad-lectura"><h3 class="ad-lectura__k mb-lect-t">La oportunidad</h3><p>Útil para alimentar públicos de remarketing, no para pedir el registro en frío.</p></div>
+      </div>
+      <div class="ad-grid cr-piezas">
+<article class="cr-pieza">
+  <figure><img src="assets/creatividad/p23.jpg" alt="Anuncio PROMO VIDEO - EMMY 6/03" width="600" height="750" loading="lazy"></figure>
+  <div class="cr-pieza__cuerpo">
+    <p class="cr-pieza__tipo">#23, marca y entretenimiento, creadora a cámara</p>
+    <h4>PROMO VIDEO - EMMY 6/03</h4>
+    <p class="cr-pieza__razon">Fotograma sin rótulo de oferta; copy genérico &#x27;ganan todos los ecuatorianos&#x27;.</p>
   </div>
-  <div class="ficha" style="margin-top:var(--s-6)">
-    <h3 class="titulo-seccion">Recompensa recurrente</h3>
-    <p class="lede">Un premio que se renueva y da una razón para volver. 100 giros diarios, jueves de giros, martes y sábado de freebets.</p>
-    <dl class="tira-cifras">
-      <div><dt>Por registro</dt><dd>USD 1,96<small>Período: <b>USD 2,21</b></small></dd></div>
-      <div><dt>Índice</dt><dd>60<small>Frente al resto, <b>mismos meses</b></small></dd></div>
-      <div><dt>Registros</dt><dd>12.524<small><b>78,7%</b> del total</small></dd></div>
-      <div><dt>Piezas</dt><dd>7<small><b>USD 24.543</b> invertidos</small></dd></div>
-    </dl>
-    <div class="duo" style="margin-top:var(--s-5)">
-      <div class="panel"><h3>Qué podría explicarlo</h3><p>Un premio que vuelve cada día es fácil de entender y no pide decidir hoy: se recibe por estar. Eso puede bajar la fricción del registro y además le da a la persona una razón para volver. Es una hipótesis; lo observado es que el ángulo costó menos que el resto de la cuenta en cada uno de los meses en que compitió.</p></div>
-      <div class="panel"><h3>Qué tienen en común</h3><p>La cifra ocupa media pieza y se lee antes que cualquier otra cosa.</p><p>Una sola promesa por pieza, sin sumar bono, sorteo y partido.</p><p>Personajes ilustrados de tragamonedas, sin personas reales, en la pieza que más escaló.</p></div>
-      <div class="panel panel-hi"><h3>La oportunidad</h3><p>La mecánica funciona; la cara se gasta. Explorar nuevas maneras de contar un premio que se repite: el calendario de la semana, un contador de días o un personaje que entrega los giros, sin depender de una sola ilustración.</p></div>
-    </div>
-    <div class="works" style="margin-top:var(--s-5)">
-<article class="work">
-  <figure><img src="assets/creatividad/p01.jpg" alt="Anuncio RETO" loading="lazy"></figure>
-  <div class="work-body">
-    <p class="work-kind">#1, recompensa recurrente, gráfico ilustrado</p>
-    <h3>RETO</h3>
-    <p>100 giros diarios, la suerte es tuya; dioses de tragamonedas ilustrados.</p>
-    <div class="work-stats">
-      <span>índice<b>55</b></span>
-      <span>por registro<b>USD 1,86</b></span>
-      <span>registros<b>9.964</b></span>
-      <span>inversión<b>USD 18.509</b></span>
-    </div>
-  </div>
+  <dl class="cr-pieza__datos">
+    <div><dt>Índice</dt><dd>127</dd></div>
+    <div><dt>Por registro</dt><dd>USD 4,99</dd></div>
+    <div><dt>Registros</dt><dd>24</dd></div>
+    <div><dt>Inversión</dt><dd>USD 120</dd></div>
+  </dl>
 </article>
-<article class="work">
-  <figure><img src="assets/creatividad/p02.jpg" alt="Anuncio Imagen Estática | Bono | 100 Giros Diarios | 18-09-2026" loading="lazy"></figure>
-  <div class="work-body">
-    <p class="work-kind">#2, recompensa recurrente, gráfico con modelo</p>
-    <h3>Imagen Estática | Bono | 100 Giros Diarios | 18-09-2026</h3>
-    <p>100 giros diarios, diviértete ya; modelo frente a tragamonedas.</p>
-    <div class="work-stats">
-      <span>índice<b>99</b></span>
-      <span>por registro<b>USD 1,79</b></span>
-      <span>registros<b>1.923</b></span>
-      <span>inversión<b>USD 3.435</b></span>
-    </div>
+<article class="cr-pieza">
+  <figure><img src="assets/creatividad/p44.jpg" alt="Anuncio PROMO VIDEO - CARLA" width="600" height="750" loading="lazy"></figure>
+  <div class="cr-pieza__cuerpo">
+    <p class="cr-pieza__tipo">#44, marca y entretenimiento, creadora a cámara</p>
+    <h4>PROMO VIDEO - CARLA</h4>
+    <p class="cr-pieza__razon">Chiste del ex y el casi algo; &#x27;Suertudo&#x27; para los pronósticos.</p>
   </div>
+  <dl class="cr-pieza__datos">
+    <div><dt>Índice</dt><dd>240</dd></div>
+    <div><dt>Por registro</dt><dd>USD 13,22</dd></div>
+    <div><dt>Registros</dt><dd>2</dd></div>
+    <div><dt>Inversión</dt><dd>USD 26</dd></div>
+  </dl>
 </article>
-<article class="work">
-  <figure><img src="assets/creatividad/p41.jpg" alt="Anuncio V4 – 100 giros diarios" loading="lazy"></figure>
-  <div class="work-body">
-    <p class="work-kind">#41, recompensa recurrente, gráfico con modelo</p>
-    <h3>V4 – 100 giros diarios</h3>
-    <p>Mismo arte que #6: 100 giros diarios.</p>
-    <div class="work-stats">
-      <span>índice<b>83</b></span>
-      <span>por registro<b>USD 1,74</b></span>
-      <span>registros<b>20</b></span>
-      <span>inversión<b>USD 35</b></span>
-    </div>
+<article class="cr-pieza">
+  <figure><img src="assets/creatividad/p49.jpg" alt="Anuncio PROMO VIDEO - RETIRO" width="600" height="750" loading="lazy"></figure>
+  <div class="cr-pieza__cuerpo">
+    <p class="cr-pieza__tipo">#49, marca y entretenimiento, mascota</p>
+    <h4>PROMO VIDEO - RETIRO</h4>
+    <p class="cr-pieza__razon">El perro con gorra entre las letras PRO; el nombre dice Retiro pero el fotograma no lo muestra.</p>
   </div>
+  <dl class="cr-pieza__datos">
+    <div><dt>Índice</dt><dd>39</dd></div>
+    <div><dt>Por registro</dt><dd>USD 2,20</dd></div>
+    <div><dt>Registros</dt><dd>5</dd></div>
+    <div><dt>Inversión</dt><dd>USD 11</dd></div>
+  </dl>
 </article>
-<article class="work">
-  <figure><img src="assets/creatividad/p05.jpg" alt="Anuncio PROMO VIDEO - CARLA 500% 23/01" loading="lazy"></figure>
-  <div class="work-body">
-    <p class="work-kind">#5, recompensa recurrente, creadora a cámara</p>
-    <h3>PROMO VIDEO - CARLA 500% 23/01</h3>
-    <p>El rótulo dice &#x27;Cumpliendo el reto casinero&#x27; aunque el anuncio se llama 500%.</p>
-    <div class="work-stats">
-      <span>índice<b>117</b></span>
-      <span>por registro<b>USD 4,63</b></span>
-      <span>registros<b>476</b></span>
-      <span>inversión<b>USD 2.203</b></span>
+      </div>
     </div>
-  </div>
-</article>
-    </div>
-  </div>
-  <div class="ficha" style="margin-top:var(--s-6)">
-    <h3 class="titulo-seccion">Bono de primera recarga</h3>
-    <p class="lede">El incentivo sobre el primer depósito. 500% adicional, 30 giros gratis, recarga desde $5.</p>
-    <dl class="tira-cifras">
-      <div><dt>Por registro</dt><dd>USD 2,91<small>Período: <b>USD 2,21</b></small></dd></div>
-      <div><dt>Índice</dt><dd>116<small>Frente al resto, <b>mismos meses</b></small></dd></div>
-      <div><dt>Registros</dt><dd>2.959<small><b>18,6%</b> del total</small></dd></div>
-      <div><dt>Piezas</dt><dd>12<small><b>USD 8.614</b> invertidos</small></dd></div>
-    </dl>
-    <div class="duo" style="margin-top:var(--s-5)">
-      <div class="panel"><h3>Qué podría explicarlo</h3><p>El bono pide una decisión ahora: recargar para recibir. Eso exige más confianza que un premio diario. Dentro del ángulo la diferencia la hace la ejecución: con una creadora conocida dentro del diseño la oferta costó USD 1,61 en octubre; con un modelo genérico quedó en índice 147 y con deportistas, 214. Al escalar en noviembre, la pieza de Emmy subió a 1,91: la cara ayuda a arrancar, no evita el desgaste.</p></div>
-      <div class="panel"><h3>Qué tienen en común</h3><p>Dos cifras a la vez (30 giros y 500%) solo funcionan con una cara reconocible.</p><p>El 500% solo, sin giros, fue la versión más cara.</p><p>En video de creadora queda cerca del resto (111) una vez que se descuenta el mes.</p></div>
-      <div class="panel panel-hi"><h3>La oportunidad</h3><p>Mantener el bono como segundo mensaje y llevar dos o tres creadoras distintas a piezas estáticas, con la cifra grande y una sola oferta por pieza, para repartir la frecuencia entre caras.</p></div>
-    </div>
-    <div class="works" style="margin-top:var(--s-5)">
-<article class="work">
-  <figure><img src="assets/creatividad/p03.jpg" alt="Anuncio Imagen Estática | Beneficio | 30 Giros Gratis + 500% V2 | 24-09-2026" loading="lazy"></figure>
-  <div class="work-body">
-    <p class="work-kind">#3, bono de primera recarga, gráfico con modelo</p>
-    <h3>Imagen Estática | Beneficio | 30 Giros Gratis + 500% V2 | 24-09-2026</h3>
-    <p>Gana 30 giros gratis +500%; la creadora Emmy dentro del diseño.</p>
-    <div class="work-stats">
-      <span>índice<b>101</b></span>
-      <span>por registro<b>USD 1,79</b></span>
-      <span>registros<b>1.780</b></span>
-      <span>inversión<b>USD 3.192</b></span>
-    </div>
-  </div>
-</article>
-<article class="work">
-  <figure><img src="assets/creatividad/p06.jpg" alt="Anuncio Imagen Estática | Bono | 30 Giros Gratis | 18-08-2026" loading="lazy"></figure>
-  <div class="work-body">
-    <p class="work-kind">#6, bono de primera recarga, gráfico con modelo</p>
-    <h3>Imagen Estática | Bono | 30 Giros Gratis | 18-08-2026</h3>
-    <p>30 giros, regístrate y recarga desde $5; modelo en mesa de casino.</p>
-    <div class="work-stats">
-      <span>índice<b>147</b></span>
-      <span>por registro<b>USD 2,94</b></span>
-      <span>registros<b>394</b></span>
-      <span>inversión<b>USD 1.159</b></span>
-    </div>
-  </div>
-</article>
-<article class="work">
-  <figure><img src="assets/creatividad/p14.jpg" alt="Anuncio 500%" loading="lazy"></figure>
-  <div class="work-body">
-    <p class="work-kind">#14, bono de primera recarga, gráfico de fútbol</p>
-    <h3>500%</h3>
-    <p>500% adicional, recarga desde $5; deportistas en acción.</p>
-    <div class="work-stats">
-      <span>índice<b>214</b></span>
-      <span>por registro<b>USD 4,57</b></span>
-      <span>registros<b>105</b></span>
-      <span>inversión<b>USD 480</b></span>
-    </div>
-  </div>
-</article>
-<article class="work">
-  <figure><img src="assets/creatividad/p04.jpg" alt="Anuncio PROMO VIDEO - EMMY 23/01" loading="lazy"></figure>
-  <div class="work-body">
-    <p class="work-kind">#4, bono de primera recarga, creadora a cámara</p>
-    <h3>PROMO VIDEO - EMMY 23/01</h3>
-    <p>Rótulo &#x27;Tu primer depósito desde $5&#x27; sobre la creadora.</p>
-    <div class="work-stats">
-      <span>índice<b>110</b></span>
-      <span>por registro<b>USD 5,76</b></span>
-      <span>registros<b>444</b></span>
-      <span>inversión<b>USD 2.558</b></span>
-    </div>
-  </div>
-</article>
-    </div>
-  </div>
-  <div class="ficha" style="margin-top:var(--s-6)">
-    <h3 class="titulo-seccion">Sorteos y premios</h3>
-    <p class="lede">Ganar algo grande que no está garantizado. Viajes VIP al partido, una moto, cajas y efectivo, premios semanales.</p>
-    <dl class="tira-cifras">
-      <div><dt>Por registro</dt><dd>USD 4,58<small>Período: <b>USD 2,21</b></small></dd></div>
-      <div><dt>Índice</dt><dd>192<small>Frente al resto, <b>mismos meses</b></small></dd></div>
-      <div><dt>Registros</dt><dd>300<small><b>1,9%</b> del total</small></dd></div>
-      <div><dt>Piezas</dt><dd>9<small><b>USD 1.374</b> invertidos</small></dd></div>
-    </dl>
-    <div class="duo" style="margin-top:var(--s-5)">
-      <div class="panel"><h3>Qué podría explicarlo</h3><p>Un viaje VIP o una moto son aspiracionales, pero el usuario sabe que lo más probable es no ganar. Frente a un premio seguro, el sorteo pierde. La excepción lo confirma: la moto 0 km que además entrega freebets registró a USD 1,13 y 0,93, porque el premio seguro va en la misma pieza.</p></div>
-      <div class="panel"><h3>Qué tienen en común</h3><p>Hinchas y estadio como escena, con el premio en segundo plano.</p><p>Tres o cuatro mensajes por pieza.</p><p>Las de estadio y viaje VIP consiguen pocos clics y pocos registros por clic.</p><p>La moto con freebets es la única con un beneficio garantizado en pantalla.</p></div>
-      <div class="panel panel-hi"><h3>La oportunidad</h3><p>La moto con freebets ya muestra el camino. Darle presupuesto propio hasta superar la evidencia mínima y repetir la fórmula con otros premios: recarga, recibe tu beneficio y además participa.</p></div>
-    </div>
-    <div class="works" style="margin-top:var(--s-5)">
-<article class="work">
-  <figure><img src="assets/creatividad/p25.jpg" alt="Anuncio Imagen Estática | Premio | Sorteo Moto | 29-09-2026" loading="lazy"></figure>
-  <div class="work-body">
-    <p class="work-kind">#25, sorteos y premios, gráfico con modelo</p>
-    <h3>Imagen Estática | Premio | Sorteo Moto | 29-09-2026</h3>
-    <p>Participa por 1 moto 0 km y freebets recargando con Agente Astrobet.</p>
-    <div class="work-stats">
-      <span>índice<b>63</b></span>
-      <span>por registro<b>USD 1,13</b></span>
-      <span>registros<b>84</b></span>
-      <span>inversión<b>USD 95</b></span>
-    </div>
-  </div>
-</article>
-<article class="work">
-  <figure><img src="assets/creatividad/p10.jpg" alt="Anuncio CREYENTES 13/04 - #3" loading="lazy"></figure>
-  <div class="work-body">
-    <p class="work-kind">#10, sorteos y premios, gráfico de fútbol</p>
-    <h3>CREYENTES 13/04 - #3</h3>
-    <p>Participa por 1 de 5 viajes VIP para ver Ecuador vs Alemania; hincha con bandera.</p>
-    <div class="work-stats">
-      <span>índice<b>226</b></span>
-      <span>por registro<b>USD 5,14</b></span>
-      <span>registros<b>149</b></span>
-      <span>inversión<b>USD 766</b></span>
-    </div>
-  </div>
-</article>
-<article class="work">
-  <figure><img src="assets/creatividad/p20.jpg" alt="Anuncio ¿QUIERES MAS?" loading="lazy"></figure>
-  <div class="work-body">
-    <p class="work-kind">#20, sorteos y premios, gráfico con modelo</p>
-    <h3>¿QUIERES MAS?</h3>
-    <p>¿Quieres más de 360 cajas de Biela y $6.000? Pro-nos-tica; hombre en la playa.</p>
-    <div class="work-stats">
-      <span>índice<b>351</b></span>
-      <span>por registro<b>USD 17,91</b></span>
-      <span>registros<b>8</b></span>
-      <span>inversión<b>USD 143</b></span>
-    </div>
-  </div>
-</article>
-    </div>
-  </div>
-  <div class="ficha" style="margin-top:var(--s-6)">
-    <h3 class="titulo-seccion">Fútbol y Selección</h3>
-    <p class="lede">El partido como protagonista. El Mundial, la Selección, el campeonato nacional, pronosticar como hincha.</p>
-    <dl class="tira-cifras">
-      <div><dt>Por registro</dt><dd>USD 4,77<small>Período: <b>USD 2,21</b></small></dd></div>
-      <div><dt>Índice</dt><dd>327<small>Frente al resto, <b>mismos meses</b></small></dd></div>
-      <div><dt>Registros</dt><dd>72<small><b>0,5%</b> del total</small></dd></div>
-      <div><dt>Piezas</dt><dd>5<small><b>USD 343</b> invertidos</small></dd></div>
-    </dl>
-    <div class="duo" style="margin-top:var(--s-5)">
-      <div class="panel"><h3>Qué podría explicarlo</h3><p>El partido genera conversación y clics (3,4 por cada 100 impresiones), pero no dice qué se gana al registrarse. Estas piezas venían de la campaña Creyentes, que también tenía un trabajo de marca.</p></div>
-      <div class="panel"><h3>Qué tienen en común</h3><p>El Mundial, la Selección o el campeonato como protagonista.</p><p>Sin cifra en pantalla o con la cifra pequeña.</p></div>
-      <div class="panel panel-hi"><h3>La oportunidad</h3><p>Para registro, amarrar el partido a la recompensa: los giros del día del partido. Para marca, medirlas con alcance y recordación, no con registros.</p></div>
-    </div>
-    <div class="works" style="margin-top:var(--s-5)">
-<article class="work">
-  <figure><img src="assets/creatividad/p19.jpg" alt="Anuncio CREYENTES 7/07 - #3 Video" loading="lazy"></figure>
-  <div class="work-body">
-    <p class="work-kind">#19, fútbol y selección, gráfico de fútbol</p>
-    <h3>CREYENTES 7/07 - #3 Video</h3>
-    <p>El Mundial continúa y tú puedes seguir ganando; hinchas celebrando.</p>
-    <div class="work-stats">
-      <span>índice<b>285</b></span>
-      <span>por registro<b>USD 4,25</b></span>
-      <span>registros<b>38</b></span>
-      <span>inversión<b>USD 162</b></span>
-    </div>
-  </div>
-</article>
-<article class="work">
-  <figure><img src="assets/creatividad/p22.jpg" alt="Anuncio CREYENTES 3/07 - #2" loading="lazy"></figure>
-  <div class="work-body">
-    <p class="work-kind">#22, fútbol y selección, gráfico de fútbol</p>
-    <h3>CREYENTES 3/07 - #2</h3>
-    <p>El Mundial continúa; grupo de hinchas. Copy sobre Neymar y adoptar selección.</p>
-    <div class="work-stats">
-      <span>índice<b>357</b></span>
-      <span>por registro<b>USD 5,34</b></span>
-      <span>registros<b>24</b></span>
-      <span>inversión<b>USD 128</b></span>
-    </div>
-  </div>
-</article>
-<article class="work">
-  <figure><img src="assets/creatividad/p57.jpg" alt="Anuncio Imagen Estática | Deportivo | Campeonato Nacional V3 | 24-09-2026" loading="lazy"></figure>
-  <div class="work-body">
-    <p class="work-kind">#57, fútbol y selección, gráfico de fútbol</p>
-    <h3>Imagen Estática | Deportivo | Campeonato Nacional V3 | 24-09-2026</h3>
-    <p>¿Vas a vivir la recta final del Campeonato Nacional sin ganar? Pro-nos-tica.</p>
-    <div class="work-stats">
-      <span>índice<b>148</b></span>
-      <span>por registro<b>USD 2,70</b></span>
-      <span>registros<b>2</b></span>
-      <span>inversión<b>USD 5</b></span>
-    </div>
-  </div>
-</article>
-    </div>
-  </div>
-  <div class="ficha" style="margin-top:var(--s-6)">
-    <h3 class="titulo-seccion">Marca y entretenimiento</h3>
-    <p class="lede">Humor, la mascota o la promesa &quot;aquí ganan todos los ecuatorianos&quot;, sin una oferta en pantalla.</p>
-    <dl class="tira-cifras">
-      <div><dt>Por registro</dt><dd>USD 4,86<small>Período: <b>USD 2,21</b></small></dd></div>
-      <div><dt>Índice</dt><dd>101<small>Frente al resto, <b>mismos meses</b></small></dd></div>
-      <div><dt>Registros</dt><dd>52<small><b>0,3%</b> del total</small></dd></div>
-      <div><dt>Piezas</dt><dd>9<small><b>USD 253</b> invertidos</small></dd></div>
-    </dl>
-    <div class="duo" style="margin-top:var(--s-5)">
-      <div class="panel"><h3>Qué podría explicarlo</h3><p>Humor, la mascota y la promesa de marca consiguen la mayor tasa de clics de la cuenta (7 por cada 100 impresiones) y el registro más bajo por clic (1 de cada 100). Ninguna pieza llegó a la evidencia mínima.</p></div>
-      <div class="panel"><h3>Qué tienen en común</h3><p>Creadora contando un chiste o el perro de la marca.</p><p>Sin oferta en pantalla.</p></div>
-      <div class="panel panel-hi"><h3>La oportunidad</h3><p>Útil para alimentar públicos de remarketing, no para pedir el registro en frío.</p></div>
-    </div>
-    <div class="works" style="margin-top:var(--s-5)">
-<article class="work">
-  <figure><img src="assets/creatividad/p23.jpg" alt="Anuncio PROMO VIDEO - EMMY 6/03" loading="lazy"></figure>
-  <div class="work-body">
-    <p class="work-kind">#23, marca y entretenimiento, creadora a cámara</p>
-    <h3>PROMO VIDEO - EMMY 6/03</h3>
-    <p>Fotograma sin rótulo de oferta; copy genérico &#x27;ganan todos los ecuatorianos&#x27;.</p>
-    <div class="work-stats">
-      <span>índice<b>127</b></span>
-      <span>por registro<b>USD 4,99</b></span>
-      <span>registros<b>24</b></span>
-      <span>inversión<b>USD 120</b></span>
-    </div>
-  </div>
-</article>
-<article class="work">
-  <figure><img src="assets/creatividad/p44.jpg" alt="Anuncio PROMO VIDEO - CARLA" loading="lazy"></figure>
-  <div class="work-body">
-    <p class="work-kind">#44, marca y entretenimiento, creadora a cámara</p>
-    <h3>PROMO VIDEO - CARLA</h3>
-    <p>Chiste del ex y el casi algo; &#x27;Suertudo&#x27; para los pronósticos.</p>
-    <div class="work-stats">
-      <span>índice<b>240</b></span>
-      <span>por registro<b>USD 13,22</b></span>
-      <span>registros<b>2</b></span>
-      <span>inversión<b>USD 26</b></span>
-    </div>
-  </div>
-</article>
-<article class="work">
-  <figure><img src="assets/creatividad/p49.jpg" alt="Anuncio PROMO VIDEO - RETIRO" loading="lazy"></figure>
-  <div class="work-body">
-    <p class="work-kind">#49, marca y entretenimiento, mascota</p>
-    <h3>PROMO VIDEO - RETIRO</h3>
-    <p>El perro con gorra entre las letras PRO; el nombre dice Retiro pero el fotograma no lo muestra.</p>
-    <div class="work-stats">
-      <span>índice<b>39</b></span>
-      <span>por registro<b>USD 2,20</b></span>
-      <span>registros<b>5</b></span>
-      <span>inversión<b>USD 11</b></span>
-    </div>
-  </div>
-</article>
-    </div>
-  </div>
-  <div class="ficha" style="margin-top:var(--s-6)">
-    <h3 class="titulo-seccion">Experiencia de producto</h3>
-    <p class="lede">Mostrar el juego en vez de una oferta, como la mesa de casino en vivo.</p>
-    <dl class="tira-cifras">
-      <div><dt>Por registro</dt><dd>USD 3,35<small>Período: <b>USD 2,21</b></small></dd></div>
-      <div><dt>Índice</dt><dd>175<small>Frente al resto, <b>mismos meses</b></small></dd></div>
-      <div><dt>Registros</dt><dd>2<small><b>0,0%</b> del total</small></dd></div>
-      <div><dt>Piezas</dt><dd>1<small><b>USD 7</b> invertidos</small></dd></div>
-    </dl>
-    <div class="duo" style="margin-top:var(--s-5)">
-      <div class="panel"><h3>Qué podría explicarlo</h3><p>Una sola pieza de casino en vivo, con USD 7. No hay base para concluir.</p></div>
-      <div class="panel"><h3>Qué tienen en común</h3><p>Escena grabada de una mesa en vivo.</p></div>
-      <div class="panel panel-hi"><h3>La oportunidad</h3><p>Si el casino en vivo es prioridad de negocio, merece una prueba con presupuesto propio antes de descartarlo.</p></div>
-    </div>
-    <div class="works" style="margin-top:var(--s-5)">
-<article class="work">
-  <figure><img src="assets/creatividad/p53.jpg" alt="Anuncio CASINO VIDEO" loading="lazy"></figure>
-  <div class="work-body">
-    <p class="work-kind">#53, experiencia de producto, escena de casino</p>
-    <h3>CASINO VIDEO</h3>
-    <p>La mesa está en vivo, ¿vas a jugar?; crupier de blackjack.</p>
-    <div class="work-stats">
-      <span>índice<b>175</b></span>
-      <span>por registro<b>USD 3,35</b></span>
-      <span>registros<b>2</b></span>
-      <span>inversión<b>USD 7</b></span>
-    </div>
-  </div>
-</article>
-    </div>
-  </div>
-</section>
 
-<section class="band wrap" id="clics">
-  <hr class="divider">
-  <div class="head">
-    <h2>Más clics no es más registros</h2>
-    <p class="lede">El video de creadora es el recurso que más clics consigue y el que menos registra por clic. La imagen con la cifra grande hace lo contrario. Por eso un CTR alto no sirve para elegir piezas de registro.</p>
+      <div class="cr-ficha">
+      <h3>Experiencia de producto</h3>
+      <p class="mb-nota">Mostrar el juego en vez de una oferta, como la mesa de casino en vivo.</p>
+      <dl class="ad-kpis"><div class="ad-kpi"><dt class="ad-kpi__l">Por registro</dt><dd class="ad-kpi__n">USD 3,35</dd><dd class="ad-kpi__m">Período: <b>USD 2,21</b></dd></div><div class="ad-kpi"><dt class="ad-kpi__l">Índice</dt><dd class="ad-kpi__n">175</dd><dd class="ad-kpi__m">Frente al resto, <b>mismos meses</b></dd></div><div class="ad-kpi"><dt class="ad-kpi__l">Registros</dt><dd class="ad-kpi__n">2</dd><dd class="ad-kpi__m"><b>0,0%</b> del total</dd></div><div class="ad-kpi"><dt class="ad-kpi__l">Piezas</dt><dd class="ad-kpi__n">1</dd><dd class="ad-kpi__m"><b>USD 7</b> invertidos</dd></div></dl>
+      <div class="ad-grid mb-paneles">
+        <div class="ad-cap mb-col"><h3>Qué podría explicarlo</h3><p>Una sola pieza de casino en vivo, con USD 7. No hay base para concluir.</p></div>
+        <div class="ad-cap mb-col"><h3>Qué tienen en común</h3><p>Escena grabada de una mesa en vivo.</p></div>
+        <div class="ad-lectura"><h3 class="ad-lectura__k mb-lect-t">La oportunidad</h3><p>Si el casino en vivo es prioridad de negocio, merece una prueba con presupuesto propio antes de descartarlo.</p></div>
+      </div>
+      <div class="ad-grid cr-piezas">
+<article class="cr-pieza">
+  <figure><img src="assets/creatividad/p53.jpg" alt="Anuncio CASINO VIDEO" width="600" height="750" loading="lazy"></figure>
+  <div class="cr-pieza__cuerpo">
+    <p class="cr-pieza__tipo">#53, experiencia de producto, escena de casino</p>
+    <h4>CASINO VIDEO</h4>
+    <p class="cr-pieza__razon">La mesa está en vivo, ¿vas a jugar?; crupier de blackjack.</p>
   </div>
-  <div class="duo">
-    <figure class="figure grow">
-      <div class="axis"><span>Clics por cada 100 impresiones</span><span>por recurso</span></div>
-      <div class="bars"><div class="bar-row">
-    <div class="bar-head"><span class="name">Gráfico ilustrado</span><span class="val">0,84</span></div>
-    <div class="bar-track"><i class="" style="width:19.8%"></i></div>
-    <div class="bar-foot"><span>USD 18.534 invertidos</span></div>
-  </div>
-<div class="bar-row">
-    <div class="bar-head"><span class="name">Gráfico con modelo</span><span class="val">0,90</span></div>
-    <div class="bar-track"><i class="" style="width:21.2%"></i></div>
-    <div class="bar-foot"><span>USD 8.293 invertidos</span></div>
-  </div>
-<div class="bar-row">
-    <div class="bar-head"><span class="name">Creadora a cámara</span><span class="val">4,25</span></div>
-    <div class="bar-track"><i class="" style="width:100.0%"></i></div>
-    <div class="bar-foot"><span>USD 6.428 invertidos</span></div>
-  </div>
-<div class="bar-row">
-    <div class="bar-head"><span class="name">Gráfico de fútbol</span><span class="val">1,53</span></div>
-    <div class="bar-track"><i class="" style="width:35.9%"></i></div>
-    <div class="bar-foot"><span>USD 1.850 invertidos</span></div>
-  </div></div>
-    </figure>
-    <figure class="figure grow">
-      <div class="axis"><span>Registros por cada 100 clics</span><span>por recurso</span></div>
-      <div class="bars"><div class="bar-row">
-    <div class="bar-head"><span class="name">Gráfico ilustrado</span><span class="val">15,0</span></div>
-    <div class="bar-track"><i class="is-best" style="width:100.0%"></i></div>
-    <div class="bar-foot"><span>9.977 registros</span></div>
-  </div>
-<div class="bar-row">
-    <div class="bar-head"><span class="name">Gráfico con modelo</span><span class="val">11,3</span></div>
-    <div class="bar-track"><i class="" style="width:75.3%"></i></div>
-    <div class="bar-foot"><span>4.284 registros</span></div>
-  </div>
-<div class="bar-row">
-    <div class="bar-head"><span class="name">Creadora a cámara</span><span class="val">1,7</span></div>
-    <div class="bar-track"><i class="" style="width:11.4%"></i></div>
-    <div class="bar-foot"><span>1.272 registros</span></div>
-  </div>
-<div class="bar-row">
-    <div class="bar-head"><span class="name">Gráfico de fútbol</span><span class="val">4,0</span></div>
-    <div class="bar-track"><i class="" style="width:26.4%"></i></div>
-    <div class="bar-foot"><span>365 registros</span></div>
-  </div></div>
-    </figure>
-  </div>
-  <p class="note" style="margin-top:var(--s-5)">Creadora a cámara: <b>4,3</b> clics por cada 100 impresiones y <b>1,7</b> registros por cada 100 clics. Gráfico ilustrado: <b>0,8</b> clics y <b>15,0</b> registros; gráfico con modelo: <b>0,9</b> y <b>11,3</b>.</p>
-  <div class="duo" style="margin-top:var(--s-5)">
-    <div class="panel panel-hi"><h3>Lo que no dicen los costos sin ajustar</h3><p>Lo que no dicen los costos sin ajustar. Con la misma oferta de bono, los videos de creadora de enero a marzo costaron USD 5,86 por registro y las imágenes con modelo de agosto en adelante, 2,02. Medidos contra su propio mes, los dos quedan en 111: los videos no eran peores, corrieron en los meses caros.</p></div>
-  </div>
-</section>
+  <dl class="cr-pieza__datos">
+    <div><dt>Índice</dt><dd>175</dd></div>
+    <div><dt>Por registro</dt><dd>USD 3,35</dd></div>
+    <div><dt>Registros</dt><dd>2</dd></div>
+    <div><dt>Inversión</dt><dd>USD 7</dd></div>
+  </dl>
+</article>
+      </div>
+    </div>
+      
+      </div>
+    </section>
 
-<section class="band wrap" id="piezas">
-  <hr class="divider">
-  <div class="head">
-    <h2>Las piezas</h2>
-    <p class="lede">Todas las piezas con evidencia suficiente o señal prometedora, por estado. El número entre paréntesis es su índice; el nombre es el del anuncio en Meta.</p>
-  </div>
-  <div style="margin-top:var(--s-6)">
-    <h3 class="titulo-seccion">Ganadoras, 1</h3>
-    <p class="note">Evidencia suficiente e índice de 85 o menos.</p>
-    <div class="works" style="margin-top:var(--s-4)">
-<article class="work">
-  <figure><img src="assets/creatividad/p01.jpg" alt="Anuncio RETO" loading="lazy"></figure>
-  <div class="work-body">
-    <p class="work-kind">#1, recompensa recurrente, gráfico ilustrado</p>
-    <h3>RETO</h3>
-    <p>100 giros diarios, la suerte es tuya; dioses de tragamonedas ilustrados.</p>
-    <div class="work-stats">
-      <span>índice<b>55</b></span>
-      <span>por registro<b>USD 1,86</b></span>
-      <span>registros<b>9.964</b></span>
-      <span>inversión<b>USD 18.509</b></span>
-    </div>
-  </div>
-</article>
-    </div>
-  </div>
-  <div style="margin-top:var(--s-6)">
-    <h3 class="titulo-seccion">Prometedoras, 3</h3>
-    <p class="note">Baratas frente al resto, todavía sin el volumen para confirmarlo.</p>
-    <div class="works" style="margin-top:var(--s-4)">
-<article class="work">
-  <figure><img src="assets/creatividad/p34.jpg" alt="Anuncio *__Moto__Moto 0km Nov _ IG__20261117" loading="lazy"></figure>
-  <div class="work-body">
-    <p class="work-kind">#34, sorteos y premios, gráfico con modelo</p>
-    <h3>*__Moto__Moto 0km Nov _ IG__20261117</h3>
-    <p>Versión del 17-nov de la moto 0 km además de freebets, recargando con Agente Astrobet; dos personas saltan hacia la moto.</p>
-    <div class="work-stats">
-      <span>índice<b>49</b></span>
-      <span>por registro<b>USD 0,93</b></span>
-      <span>registros<b>41</b></span>
-      <span>inversión<b>USD 38</b></span>
-    </div>
-  </div>
-</article>
-<article class="work">
-  <figure><img src="assets/creatividad/p25.jpg" alt="Anuncio Imagen Estática | Premio | Sorteo Moto | 29-09-2026" loading="lazy"></figure>
-  <div class="work-body">
-    <p class="work-kind">#25, sorteos y premios, gráfico con modelo</p>
-    <h3>Imagen Estática | Premio | Sorteo Moto | 29-09-2026</h3>
-    <p>Participa por 1 moto 0 km y freebets recargando con Agente Astrobet.</p>
-    <div class="work-stats">
-      <span>índice<b>63</b></span>
-      <span>por registro<b>USD 1,13</b></span>
-      <span>registros<b>84</b></span>
-      <span>inversión<b>USD 95</b></span>
-    </div>
-  </div>
-</article>
-<article class="work">
-  <figure><img src="assets/creatividad/p41.jpg" alt="Anuncio V4 – 100 giros diarios" loading="lazy"></figure>
-  <div class="work-body">
-    <p class="work-kind">#41, recompensa recurrente, gráfico con modelo</p>
-    <h3>V4 – 100 giros diarios</h3>
-    <p>Mismo arte que #6: 100 giros diarios.</p>
-    <div class="work-stats">
-      <span>índice<b>83</b></span>
-      <span>por registro<b>USD 1,74</b></span>
-      <span>registros<b>20</b></span>
-      <span>inversión<b>USD 35</b></span>
-    </div>
-  </div>
-</article>
-    </div>
-  </div>
-  <div style="margin-top:var(--s-6)">
-    <h3 class="titulo-seccion">En el promedio, 5</h3>
-    <p class="note">Evidencia suficiente, entre 85 y 120.</p>
-    <div class="works" style="margin-top:var(--s-4)">
-<article class="work">
-  <figure><img src="assets/creatividad/p02.jpg" alt="Anuncio Imagen Estática | Bono | 100 Giros Diarios | 18-09-2026" loading="lazy"></figure>
-  <div class="work-body">
-    <p class="work-kind">#2, recompensa recurrente, gráfico con modelo</p>
-    <h3>Imagen Estática | Bono | 100 Giros Diarios | 18-09-2026</h3>
-    <p>100 giros diarios, diviértete ya; modelo frente a tragamonedas.</p>
-    <div class="work-stats">
-      <span>índice<b>99</b></span>
-      <span>por registro<b>USD 1,79</b></span>
-      <span>registros<b>1.923</b></span>
-      <span>inversión<b>USD 3.435</b></span>
-    </div>
-  </div>
-</article>
-<article class="work">
-  <figure><img src="assets/creatividad/p03.jpg" alt="Anuncio Imagen Estática | Beneficio | 30 Giros Gratis + 500% V2 | 24-09-2026" loading="lazy"></figure>
-  <div class="work-body">
-    <p class="work-kind">#3, bono de primera recarga, gráfico con modelo</p>
-    <h3>Imagen Estática | Beneficio | 30 Giros Gratis + 500% V2 | 24-09-2026</h3>
-    <p>Gana 30 giros gratis +500%; la creadora Emmy dentro del diseño.</p>
-    <div class="work-stats">
-      <span>índice<b>101</b></span>
-      <span>por registro<b>USD 1,79</b></span>
-      <span>registros<b>1.780</b></span>
-      <span>inversión<b>USD 3.192</b></span>
-    </div>
-  </div>
-</article>
-<article class="work">
-  <figure><img src="assets/creatividad/p04.jpg" alt="Anuncio PROMO VIDEO - EMMY 23/01" loading="lazy"></figure>
-  <div class="work-body">
-    <p class="work-kind">#4, bono de primera recarga, creadora a cámara</p>
-    <h3>PROMO VIDEO - EMMY 23/01</h3>
-    <p>Rótulo &#x27;Tu primer depósito desde $5&#x27; sobre la creadora.</p>
-    <div class="work-stats">
-      <span>índice<b>110</b></span>
-      <span>por registro<b>USD 5,76</b></span>
-      <span>registros<b>444</b></span>
-      <span>inversión<b>USD 2.558</b></span>
-    </div>
-  </div>
-</article>
-<article class="work">
-  <figure><img src="assets/creatividad/p07.jpg" alt="Anuncio PROMO VIDEO - CARLA#2 500%" loading="lazy"></figure>
-  <div class="work-body">
-    <p class="work-kind">#7, bono de primera recarga, creadora a cámara</p>
-    <h3>PROMO VIDEO - CARLA#2 500%</h3>
-    <p>Rótulo &#x27;Realiza tu primer recarga&#x27;.</p>
-    <div class="work-stats">
-      <span>índice<b>114</b></span>
-      <span>por registro<b>USD 6,30</b></span>
-      <span>registros<b>166</b></span>
-      <span>inversión<b>USD 1.046</b></span>
-    </div>
-  </div>
-</article>
-<article class="work">
-  <figure><img src="assets/creatividad/p05.jpg" alt="Anuncio PROMO VIDEO - CARLA 500% 23/01" loading="lazy"></figure>
-  <div class="work-body">
-    <p class="work-kind">#5, recompensa recurrente, creadora a cámara</p>
-    <h3>PROMO VIDEO - CARLA 500% 23/01</h3>
-    <p>El rótulo dice &#x27;Cumpliendo el reto casinero&#x27; aunque el anuncio se llama 500%.</p>
-    <div class="work-stats">
-      <span>índice<b>117</b></span>
-      <span>por registro<b>USD 4,63</b></span>
-      <span>registros<b>476</b></span>
-      <span>inversión<b>USD 2.203</b></span>
-    </div>
-  </div>
-</article>
-    </div>
-  </div>
-  <div style="margin-top:var(--s-6)">
-    <h3 class="titulo-seccion">Bajo desempeño, 4</h3>
-    <p class="note">Evidencia suficiente e índice de 120 o más.</p>
-    <div class="works" style="margin-top:var(--s-4)">
-<article class="work">
-  <figure><img src="assets/creatividad/p16.jpg" alt="Anuncio PROMO VIDEO - CARLA  05/08" loading="lazy"></figure>
-  <div class="work-body">
-    <p class="work-kind">#16, recompensa recurrente, creadora a cámara</p>
-    <h3>PROMO VIDEO - CARLA  05/08</h3>
-    <p>Rótulo &#x27;Jueves de giros&#x27; sobre la creadora en exteriores.</p>
-    <div class="work-stats">
-      <span>índice<b>121</b></span>
-      <span>por registro<b>USD 2,68</b></span>
-      <span>registros<b>112</b></span>
-      <span>inversión<b>USD 301</b></span>
-    </div>
-  </div>
-</article>
-<article class="work">
-  <figure><img src="assets/creatividad/p06.jpg" alt="Anuncio Imagen Estática | Bono | 30 Giros Gratis | 18-08-2026" loading="lazy"></figure>
-  <div class="work-body">
-    <p class="work-kind">#6, bono de primera recarga, gráfico con modelo</p>
-    <h3>Imagen Estática | Bono | 30 Giros Gratis | 18-08-2026</h3>
-    <p>30 giros, regístrate y recarga desde $5; modelo en mesa de casino.</p>
-    <div class="work-stats">
-      <span>índice<b>147</b></span>
-      <span>por registro<b>USD 2,94</b></span>
-      <span>registros<b>394</b></span>
-      <span>inversión<b>USD 1.159</b></span>
-    </div>
-  </div>
-</article>
-<article class="work">
-  <figure><img src="assets/creatividad/p14.jpg" alt="Anuncio 500%" loading="lazy"></figure>
-  <div class="work-body">
-    <p class="work-kind">#14, bono de primera recarga, gráfico de fútbol</p>
-    <h3>500%</h3>
-    <p>500% adicional, recarga desde $5; deportistas en acción.</p>
-    <div class="work-stats">
-      <span>índice<b>214</b></span>
-      <span>por registro<b>USD 4,57</b></span>
-      <span>registros<b>105</b></span>
-      <span>inversión<b>USD 480</b></span>
-    </div>
-  </div>
-</article>
-<article class="work">
-  <figure><img src="assets/creatividad/p10.jpg" alt="Anuncio CREYENTES 13/04 - #3" loading="lazy"></figure>
-  <div class="work-body">
-    <p class="work-kind">#10, sorteos y premios, gráfico de fútbol</p>
-    <h3>CREYENTES 13/04 - #3</h3>
-    <p>Participa por 1 de 5 viajes VIP para ver Ecuador vs Alemania; hincha con bandera.</p>
-    <div class="work-stats">
-      <span>índice<b>226</b></span>
-      <span>por registro<b>USD 5,14</b></span>
-      <span>registros<b>149</b></span>
-      <span>inversión<b>USD 766</b></span>
-    </div>
-  </div>
-</article>
-    </div>
-  </div>
-</section>
+<section class="ad-sec" id="clics" aria-labelledby="t-clics">
+      <div class="ad-wrap">
+      <header class="ad-sec-cab">
+        
+        <h2 id="t-clics">Más clics no es más registros</h2>
+        <p>El video de creadora es el recurso que más clics consigue y el que menos registra por clic. La imagen con la cifra grande hace lo contrario. Por eso un CTR alto no sirve para elegir piezas de registro.</p>
+      </header>
 
-<section class="band wrap" id="oportunidades">
-  <hr class="divider">
-  <div class="head">
-    <h2>Cinco oportunidades para planeación y creatividad</h2>
-    <p class="lede">Cada una parte de un hallazgo y termina en una hipótesis que se puede validar en la próxima tanda. Orientan; no piden copiar las piezas que ganaron.</p>
+      <div class="ad-grid cr-duo"><div><p class="cr-eje"><b>Clics por cada 100 impresiones</b><span>por recurso</span></p><figure class="ad-figura mb-barras mb-crece">
+        <div class="mb-barra">
+          <div class="mb-barra-cab"><span class="mb-barra-nombre">Gráfico ilustrado</span><b class="mb-barra-val">0,84</b></div>
+          <div class="ad-barra" style="--v:19.8%" role="img" aria-label="Gráfico ilustrado: 0,84"><span></span></div>
+          <span class="mb-barra-nota">USD 18.534 invertidos</span>
+        </div><div class="mb-barra">
+          <div class="mb-barra-cab"><span class="mb-barra-nombre">Gráfico con modelo</span><b class="mb-barra-val">0,90</b></div>
+          <div class="ad-barra" style="--v:21.2%" role="img" aria-label="Gráfico con modelo: 0,90"><span></span></div>
+          <span class="mb-barra-nota">USD 8.293 invertidos</span>
+        </div><div class="mb-barra">
+          <div class="mb-barra-cab"><span class="mb-barra-nombre">Creadora a cámara</span><b class="mb-barra-val">4,25</b></div>
+          <div class="ad-barra" style="--v:100.0%" role="img" aria-label="Creadora a cámara: 4,25"><span></span></div>
+          <span class="mb-barra-nota">USD 6.428 invertidos</span>
+        </div><div class="mb-barra">
+          <div class="mb-barra-cab"><span class="mb-barra-nombre">Gráfico de fútbol</span><b class="mb-barra-val">1,53</b></div>
+          <div class="ad-barra" style="--v:35.9%" role="img" aria-label="Gráfico de fútbol: 1,53"><span></span></div>
+          <span class="mb-barra-nota">USD 1.850 invertidos</span>
+        </div>
+        
+      </figure></div><div><p class="cr-eje"><b>Registros por cada 100 clics</b><span>por recurso</span></p><figure class="ad-figura mb-barras mb-crece">
+        <div class="mb-barra">
+          <div class="mb-barra-cab"><span class="mb-barra-nombre">Gráfico ilustrado</span><b class="mb-barra-val">15,0</b></div>
+          <div class="ad-barra ad-barra--on" style="--v:100.0%" role="img" aria-label="Gráfico ilustrado: 15,0"><span></span></div>
+          <span class="mb-barra-nota">9.977 registros</span>
+        </div><div class="mb-barra">
+          <div class="mb-barra-cab"><span class="mb-barra-nombre">Gráfico con modelo</span><b class="mb-barra-val">11,3</b></div>
+          <div class="ad-barra" style="--v:75.3%" role="img" aria-label="Gráfico con modelo: 11,3"><span></span></div>
+          <span class="mb-barra-nota">4.284 registros</span>
+        </div><div class="mb-barra">
+          <div class="mb-barra-cab"><span class="mb-barra-nombre">Creadora a cámara</span><b class="mb-barra-val">1,7</b></div>
+          <div class="ad-barra" style="--v:11.4%" role="img" aria-label="Creadora a cámara: 1,7"><span></span></div>
+          <span class="mb-barra-nota">1.272 registros</span>
+        </div><div class="mb-barra">
+          <div class="mb-barra-cab"><span class="mb-barra-nombre">Gráfico de fútbol</span><b class="mb-barra-val">4,0</b></div>
+          <div class="ad-barra" style="--v:26.4%" role="img" aria-label="Gráfico de fútbol: 4,0"><span></span></div>
+          <span class="mb-barra-nota">365 registros</span>
+        </div>
+        
+      </figure></div></div>
+
+      <p class="mb-nota">Creadora a cámara: <b>4,3</b> clics por cada 100 impresiones y <b>1,7</b> registros por cada 100 clics. Gráfico ilustrado: <b>0,8</b> clics y <b>15,0</b> registros; gráfico con modelo: <b>0,9</b> y <b>11,3</b>.</p>
+
+      <div class="ad-lectura"><h3 class="ad-lectura__k mb-lect-t">Lo que no dicen los costos sin ajustar</h3><p>Lo que no dicen los costos sin ajustar. Con la misma oferta de bono, los videos de creadora de enero a marzo costaron USD 5,86 por registro y las imágenes con modelo de agosto en adelante, 2,02. Medidos contra su propio mes, los dos quedan en 111: los videos no eran peores, corrieron en los meses caros.</p></div>
+      
+      </div>
+    </section>
+
+<section class="ad-sec" id="piezas" aria-labelledby="t-piezas">
+      <div class="ad-wrap">
+      <header class="ad-sec-cab">
+        
+        <h2 id="t-piezas">Las piezas</h2>
+        <p>Todas las piezas con evidencia suficiente o señal prometedora, por estado. El número entre paréntesis es su índice; el nombre es el del anuncio en Meta.</p>
+      </header>
+
+      <div class="cr-grupo">
+      <h3 class="mb-tit">Ganadoras, 1</h3>
+      <p class="mb-nota">Evidencia suficiente e índice de 85 o menos.</p>
+      <div class="ad-grid cr-piezas">
+<article class="cr-pieza">
+  <figure><img src="assets/creatividad/p01.jpg" alt="Anuncio RETO" width="600" height="750" loading="lazy"></figure>
+  <div class="cr-pieza__cuerpo">
+    <p class="cr-pieza__tipo">#1, recompensa recurrente, gráfico ilustrado</p>
+    <h4>RETO</h4>
+    <p class="cr-pieza__razon">100 giros diarios, la suerte es tuya; dioses de tragamonedas ilustrados.</p>
   </div>
-  <ol class="orders">
+  <dl class="cr-pieza__datos">
+    <div><dt>Índice</dt><dd>55</dd></div>
+    <div><dt>Por registro</dt><dd>USD 1,86</dd></div>
+    <div><dt>Registros</dt><dd>9.964</dd></div>
+    <div><dt>Inversión</dt><dd>USD 18.509</dd></div>
+  </dl>
+</article>
+      </div>
+    </div>
+
+      <div class="cr-grupo">
+      <h3 class="mb-tit">Prometedoras, 3</h3>
+      <p class="mb-nota">Baratas frente al resto, todavía sin el volumen para confirmarlo.</p>
+      <div class="ad-grid cr-piezas">
+<article class="cr-pieza">
+  <figure><img src="assets/creatividad/p34.jpg" alt="Anuncio *__Moto__Moto 0km Nov _ IG__20261117" width="600" height="750" loading="lazy"></figure>
+  <div class="cr-pieza__cuerpo">
+    <p class="cr-pieza__tipo">#34, sorteos y premios, gráfico con modelo</p>
+    <h4>*__Moto__Moto 0km Nov _ IG__20261117</h4>
+    <p class="cr-pieza__razon">Versión del 17-nov de la moto 0 km además de freebets, recargando con Agente Astrobet; dos personas saltan hacia la moto.</p>
+  </div>
+  <dl class="cr-pieza__datos">
+    <div><dt>Índice</dt><dd>49</dd></div>
+    <div><dt>Por registro</dt><dd>USD 0,93</dd></div>
+    <div><dt>Registros</dt><dd>41</dd></div>
+    <div><dt>Inversión</dt><dd>USD 38</dd></div>
+  </dl>
+</article>
+<article class="cr-pieza">
+  <figure><img src="assets/creatividad/p25.jpg" alt="Anuncio Imagen Estática | Premio | Sorteo Moto | 29-09-2026" width="600" height="750" loading="lazy"></figure>
+  <div class="cr-pieza__cuerpo">
+    <p class="cr-pieza__tipo">#25, sorteos y premios, gráfico con modelo</p>
+    <h4>Imagen Estática | Premio | Sorteo Moto | 29-09-2026</h4>
+    <p class="cr-pieza__razon">Participa por 1 moto 0 km y freebets recargando con Agente Astrobet.</p>
+  </div>
+  <dl class="cr-pieza__datos">
+    <div><dt>Índice</dt><dd>63</dd></div>
+    <div><dt>Por registro</dt><dd>USD 1,13</dd></div>
+    <div><dt>Registros</dt><dd>84</dd></div>
+    <div><dt>Inversión</dt><dd>USD 95</dd></div>
+  </dl>
+</article>
+<article class="cr-pieza">
+  <figure><img src="assets/creatividad/p41.jpg" alt="Anuncio V4 – 100 giros diarios" width="600" height="750" loading="lazy"></figure>
+  <div class="cr-pieza__cuerpo">
+    <p class="cr-pieza__tipo">#41, recompensa recurrente, gráfico con modelo</p>
+    <h4>V4 – 100 giros diarios</h4>
+    <p class="cr-pieza__razon">Mismo arte que #6: 100 giros diarios.</p>
+  </div>
+  <dl class="cr-pieza__datos">
+    <div><dt>Índice</dt><dd>83</dd></div>
+    <div><dt>Por registro</dt><dd>USD 1,74</dd></div>
+    <div><dt>Registros</dt><dd>20</dd></div>
+    <div><dt>Inversión</dt><dd>USD 35</dd></div>
+  </dl>
+</article>
+      </div>
+    </div>
+
+      <div class="cr-grupo">
+      <h3 class="mb-tit">En el promedio, 5</h3>
+      <p class="mb-nota">Evidencia suficiente, entre 85 y 120.</p>
+      <div class="ad-grid cr-piezas">
+<article class="cr-pieza">
+  <figure><img src="assets/creatividad/p02.jpg" alt="Anuncio Imagen Estática | Bono | 100 Giros Diarios | 18-09-2026" width="600" height="750" loading="lazy"></figure>
+  <div class="cr-pieza__cuerpo">
+    <p class="cr-pieza__tipo">#2, recompensa recurrente, gráfico con modelo</p>
+    <h4>Imagen Estática | Bono | 100 Giros Diarios | 18-09-2026</h4>
+    <p class="cr-pieza__razon">100 giros diarios, diviértete ya; modelo frente a tragamonedas.</p>
+  </div>
+  <dl class="cr-pieza__datos">
+    <div><dt>Índice</dt><dd>99</dd></div>
+    <div><dt>Por registro</dt><dd>USD 1,79</dd></div>
+    <div><dt>Registros</dt><dd>1.923</dd></div>
+    <div><dt>Inversión</dt><dd>USD 3.435</dd></div>
+  </dl>
+</article>
+<article class="cr-pieza">
+  <figure><img src="assets/creatividad/p03.jpg" alt="Anuncio Imagen Estática | Beneficio | 30 Giros Gratis + 500% V2 | 24-09-2026" width="600" height="750" loading="lazy"></figure>
+  <div class="cr-pieza__cuerpo">
+    <p class="cr-pieza__tipo">#3, bono de primera recarga, gráfico con modelo</p>
+    <h4>Imagen Estática | Beneficio | 30 Giros Gratis + 500% V2 | 24-09-2026</h4>
+    <p class="cr-pieza__razon">Gana 30 giros gratis +500%; la creadora Emmy dentro del diseño.</p>
+  </div>
+  <dl class="cr-pieza__datos">
+    <div><dt>Índice</dt><dd>101</dd></div>
+    <div><dt>Por registro</dt><dd>USD 1,79</dd></div>
+    <div><dt>Registros</dt><dd>1.780</dd></div>
+    <div><dt>Inversión</dt><dd>USD 3.192</dd></div>
+  </dl>
+</article>
+<article class="cr-pieza">
+  <figure><img src="assets/creatividad/p04.jpg" alt="Anuncio PROMO VIDEO - EMMY 23/01" width="600" height="750" loading="lazy"></figure>
+  <div class="cr-pieza__cuerpo">
+    <p class="cr-pieza__tipo">#4, bono de primera recarga, creadora a cámara</p>
+    <h4>PROMO VIDEO - EMMY 23/01</h4>
+    <p class="cr-pieza__razon">Rótulo &#x27;Tu primer depósito desde $5&#x27; sobre la creadora.</p>
+  </div>
+  <dl class="cr-pieza__datos">
+    <div><dt>Índice</dt><dd>110</dd></div>
+    <div><dt>Por registro</dt><dd>USD 5,76</dd></div>
+    <div><dt>Registros</dt><dd>444</dd></div>
+    <div><dt>Inversión</dt><dd>USD 2.558</dd></div>
+  </dl>
+</article>
+<article class="cr-pieza">
+  <figure><img src="assets/creatividad/p07.jpg" alt="Anuncio PROMO VIDEO - CARLA#2 500%" width="600" height="750" loading="lazy"></figure>
+  <div class="cr-pieza__cuerpo">
+    <p class="cr-pieza__tipo">#7, bono de primera recarga, creadora a cámara</p>
+    <h4>PROMO VIDEO - CARLA#2 500%</h4>
+    <p class="cr-pieza__razon">Rótulo &#x27;Realiza tu primer recarga&#x27;.</p>
+  </div>
+  <dl class="cr-pieza__datos">
+    <div><dt>Índice</dt><dd>114</dd></div>
+    <div><dt>Por registro</dt><dd>USD 6,30</dd></div>
+    <div><dt>Registros</dt><dd>166</dd></div>
+    <div><dt>Inversión</dt><dd>USD 1.046</dd></div>
+  </dl>
+</article>
+<article class="cr-pieza">
+  <figure><img src="assets/creatividad/p05.jpg" alt="Anuncio PROMO VIDEO - CARLA 500% 23/01" width="600" height="750" loading="lazy"></figure>
+  <div class="cr-pieza__cuerpo">
+    <p class="cr-pieza__tipo">#5, recompensa recurrente, creadora a cámara</p>
+    <h4>PROMO VIDEO - CARLA 500% 23/01</h4>
+    <p class="cr-pieza__razon">El rótulo dice &#x27;Cumpliendo el reto casinero&#x27; aunque el anuncio se llama 500%.</p>
+  </div>
+  <dl class="cr-pieza__datos">
+    <div><dt>Índice</dt><dd>117</dd></div>
+    <div><dt>Por registro</dt><dd>USD 4,63</dd></div>
+    <div><dt>Registros</dt><dd>476</dd></div>
+    <div><dt>Inversión</dt><dd>USD 2.203</dd></div>
+  </dl>
+</article>
+      </div>
+    </div>
+
+      <div class="cr-grupo">
+      <h3 class="mb-tit">Bajo desempeño, 4</h3>
+      <p class="mb-nota">Evidencia suficiente e índice de 120 o más.</p>
+      <div class="ad-grid cr-piezas">
+<article class="cr-pieza">
+  <figure><img src="assets/creatividad/p16.jpg" alt="Anuncio PROMO VIDEO - CARLA  05/08" width="600" height="750" loading="lazy"></figure>
+  <div class="cr-pieza__cuerpo">
+    <p class="cr-pieza__tipo">#16, recompensa recurrente, creadora a cámara</p>
+    <h4>PROMO VIDEO - CARLA  05/08</h4>
+    <p class="cr-pieza__razon">Rótulo &#x27;Jueves de giros&#x27; sobre la creadora en exteriores.</p>
+  </div>
+  <dl class="cr-pieza__datos">
+    <div><dt>Índice</dt><dd>121</dd></div>
+    <div><dt>Por registro</dt><dd>USD 2,68</dd></div>
+    <div><dt>Registros</dt><dd>112</dd></div>
+    <div><dt>Inversión</dt><dd>USD 301</dd></div>
+  </dl>
+</article>
+<article class="cr-pieza">
+  <figure><img src="assets/creatividad/p06.jpg" alt="Anuncio Imagen Estática | Bono | 30 Giros Gratis | 18-08-2026" width="600" height="750" loading="lazy"></figure>
+  <div class="cr-pieza__cuerpo">
+    <p class="cr-pieza__tipo">#6, bono de primera recarga, gráfico con modelo</p>
+    <h4>Imagen Estática | Bono | 30 Giros Gratis | 18-08-2026</h4>
+    <p class="cr-pieza__razon">30 giros, regístrate y recarga desde $5; modelo en mesa de casino.</p>
+  </div>
+  <dl class="cr-pieza__datos">
+    <div><dt>Índice</dt><dd>147</dd></div>
+    <div><dt>Por registro</dt><dd>USD 2,94</dd></div>
+    <div><dt>Registros</dt><dd>394</dd></div>
+    <div><dt>Inversión</dt><dd>USD 1.159</dd></div>
+  </dl>
+</article>
+<article class="cr-pieza">
+  <figure><img src="assets/creatividad/p14.jpg" alt="Anuncio 500%" width="600" height="750" loading="lazy"></figure>
+  <div class="cr-pieza__cuerpo">
+    <p class="cr-pieza__tipo">#14, bono de primera recarga, gráfico de fútbol</p>
+    <h4>500%</h4>
+    <p class="cr-pieza__razon">500% adicional, recarga desde $5; deportistas en acción.</p>
+  </div>
+  <dl class="cr-pieza__datos">
+    <div><dt>Índice</dt><dd>214</dd></div>
+    <div><dt>Por registro</dt><dd>USD 4,57</dd></div>
+    <div><dt>Registros</dt><dd>105</dd></div>
+    <div><dt>Inversión</dt><dd>USD 480</dd></div>
+  </dl>
+</article>
+<article class="cr-pieza">
+  <figure><img src="assets/creatividad/p10.jpg" alt="Anuncio CREYENTES 13/04 - #3" width="600" height="750" loading="lazy"></figure>
+  <div class="cr-pieza__cuerpo">
+    <p class="cr-pieza__tipo">#10, sorteos y premios, gráfico de fútbol</p>
+    <h4>CREYENTES 13/04 - #3</h4>
+    <p class="cr-pieza__razon">Participa por 1 de 5 viajes VIP para ver Ecuador vs Alemania; hincha con bandera.</p>
+  </div>
+  <dl class="cr-pieza__datos">
+    <div><dt>Índice</dt><dd>226</dd></div>
+    <div><dt>Por registro</dt><dd>USD 5,14</dd></div>
+    <div><dt>Registros</dt><dd>149</dd></div>
+    <div><dt>Inversión</dt><dd>USD 766</dd></div>
+  </dl>
+</article>
+      </div>
+    </div>
+      
+      </div>
+    </section>
+
+<section class="ad-sec" id="oportunidades" aria-labelledby="t-oportunidades">
+      <div class="ad-wrap">
+      <header class="ad-sec-cab">
+        
+        <h2 id="t-oportunidades">Cinco oportunidades para planeación y creatividad</h2>
+        <p>Cada una parte de un hallazgo y termina en una hipótesis que se puede validar en la próxima tanda. Orientan; no piden copiar las piezas que ganaron.</p>
+      </header>
+
+      <ol class="cr-ordenes">
     <li>
-      <div><h3>Una nueva familia de recompensa recurrente</h3></div>
+      <h3>Una nueva familia de recompensa recurrente</h3>
       <div>
         <p><b>Hallazgo.</b> Recompensa recurrente, índice 60 y 79% de los registros. RETO se encareció desde agosto y salió en octubre; los 100 giros con modelo lo reemplazaron a USD 1,75.</p>
         <p><b>Interpretación.</b> La mecánica convence; la ejecución se desgasta con el tiempo.</p>
@@ -867,7 +1019,7 @@
       </div>
     </li>
     <li>
-      <div><h3>La creadora dentro del diseño</h3></div>
+      <h3>La creadora dentro del diseño</h3>
       <div>
         <p><b>Hallazgo.</b> Con Emmy, los 30 giros costaron USD 1,61 en octubre; con modelo genérico, índice 147. Al recibir el 74% de la inversión de noviembre subió a 1,91.</p>
         <p><b>Interpretación.</b> Una cara reconocible le da credibilidad a una oferta que pide recargar, pero una sola cara se gasta como cualquier pieza.</p>
@@ -876,7 +1028,7 @@
       </div>
     </li>
     <li>
-      <div><h3>Video que cierra con la cifra</h3></div>
+      <h3>Video que cierra con la cifra</h3>
       <div>
         <p><b>Hallazgo.</b> El video consigue cinco veces más clics, pero registra 1,7 de cada 100 contra 13,4 de la imagen.</p>
         <p><b>Interpretación.</b> El video atrae curiosos; la persona llega al sitio sin una razón concreta para registrarse.</p>
@@ -885,7 +1037,7 @@
       </div>
     </li>
     <li>
-      <div><h3>El sorteo como extra, no como promesa</h3></div>
+      <h3>El sorteo como extra, no como promesa</h3>
       <div>
         <p><b>Hallazgo.</b> Sorteos y premios, índice 192; la pieza de viajes VIP, 226. La moto 0 km con freebets, en cambio, registró 125 personas con USD 133.</p>
         <p><b>Interpretación.</b> Un premio incierto pesa menos que uno seguro; sumado a un beneficio garantizado, el sorteo deja de restar.</p>
@@ -894,7 +1046,7 @@
       </div>
     </li>
     <li>
-      <div><h3>El partido amarrado a la recompensa</h3></div>
+      <h3>El partido amarrado a la recompensa</h3>
       <div>
         <p><b>Hallazgo.</b> Fútbol y Selección, índice 324 con poca inversión; consigue clics, no registros.</p>
         <p><b>Interpretación.</b> El partido trae atención pero no dice qué se gana al registrarse.</p>
@@ -903,31 +1055,25 @@
       </div>
     </li>
   </ol>
-  <div class="duo" style="margin-top:var(--s-6)">
-    <div class="panel"><h3>Para validar con pauta antes de compartir</h3><p>#5 se llama 500% pero su rótulo dice &#x27;Cumpliendo el reto casinero&#x27;: está en recompensa recurrente.</p><p>#25 y #34 (la moto 0 km) piden recargar con Agente Astrobet: confirmar que sus registros son de jugadores y no de agentes.</p><p>#23, #49 y #63 tienen la oferta solo en la voz o no la muestran en el fotograma revisado.</p><p>Los depósitos no entran al análisis. El evento purchase de Meta cuenta compras repetidas (una pieza de USD 8 registra 659), así que no separa piezas.</p><p>Remarketing, Agente Astrobet y Seguidores quedan fuera porque no optimizan registro. Una pieza que corrió también ahí se mide solo con su parte de captación.</p></div>
-  </div>
-</section>
 
-<section class="colophon wrap">
-  <dl>
-    <dt>Cuenta</dt><dd>Astrobet Ecuador, Meta Ads</dd>
-    <dt>Período</dt><dd>1 de ene de 2026 a 26 de nov de 2026</dd>
-    <dt>Resultado</dt><dd>Registro completo (complete_registration de Meta), por fecha de conversión</dd>
-    <dt>Alcance</dt><dd>Campañas que optimizan registro: Promociones, Casino y Sportsbook. Remarketing, Agente Astrobet y Seguidores quedan fuera porque persiguen otro resultado.</dd>
-    <dt>Moneda</dt><dd>USD a 3.400 COP por dólar. Es la misma tasa del análisis de Meta de enero a noviembre, así que los dólares de los dos documentos se comparan directo.</dd>
-    <dt>Pieza</dt><dd>Un creativo único (mismo video o misma imagen), sumado en todos los conjuntos donde corrió</dd>
-    <dt>Índice</dt><dd>Costo por registro de la pieza o del grupo frente al resto de la cuenta en sus mismos meses, sin incluirse. 100 es igual al resto.</dd>
-    <dt>Clasificación</dt><dd>Hecha mirando cada fotograma y leyendo cada copy, no por el nombre del anuncio</dd>
-    <dt>Datos leídos</dt><dd>27 de nov de 2026</dd>
-  </dl>
-</section>
+      <div class="ad-aviso"><h3 class="ad-aviso__k mb-lect-t">Para validar con pauta antes de compartir</h3><p>#5 se llama 500% pero su rótulo dice &#x27;Cumpliendo el reto casinero&#x27;: está en recompensa recurrente.</p><p>#25 y #34 (la moto 0 km) piden recargar con Agente Astrobet: confirmar que sus registros son de jugadores y no de agentes.</p><p>#23, #49 y #63 tienen la oferta solo en la voz o no la muestran en el fotograma revisado.</p><p>Los depósitos no entran al análisis. El evento purchase de Meta cuenta compras repetidas (una pieza de USD 8 registra 659), así que no separa piezas.</p><p>Remarketing, Agente Astrobet y Seguidores quedan fuera porque no optimizan registro. Una pieza que corrió también ahí se mide solo con su parte de captación.</p></div>
+      
+      </div>
+    </section>
 
+<section class="ad-sec" aria-label="Cómo se hizo el análisis">
+      <div class="ad-wrap">
+        <dl class="ad-grid cr-colofon"><div class="ad-stat"><dt class="ad-stat__m">Cuenta</dt><dd>Astrobet Ecuador, Meta Ads</dd></div><div class="ad-stat"><dt class="ad-stat__m">Período</dt><dd>1 de ene de 2026 a 26 de nov de 2026</dd></div><div class="ad-stat"><dt class="ad-stat__m">Resultado</dt><dd>Registro completo (complete_registration de Meta), por fecha de conversión</dd></div><div class="ad-stat"><dt class="ad-stat__m">Alcance</dt><dd>Campañas que optimizan registro: Promociones, Casino y Sportsbook. Remarketing, Agente Astrobet y Seguidores quedan fuera porque persiguen otro resultado.</dd></div><div class="ad-stat"><dt class="ad-stat__m">Moneda</dt><dd>USD a 3.400 COP por dólar. Es la misma tasa del análisis de Meta de enero a noviembre, así que los dólares de los dos documentos se comparan directo.</dd></div><div class="ad-stat"><dt class="ad-stat__m">Pieza</dt><dd>Un creativo único (mismo video o misma imagen), sumado en todos los conjuntos donde corrió</dd></div><div class="ad-stat"><dt class="ad-stat__m">Índice</dt><dd>Costo por registro de la pieza o del grupo frente al resto de la cuenta en sus mismos meses, sin incluirse. 100 es igual al resto.</dd></div><div class="ad-stat"><dt class="ad-stat__m">Clasificación</dt><dd>Hecha mirando cada fotograma y leyendo cada copy, no por el nombre del anuncio</dd></div><div class="ad-stat"><dt class="ad-stat__m">Datos leídos</dt><dd>30 de nov de 2026</dd></div></dl>
+      </div>
+    </section>
 </main>
 
-<footer class="footer">
-  <span>Astrobet Ecuador, informe creativo</span>
-  <span>Juega con responsabilidad, +18</span>
+<footer class="ad-foot">
+  <div class="ad-foot__in">
+    <span>Astrobet Ecuador, informe creativo</span>
+    <span>Juega con responsabilidad, +18</span>
+    <span>Enero a noviembre 2026</span>
+  </div>
 </footer>
-
 </body>
 </html>

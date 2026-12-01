@@ -5,508 +5,580 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Estrategia de Meta para Astrobet Ecuador: logros de 2026, estructura actual y la estructura hacia el depósito, con públicos, medición, recorrido del usuario, creatividad y el concepto creativo llevado a tácticas de Meta.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#f4f4f1">
+  <meta name="theme-color" content="#F7F6F2">
   <title>Astrobet | Estrategia Meta hacia el depósito</title>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="../assets/css/adcom.css">
-  <script defer src="../assets/js/adcom.js"></script>
+  <link rel="stylesheet" href="../assets/ds/fonts.css">
+  <link rel="stylesheet" href="../assets/css/adcom-v2.css?v=20261130">
+  <style>
+    /* Página nativa de v2: solo componentes ad-* y tokens del sistema, ningún valor suelto.
+       Lo propio lleva prefijo xp- (piezas que faltan en el kit) o ax- (figuras de este documento). */
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-padding-top:calc(var(--nav-height) + var(--target-min))}
+    body{margin:0;background:var(--washi);color:var(--sumi)}
+    img{max-width:100%}
+    .xp-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+    /* Encabezado: marca y enlaces de sección, con scroll local si no caben */
+    .ad-nav__in{flex-wrap:nowrap}
+    .ad-nav__links{flex:0 1 auto;min-width:0;flex-wrap:nowrap;gap:var(--space-2);overflow-x:auto;scrollbar-width:thin}
+    .ad-nav__links a{flex:none;padding-inline:var(--space-2);border-radius:var(--radius-pill);white-space:nowrap}
+    .ad-nav__links a:hover{color:var(--sumi)}
+    .ad-marca{flex:none}
+    @media (max-width:900px){
+      .ad-nav__in{flex-wrap:wrap;row-gap:0}
+      .ad-nav__links{flex:1 0 100%}
+    }
+
+    /* Portada */
+    .ad-hero .ad-lead{max-width:64ch}
+    .xp-hero-cifras{margin-block-start:var(--space-12)}
+    .xp-hero-cifras .ad-stat__n{font-size:clamp(32px,3.6vw,44px);white-space:nowrap}
+
+    /* Panel de texto: título y párrafo. Candidato a componente ad-panel. */
+    .xp-panel{min-width:0;padding:var(--space-6);background:var(--papel);border:1px solid var(--piedra);border-radius:var(--radius-card)}
+    .ad-sec--papel .xp-panel{background:var(--washi)}
+    .xp-panel--hi{border-color:var(--sumi)}
+    .xp-panel h3{margin:0 0 var(--space-2);font-size:19px;line-height:1.25;letter-spacing:-.01em}
+    .xp-panel p{margin:0;font-size:15px;color:var(--tinta-secundaria)}
+    .xp-panel p+p{margin-block-start:var(--space-2)}
+    .xp-panel b{color:var(--sumi)}
+    .xp-pie{margin:var(--space-4) 0 0;max-width:80ch;font-size:14px;color:var(--tinta-suave)}
+    .xp-sub{margin:var(--space-12) 0 var(--space-4)}
+    .xp-sub h3{margin:0;font-size:clamp(22px,2.4vw,28px);line-height:1.2;letter-spacing:-.02em}
+    .xp-sub p{margin:var(--space-2) 0 0;max-width:68ch;font-size:16px;color:var(--tinta-secundaria)}
+    .xp-sub:first-child{margin-block-start:0}
+    .xp-sub+.ad-pasos{margin-block-start:var(--space-12)}
+    .xp-bloque{margin-block-start:var(--space-8)}
+    .xp-tabla table{min-width:760px}
+    .xp-tabla--ancha table{min-width:980px}
+    .xp-tabla tbody th{font-weight:500;text-align:left}
+    .xp-tabla td{color:var(--tinta-secundaria)}
+    .ad-sec-cab a,.xp-pie a,.ad-figura figcaption a{color:var(--sumi);text-underline-offset:3px}
+
+    /* Barras: comparación de valores. Fila compacta (meses) y fila apilada (reparto). */
+    .ax-barras{display:grid;gap:var(--space-4);margin:0;padding:0;list-style:none}
+    .ax-barras li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-2) var(--space-4);align-items:center}
+    .ax-barras .ad-barra{grid-column:1/-1}
+    .ax-nm{font-size:15px;color:var(--sumi)}
+    .ax-val{font-family:var(--font-display);font-size:22px;font-weight:300;letter-spacing:-.02em;text-align:right;font-variant-numeric:tabular-nums}
+    .ax-ft{grid-column:1/-1;font-size:13px;color:var(--tinta-suave)}
+    .ax-barras--mes li{grid-template-columns:44px minmax(0,1fr) 64px;gap:2px var(--space-4)}
+    .ax-barras--mes .ad-barra{grid-column:2}
+    .ax-barras--mes .ax-nm{grid-column:1;grid-row:1}
+    .ax-barras--mes .ax-val{grid-column:3;grid-row:1;font-size:20px}
+    .ax-barras--mes .ax-ft{grid-column:2;grid-row:2}
+    .ax-figura-cab{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-2) var(--space-6)}
+
+    /* Órdenes: título a la izquierda, explicación a la derecha */
+    .ax-ordenes{margin:0;padding:0;list-style:none;border-top:1px solid var(--piedra)}
+    .ax-ordenes li{display:grid;grid-template-columns:auto minmax(0,2fr) minmax(0,3fr);gap:var(--space-4) var(--space-8);align-items:baseline;padding-block:var(--space-6);border-bottom:1px solid var(--piedra)}
+    .ax-ordenes h3{margin:0;font-size:clamp(19px,2vw,24px);line-height:1.2;letter-spacing:-.015em}
+    .ax-ordenes p{margin:0;font-size:16px;color:var(--tinta-secundaria)}
+    .ax-ordenes .ad-n{align-self:start}
+    @media (max-width:760px){.ax-ordenes li{grid-template-columns:auto minmax(0,1fr)}.ax-ordenes li p{grid-column:2}}
+
+    /* Rol de cada campaña: tres columnas de texto bajo una línea */
+    .ax-rol{padding-block:var(--space-8);border-top:1px solid var(--piedra)}
+    .ax-rol:first-of-type{border-top:0;padding-block-start:0}
+    .ax-rol>header{margin-block-end:var(--space-6)}
+    .ax-rol h3{margin:0;font-size:clamp(22px,2.6vw,32px);line-height:1.15;letter-spacing:-.02em}
+    .ax-rol>header .xp-pie{margin-block-start:var(--space-2)}
+    .ax-rol-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:var(--space-6) var(--space-8)}
+    .ax-rol-c{padding-block-start:var(--space-4);border-top:1px solid var(--sumi)}
+    .ax-rol-c--hi{border-top-width:3px;padding-block-start:calc(var(--space-4) - 2px)}
+    .ax-rol-c h4{margin:0 0 var(--space-2);font-size:17px;line-height:1.25}
+    .ax-rol-c p{margin:0;font-size:15px;color:var(--tinta-secundaria)}
+    .ax-rol-c p+p{margin-block-start:var(--space-2)}
+    .ax-rol-c b{color:var(--sumi)}
+
+    /* Reglas sí / no: la forma distingue (línea continua o punteada), no el color */
+    .ax-reglas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:var(--space-8)}
+    .ax-reglas>div{padding-block-start:var(--space-4);border-top:3px solid var(--sumi)}
+    .ax-reglas>div.is-no{border-top-style:dotted}
+    .ax-reglas h3{margin:0 0 var(--space-4);font-size:22px;letter-spacing:-.015em}
+    .ax-reglas ol{margin:0;padding:0;list-style:none}
+    .ax-reglas li{padding-block:var(--space-4);border-top:1px solid var(--piedra)}
+    .ax-reglas li b{display:block;font-size:16px}
+    .ax-reglas li p{margin:2px 0 0;font-size:15px;color:var(--tinta-secundaria)}
+
+    /* Cifras de eventos del píxel */
+    .ad-kpis dd{margin-block:0;margin-inline-start:0}
+
+    /* Journey */
+    .ax-scroll{overflow-x:auto;background:var(--papel);border:1px solid var(--piedra);border-radius:var(--radius-panel)}
+    .ax-journey{display:block;width:100%;min-width:900px;height:auto}
+    .ad-datos{margin-block-start:var(--space-6)}
+    .ad-datos .ad-tabla{margin-block-start:var(--space-2)}
+
+    /* Piezas creativas */
+    .ax-pieza{display:flex;flex-direction:column;gap:var(--space-2);min-width:0}
+    .ax-pieza figure{margin:0 0 var(--space-2);overflow:hidden;background:var(--crema);border:1px solid var(--piedra);border-radius:var(--radius-card)}
+    .ax-pieza img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+    .ax-pieza .ax-k{font-size:13px;color:var(--tinta-suave)}
+    .ax-pieza h3{margin:0;font-size:19px;line-height:1.25;letter-spacing:-.01em}
+    .ax-pieza p{margin:0;font-size:15px;color:var(--tinta-secundaria)}
+    .ax-stats{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-6);margin-block-start:auto;padding-block-start:var(--space-4);border-top:1px solid var(--piedra)}
+    .ax-stats span{display:flex;flex-direction:column;font-size:13px;color:var(--tinta-suave)}
+    .ax-stats b{font-family:var(--font-display);font-size:20px;font-weight:300;letter-spacing:-.02em;color:var(--sumi)}
+
+    /* Cierre y colofón */
+    .ad-cierre h2{margin:0}
+    .ad-sec--oscuro .ad-sec-cab{margin-block-end:var(--space-12)}
+    .xp-ficha-ancha{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+    .xp-ficha-ancha dd{font-size:15px;color:var(--tinta-secundaria)}
+  </style>
+  <link rel="icon" type="image/png" href="../assets/favicon-adcom.png">
+  <link rel="apple-touch-icon" href="../assets/ds/logos/apple-touch-icon.png">
 </head>
 <body>
 <a class="skip-link" href="#logros">Ir a los logros</a>
 
-<header class="masthead">
-  <a class="wordmark" href="../index.html"><i></i>Astrobet <span>estrategia Meta</span></a>
-  <nav aria-label="Secciones"><a href="#logros">Logros</a><a href="#hoy">Hoy</a><a href="#destino">Propuesta</a><a href="#publicos">Públicos</a><a href="#medicion">Medición</a><a href="#roles">Roles</a><a href="#recorrido">Journey</a><a href="#creatividad">Piezas</a><a href="#concepto">Concepto</a><a href="#plan">Plan</a></nav>
-  <span class="stamp">Octubre 2026</span>
+<header class="ad-nav">
+  <nav class="ad-nav__in" aria-label="Secciones">
+    <a class="ad-marca" href="../index.html"><img src="../assets/logos/adcom-wordmark.png" alt="Adcom" width="96" height="22"><i>Astrobet · estrategia Meta</i></a>
+    <div class="ad-nav__links"><a href="#logros">Logros</a><a href="#hoy">Hoy</a><a href="#destino">Propuesta</a><a href="#publicos">Públicos</a><a href="#medicion">Medición</a><a href="#roles">Roles</a><a href="#recorrido">Journey</a><a href="#creatividad">Piezas</a><a href="#concepto">Concepto</a><a href="#plan">Plan</a></div>
+  </nav>
 </header>
 
 <main id="top">
 
-<section class="opening wrap">
-  <h1>Estrategia de Meta: <em>del registro al depósito</em></h1>
-  <p class="lede">En 2026 Meta bajó el costo del registro de Astrobet a un cuarto y multiplicó los registros por trece. El siguiente paso es que la cuenta trabaje para el depósito: una estructura con captación, depósito y remarketing, públicos que separan a quien ya se registró de quien todavía no, y un evento de primer depósito que Meta pueda usar para optimizar. A eso se suma el concepto creativo, «Astrobet, la marca que vive el fútbol desde el barrio», convertido en tácticas de Meta que se miden.</p>
-  <div class="opening-meta">
-    <div><b>13.222</b>registros entre el 1 de enero y el 11 de octubre</div>
-    <div><b>USD 33.806</b>invertidos en Meta</div>
-    <div><b>USD 1,67</b>el mejor costo por registro, en julio</div>
-    <div><b>-74%</b>en el costo por registro, de febrero a julio</div>
+<section class="ad-hero" aria-labelledby="titulo">
+  <div class="ad-wrap">
+    <p class="ad-eyebrow">Octubre 2026</p>
+    <h1 id="titulo"><span class="ad-ln">Estrategia de Meta:</span> <span class="ad-ln">del registro al <span class="ad-hl">depósito</span></span></h1>
+    <p class="ad-lead">En 2026 Meta bajó el costo del registro de Astrobet a un cuarto y multiplicó los registros por trece. El siguiente paso es que la cuenta trabaje para el depósito: una estructura con captación, depósito y remarketing, públicos que separan a quien ya se registró de quien todavía no, y un evento de primer depósito que Meta pueda usar para optimizar. A eso se suma el concepto creativo, «Astrobet, la marca que vive el fútbol desde el barrio», convertido en tácticas de Meta que se miden.</p>
+    <div class="ad-cifras xp-hero-cifras">
+      <div class="ad-stat ad-stat--lg"><span class="ad-stat__n">13.222</span><span class="ad-stat__l">registros entre el 1 de enero y el 11 de octubre</span></div>
+      <div class="ad-stat ad-stat--lg"><span class="ad-stat__n">USD 33.806</span><span class="ad-stat__l">invertidos en Meta</span></div>
+      <div class="ad-stat ad-stat--lg"><span class="ad-stat__n">USD 1,67</span><span class="ad-stat__l">el mejor costo por registro, en julio</span></div>
+      <div class="ad-stat ad-stat--lg"><span class="ad-stat__n"><span class="ad-fill">-74%</span></span><span class="ad-stat__l">en el costo por registro, de febrero a julio</span></div>
+    </div>
   </div>
 </section>
 
-<section class="slab" id="logros">
-  <div class="wrap">
-    <h2>Logros con Meta en 2026</h2>
-    <p class="lede">Cifras de la cuenta completa, en USD a 3.400 COP por dólar. El costo por registro divide toda la inversión de la cuenta entre los registros que mide Meta.</p>
-    <div class="calls">
-      <div class="call">
-        <h3>Costo por registro: -74%</h3>
-        <p>De USD 6,38 en febrero a USD 1,67 en julio. En septiembre y octubre se sostiene entre USD 2,31 y 2,40, menos de la mitad que a inicio de año.</p>
-        <span class="verdict">Costo por registro</span>
+<section class="ad-sec ad-sec--papel" id="logros" aria-labelledby="t-logros">
+  <div class="ad-wrap">
+    <header class="ad-sec-cab"><h2 id="t-logros">Logros con Meta en 2026</h2><p>Cifras de la cuenta completa, en USD a 3.400 COP por dólar. El costo por registro divide toda la inversión de la cuenta entre los registros que mide Meta.</p></header>
+    <div class="ad-grid" style="--col:330px">
+      <article class="ad-card"><span class="ad-card__n">Costo por registro</span><h3 class="ad-card__t">Costo por registro: -74%</h3><p class="ad-card__d">De USD 6,38 en febrero a USD 1,67 en julio. En septiembre y octubre se sostiene entre USD 2,31 y 2,40, menos de la mitad que a inicio de año.</p></article>
+      <article class="ad-card"><span class="ad-card__n">Volumen</span><h3 class="ad-card__t">Registros al mes: 13 veces más</h3><p class="ad-card__d">De 201 en enero a 2.659 en julio. Después del Mundial la cuenta mantiene un piso de unos 1.700 al mes, más de ocho veces enero.</p></article>
+      <article class="ad-card"><span class="ad-card__n">Eficiencia</span><h3 class="ad-card__t">+82% de registros con +6% de inversión</h3><p class="ad-card__d">Entre abril y julio los registros subieron 82% con 6% más de inversión. La mejora vino del aprendizaje de las campañas y de la creatividad.</p></article>
+      <article class="ad-card"><span class="ad-card__n">Promociones</span><h3 class="ad-card__t">Promociones: 88% de la inversión</h3><p class="ad-card__d">Promociones concentra el 88% de la inversión y trajo 12.965 registros a USD 2,31. En los últimos 30 días su costo por registro bajó a USD 1,97.</p></article>
+      <article class="ad-card"><span class="ad-card__n">Índice 54</span><h3 class="ad-card__t">Recompensa recurrente: 87% de los registros</h3><p class="ad-card__d">La recompensa recurrente, como los 100 giros diarios, trajo el 87% de los registros y costó 46% menos que el resto de la cuenta en sus mismos meses.</p></article>
+      <article class="ad-card is-on"><span class="ad-card__n">La siguiente etapa</span><h3 class="ad-card__t">Depositantes: de 9 a 30 al mes</h3><p class="ad-card__d">Según Google Analytics, los usuarios con depósito que llegaron por Meta pasaron de 9 al mes en enero a 30 en septiembre, con un máximo de 50 en mayo.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="ad-sec" id="evolucion" aria-labelledby="t-evolucion">
+  <div class="ad-wrap">
+    <header class="ad-sec-cab"><h2 id="t-evolucion">Costo por registro, mes a mes</h2><p>La inversión mensual se estabilizó desde abril entre USD 3.900 y 4.500. Lo que cambió fue cuánto rinde cada dólar.</p></header>
+    <figure class="ad-figura">
+      <figcaption class="ax-figura-cab"><span>Costo por registro de la cuenta, por mes</span><span>USD</span></figcaption>
+      <ul class="ax-barras ax-barras--mes">
+        <li><span class="ax-nm">ene</span><div class="ad-barra" style="--v:90.3%" role="img" aria-label="ene: 5,76"><span></span></div><span class="ax-val">5,76</span><span class="ax-ft">USD 1.158 y 201 registros</span></li>
+        <li><span class="ax-nm">feb</span><div class="ad-barra" style="--v:100%" role="img" aria-label="feb: 6,38"><span></span></div><span class="ax-val">6,38</span><span class="ax-ft">USD 2.130 y 334 registros</span></li>
+        <li><span class="ax-nm">mar</span><div class="ad-barra" style="--v:77.7%" role="img" aria-label="mar: 4,96"><span></span></div><span class="ax-val">4,96</span><span class="ax-ft">USD 3.630 y 732 registros</span></li>
+        <li><span class="ax-nm">abr</span><div class="ad-barra" style="--v:45.1%" role="img" aria-label="abr: 2,88"><span></span></div><span class="ax-val">2,88</span><span class="ax-ft">USD 4.210 y 1.463 registros</span></li>
+        <li><span class="ax-nm">may</span><div class="ad-barra" style="--v:41.7%" role="img" aria-label="may: 2,66"><span></span></div><span class="ax-val">2,66</span><span class="ax-ft">USD 4.212 y 1.583 registros</span></li>
+        <li><span class="ax-nm">jun</span><div class="ad-barra" style="--v:28.8%" role="img" aria-label="jun: 1,84"><span></span></div><span class="ax-val">1,84</span><span class="ax-ft">USD 3.924 y 2.136 registros</span></li>
+        <li><span class="ax-nm">jul</span><div class="ad-barra ad-barra--on" style="--v:26.2%" role="img" aria-label="jul: 1,67, el mejor mes"><span></span></div><span class="ax-val">1,67</span><span class="ax-ft">USD 4.448 y 2.659 registros, el mejor mes</span></li>
+        <li><span class="ax-nm">ago</span><div class="ad-barra" style="--v:40.1%" role="img" aria-label="ago: 2,56"><span></span></div><span class="ax-val">2,56</span><span class="ax-ft">USD 4.360 y 1.701 registros</span></li>
+        <li><span class="ax-nm">sep</span><div class="ad-barra" style="--v:37.6%" role="img" aria-label="sep: 2,40"><span></span></div><span class="ax-val">2,40</span><span class="ax-ft">USD 4.189 y 1.743 registros</span></li>
+        <li><span class="ax-nm">oct</span><div class="ad-barra" style="--v:36.2%" role="img" aria-label="oct: 2,31"><span></span></div><span class="ax-val">2,31</span><span class="ax-ft">USD 1.547 y 670 registros, del 1 al 11</span></li>
+      </ul>
+    </figure>
+    <div class="ad-grid xp-bloque" style="--col:420px">
+      <div class="xp-panel xp-panel--hi"><h3>Agosto y septiembre: unos 1.700 registros al mes</h3><p>Agosto y septiembre cerraron con unos 1.700 registros al mes. El reto ya no es conseguir registros baratos: es que una parte mayor de ellos deposite.</p></div>
+      <div class="xp-panel"><h3>Meta hoy optimiza al registro, no al depósito</h3><p>Todas las campañas de captación optimizan al registro completo, y por eso el costo bajó tanto. Para que baje el costo del depósito, Meta tiene que poder ver y optimizar el depósito.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ad-sec ad-sec--papel" id="hoy" aria-labelledby="t-hoy">
+  <div class="ad-wrap">
+    <header class="ad-sec-cab"><h2 id="t-hoy">Estructura actual de la cuenta</h2><p>Estructura activa leída de la cuenta el 12 de octubre de 2026. La inversión es la de los últimos 30 días.</p></header>
+    <div class="ad-tabla xp-tabla xp-tabla--ancha">
+      <table>
+        <caption>Campañas activas de la cuenta · leídas el 12 de octubre de 2026 · inversión de los últimos 30 días en USD</caption>
+        <thead><tr><th scope="col">Campaña</th><th scope="col">Trabajo</th><th scope="col">Evento que optimiza</th><th scope="col">Público</th><th scope="col">Atribución</th><th scope="col" class="valor">Inversión, 30 días</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Promociones</th><td>Captación, con cuatro conjuntos activos, uno por oferta</td><td>Registro completo</td><td>Advantage+ con intereses de deportes y apuestas, Ecuador, 18 años o más, sin exclusiones</td><td>1 día tras clic</td><td class="valor">USD 3.538, 83%</td></tr>
+          <tr><th scope="row">Remarketing - Depósitos</th><td>Llevar al primer depósito</td><td>Evento personalizado FTD</td><td>Lista «RETARGETING» de 10.000 a 12.000 personas, con Advantage+ activo</td><td>1 día tras clic</td><td class="valor">USD 445, 10%</td></tr>
+          <tr><th scope="row">Agente Astrobet</th><td>Captar agentes</td><td>Clics en el enlace</td><td>Amplio, Ecuador</td><td>1 día tras clic</td><td class="valor">USD 265, 6%</td></tr>
+          <tr><th scope="row">Casino, Sportsbook y Seguidores</th><td>Pruebas de producto y comunidad</td><td>-</td><td>-</td><td>-</td><td class="valor">En pausa</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ad-grid xp-bloque" style="--col:420px">
+      <div class="xp-panel xp-panel--hi"><h3>No hay campaña de adquisición a depósito</h3><p>Toda la captación optimiza al registro completo. Meta busca a quien se registra, no a quien deposita: el depósito llega solo si el registrado decide hacerlo después.</p></div>
+      <div class="xp-panel"><h3>El remarketing optimiza a FTD, que casi no se registra</h3><p>En las últimas 24 horas el píxel registró 360 registros y 567 depósitos, pero el evento FTD se disparó 6 veces. En todo el año Meta atribuyó al remarketing 12 eventos personalizados de depósito: no hay señal para aprender, y Meta necesita del orden de 50 por semana en cada conjunto.</p></div>
+      <div class="xp-panel"><h3>Advantage+ está activo en el remarketing</h3><p>Con Advantage+ activo, la lista «RETARGETING» funciona como sugerencia y Meta puede mostrar los anuncios fuera de ella. En remarketing la lista debe ser un límite.</p></div>
+      <div class="xp-panel"><h3>No hay públicos del sitio, similares ni exclusiones</h3><p>La cuenta tiene dos listas cargadas a mano y ningún público de visitantes, registrados o depositantes, ni similares. La captación no excluye a quien ya se registró o depositó, así que parte de la inversión puede volver sobre clientes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ad-sec" id="destino" aria-labelledby="t-destino">
+  <div class="ad-wrap">
+    <header class="ad-sec-cab"><h2 id="t-destino">Estructura propuesta: captación, depósito y remarketing</h2><p>La captación de registros sigue siendo el motor. Se suman una campaña que busca el depósito desde el primer contacto, un remarketing que solo habla con quien ya conoce la marca y una campaña de contenido que lleva el concepto creativo a Meta.</p></header>
+    <div class="ad-tabla xp-tabla xp-tabla--ancha">
+      <table>
+        <caption>Campañas propuestas: evento que optimiza, público, creatividad y KPI de cada una</caption>
+        <thead><tr><th scope="col">Campaña</th><th scope="col">Evento que optimiza</th><th scope="col">Público</th><th scope="col">Creatividad</th><th scope="col">KPI</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Captación de registros</th><td>Registro completo</td><td>Advantage+ con controles: Ecuador, 18 años o más, sin registrados, depositantes ni autoexcluidos</td><td>Recompensa recurrente, con una familia nueva</td><td>Costo por registro</td></tr>
+          <tr><th scope="row">Adquisición a depósito, nueva</th><td>Todos los depósitos con valor al inicio; primer depósito cuando tenga volumen</td><td>Advantage+ con similares de depositantes como sugerencia y depositantes excluidos</td><td>Bono de primera recarga con una creadora, «recarga desde $5»</td><td>Costo por primer depósito y valor depositado</td></tr>
+          <tr><th scope="row">Remarketing a depósito</th><td>Primer depósito</td><td>Solo registrados sin depósito y visitantes de 30 días, con Advantage+ apagado</td><td>Bono de primera recarga como recordatorio</td><td>Costo por primer depósito</td></tr>
+          <tr><th scope="row">Contenido: fútbol desde el barrio, nueva</th><td>ThruPlay (reproducción de 15 s)</td><td>Amplio por región, 18 años o más, sin registrados</td><td>Series de historias del fútbol local, sin oferta</td><td>Costo por ThruPlay y costo por registro de quien vio las series</td></tr>
+          <tr><th scope="row">Apoyo: Agente Astrobet</th><td>Clics en el enlace</td><td>Amplio, Ecuador</td><td>Captación de agentes</td><td>Costo por clic</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="ad-figura xp-bloque">
+      <figcaption class="ax-figura-cab"><span>Reparto inicial propuesto sobre la inversión actual, unos USD 4.250 al mes</span><span>% del presupuesto</span></figcaption>
+      <ul class="ax-barras">
+        <li><span class="ax-nm">Captación de registros</span><span class="ax-val">45%</span><div class="ad-barra ad-barra--on" style="--v:45%" role="img" aria-label="Captación de registros: 45%"><span></span></div><span class="ax-ft">Unos USD 1.910 al mes</span></li>
+        <li><span class="ax-nm">Adquisición a depósito</span><span class="ax-val">25%</span><div class="ad-barra" style="--v:25%" role="img" aria-label="Adquisición a depósito: 25%"><span></span></div><span class="ax-ft">Unos USD 1.060 al mes</span></li>
+        <li><span class="ax-nm">Remarketing a depósito</span><span class="ax-val">15%</span><div class="ad-barra" style="--v:15%" role="img" aria-label="Remarketing a depósito: 15%"><span></span></div><span class="ax-ft">Unos USD 640 al mes</span></li>
+        <li><span class="ax-nm">Contenido: fútbol desde el barrio</span><span class="ax-val">10%</span><div class="ad-barra" style="--v:10%" role="img" aria-label="Contenido: fútbol desde el barrio: 10%"><span></span></div><span class="ax-ft">Unos USD 425 al mes, piloto</span></li>
+        <li><span class="ax-nm">Apoyo: Agente Astrobet</span><span class="ax-val">5%</span><div class="ad-barra" style="--v:5%" role="img" aria-label="Apoyo: Agente Astrobet: 5%"><span></span></div><span class="ax-ft">Unos USD 210 al mes</span></li>
+      </ul>
+    </figure>
+    <div class="ad-grid xp-bloque" style="--col:420px">
+      <div class="xp-panel xp-panel--hi"><h3>Depósito: un solo conjunto al inicio</h3><p>En los últimos 30 días Meta atribuyó unos 200 eventos de depósito a toda la cuenta. Alcanza para que un conjunto aprenda, no varios. Por eso el depósito arranca en un conjunto, sin dividir por oferta, y con la campaña en objetivo Ventas para poder optimizar por valor más adelante.</p></div>
+      <div class="xp-panel"><h3>Contenido: piloto con el 10%</h3><p>Sale de la captación, que pasa del 55% al 45%. Se escala solo si quien vio las series se registra a un costo igual o menor que la captación en frío. El reparto se revisa cada mes y se mueve como máximo un 15% por vez, para no reiniciar el aprendizaje.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ad-sec ad-sec--papel" id="roles" aria-labelledby="t-roles">
+  <div class="ad-wrap">
+    <header class="ad-sec-cab"><h2 id="t-roles">Rol de cada campaña</h2><p>Meta es el único canal, así que el trabajo se reparte entre campañas: qué queremos de cada una, qué acciones pueden funcionar y por qué es la campaña indicada para ese tramo del journey.</p></header>
+    <article class="ax-rol">
+      <header><h3>Captación de registros</h3><p class="xp-pie">Actúa en el journey: 1. Descubre, 2. Visita el sitio y 3. Se registra</p></header>
+      <div class="ax-rol-cols">
+        <div class="ax-rol-c ax-rol-c--hi"><h4>Qué queremos</h4><p>Mantener el volumen de registros, unos 1.700 al mes, a un costo cercano al actual (USD 1,97 en los últimos 30 días) y pagando solo por personas nuevas.</p><p><b>KPI:</b> costo por registro y proporción de registros que llegan a depósito.</p></div>
+        <div class="ax-rol-c"><h4>Acciones que pueden funcionar</h4><p>Excluir registrados, depositantes y autoexcluidos.</p><p>Consolidar los cuatro conjuntos en uno o dos, con las ofertas como anuncios.</p><p>Abrir una familia nueva de recompensa recurrente.</p><p>Excluir Audience Network en su formato clásico.</p><p>Rotar piezas cuando suba la frecuencia, hoy 4,7 en 30 días.</p></div>
+        <div class="ax-rol-c"><h4>Por qué esta campaña</h4><p>Es la campaña probada: 12.965 registros a USD 2,31 en el año.</p><p>El registro tiene señal de sobra para que Meta optimice.</p><p>Cada registro alimenta los públicos del remarketing.</p></div>
       </div>
-      <div class="call">
-        <h3>Registros al mes: 13 veces más</h3>
-        <p>De 201 en enero a 2.659 en julio. Después del Mundial la cuenta mantiene un piso de unos 1.700 al mes, más de ocho veces enero.</p>
-        <span class="verdict">Volumen</span>
+    </article>
+    <article class="ax-rol">
+      <header><h3>Adquisición a depósito, nueva</h3><p class="xp-pie">Actúa en el journey: 1. Descubre y 4. Primer depósito</p></header>
+      <div class="ax-rol-cols">
+        <div class="ax-rol-c ax-rol-c--hi"><h4>Qué queremos</h4><p>Encontrar desde el primer contacto a personas con probabilidad de depositar, no solo de registrarse.</p><p><b>KPI:</b> costo por primer depósito y valor depositado.</p></div>
+        <div class="ax-rol-c"><h4>Acciones que pueden funcionar</h4><p>Objetivo Ventas, en un solo conjunto.</p><p>Optimizar a todos los depósitos con valor y pasar a FTD cuando tenga volumen.</p><p>Advantage+ con similares de depositantes como sugerencia.</p><p>Bono de primera recarga con una creadora conocida dentro de la pieza.</p><p>Atribución de 7 días tras clic.</p></div>
+        <div class="ax-rol-c"><h4>Por qué esta campaña</h4><p>Hoy ninguna campaña busca a quien deposita.</p><p>El depósito llega días después del registro y necesita su propia señal.</p><p>Es la base para optimizar por valor del depósito.</p></div>
       </div>
-      <div class="call">
-        <h3>+82% de registros con +6% de inversión</h3>
-        <p>Entre abril y julio los registros subieron 82% con 6% más de inversión. La mejora vino del aprendizaje de las campañas y de la creatividad.</p>
-        <span class="verdict">Eficiencia</span>
+    </article>
+    <article class="ax-rol">
+      <header><h3>Remarketing a depósito</h3><p class="xp-pie">Actúa en el journey: 2. Visita el sitio, 3. Se registra y 4. Primer depósito</p></header>
+      <div class="ax-rol-cols">
+        <div class="ax-rol-c ax-rol-c--hi"><h4>Qué queremos</h4><p>Que quien se registró y no depositó haga su primer depósito en los primeros días.</p><p><b>KPI:</b> costo por primer depósito y proporción de registrados que depositan en 30 días.</p></div>
+        <div class="ax-rol-c"><h4>Acciones que pueden funcionar</h4><p>Segmentos de 0 a 3 días y de 4 a 30 días desde el registro.</p><p>Advantage+ apagado: la lista es un límite.</p><p>Depositantes y autoexcluidos siempre fuera.</p><p>Mensaje de bono, «recarga desde $5», con una creadora.</p><p>UTM propio para leerlo en Analytics.</p></div>
+        <div class="ax-rol-c"><h4>Por qué esta campaña</h4><p>El registrado ya mostró intención: es el público más cercano al depósito.</p><p>Unos 1.700 registros al mes mantienen el segmento con volumen.</p><p>Hoy optimiza a un evento que casi no se registra y su lista funciona como sugerencia.</p></div>
       </div>
-      <div class="call">
-        <h3>Promociones: 88% de la inversión</h3>
-        <p>Promociones concentra el 88% de la inversión y trajo 12.965 registros a USD 2,31. En los últimos 30 días su costo por registro bajó a USD 1,97.</p>
-        <span class="verdict">Promociones</span>
+    </article>
+    <article class="ax-rol">
+      <header><h3>Contenido: fútbol desde el barrio, nueva</h3><p class="xp-pie">Actúa en el journey: 1. Descubre y 2. Visita el sitio</p></header>
+      <div class="ax-rol-cols">
+        <div class="ax-rol-c ax-rol-c--hi"><h4>Qué queremos</h4><p>Que Astrobet se reconozca como parte del fútbol de cada región y que quien vea las historias llegue al registro más barato.</p><p><b>KPI:</b> costo por ThruPlay y costo por registro de quien vio las series.</p></div>
+        <div class="ax-rol-c"><h4>Acciones que pueden funcionar</h4><p>Series de 30 a 60 s en Reels, con cortes de 15 s para Stories.</p><p>Optimizar a ThruPlay, por región y con registrados excluidos.</p><p>Sin oferta en la pieza: cierre con la marca y «juega con responsabilidad».</p><p>Quien vea el 50% entra a la captación como sugerencia.</p><p>Creadores y jugadores de cada región, no deportistas genéricos.</p></div>
+        <div class="ax-rol-c"><h4>Por qué esta campaña</h4><p>Lleva el concepto creativo a un objetivo que Meta sabe optimizar.</p><p>Crea públicos de video que hoy no existen para captación y remarketing.</p><p>Separa la marca de la conversión: con deportistas, la misma oferta rindió índice 214.</p></div>
       </div>
-      <div class="call">
-        <h3>Recompensa recurrente: 87% de los registros</h3>
-        <p>La recompensa recurrente, como los 100 giros diarios, trajo el 87% de los registros y costó 46% menos que el resto de la cuenta en sus mismos meses.</p>
-        <span class="verdict">Índice 54</span>
+    </article>
+    <article class="ax-rol">
+      <header><h3>Apoyo: Agente Astrobet</h3><p class="xp-pie">Actúa en el journey: 1. Descubre</p></header>
+      <div class="ax-rol-cols">
+        <div class="ax-rol-c ax-rol-c--hi"><h4>Qué queremos</h4><p>Captar agentes para la red de Astrobet con clics de bajo costo.</p><p><b>KPI:</b> costo por clic.</p></div>
+        <div class="ax-rol-c"><h4>Acciones que pueden funcionar</h4><p>Mantener la campaña de tráfico con su presupuesto acotado.</p><p>Leerla aparte, para que sus clics no se mezclen con la captación de registros.</p></div>
+        <div class="ax-rol-c"><h4>Por qué esta campaña</h4><p>Sostiene la red de agentes con el 6% de la inversión.</p><p>Su objetivo es distinto al de las demás campañas, por eso se mide por separado.</p></div>
       </div>
-      <div class="call">
-        <h3>Depositantes: de 9 a 30 al mes</h3>
-        <p>Según Google Analytics, los usuarios con depósito que llegaron por Meta pasaron de 9 al mes en enero a 30 en septiembre, con un máximo de 50 en mayo.</p>
-        <span class="verdict">La siguiente etapa</span>
+    </article>
+  </div>
+</section>
+
+<section class="ad-sec" id="captacion" aria-labelledby="t-captacion">
+  <div class="ad-wrap">
+    <header class="ad-sec-cab"><h2 id="t-captacion">Captación de registros: qué cambia</h2><p>Promociones ya demostró escala. Los cambios cuidan que cada dólar vaya a personas nuevas y que el aprendizaje no se reparta entre demasiados conjuntos.</p></header>
+    <ol class="ax-ordenes">
+      <li><span class="ad-n ad-n--md" aria-hidden="true">1</span><h3>Excluir a quien ya se registró o depositó</h3><p>Registrados de 180 días, depositantes y autoexcluidos quedan fuera de la captación. En Advantage+ las exclusiones son controles que Meta respeta; los públicos que se incluyen son solo sugerencias.</p></li>
+      <li><span class="ad-n ad-n--md" aria-hidden="true">2</span><h3>Menos conjuntos, más aprendizaje</h3><p>Hoy hay cuatro conjuntos activos, uno por oferta. Consolidarlos en uno o dos, con las ofertas como anuncios dentro, concentra los registros y deja que Meta elija la pieza.</p></li>
+      <li><span class="ad-n ad-n--md" aria-hidden="true">3</span><h3>Una familia creativa nueva para la recompensa recurrente</h3><p>La mecánica de los 100 giros diarios funciona, pero la pieza RETO se encarece desde agosto. La recomendación del informe creativo es contar el mismo premio de otras formas: el calendario de la semana, un contador de días o un personaje que entrega los giros.</p></li>
+      <li><span class="ad-n ad-n--md" aria-hidden="true">4</span><h3>Mover el presupuesto a las ubicaciones que rinden</h3><p>En el análisis de enero a septiembre, Audience Network en su formato clásico costó unas diez veces más por registro que el feed de Facebook, e Instagram Stories fue la ubicación más eficiente. Excluir el formato clásico de Audience Network libera presupuesto sin perder volumen.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="ad-sec ad-sec--papel" id="remarketing" aria-labelledby="t-remarketing">
+  <div class="ad-wrap">
+    <header class="ad-sec-cab"><h2 id="t-remarketing">Remarketing a depósito: segmentos y mensajes</h2><p>El remarketing habla solo con quien ya conoce la marca. Los públicos se arman con el píxel, así que se actualizan solos, sin cargar listas a mano.</p></header>
+    <div class="ad-tabla xp-tabla">
+      <table>
+        <caption>Segmentos de remarketing a depósito: cómo se arma cada uno, mensaje y presión</caption>
+        <thead><tr><th scope="col">Segmento</th><th scope="col">Cómo se arma</th><th scope="col">Mensaje</th><th scope="col">Presión</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Registrados sin depósito, de 0 a 3 días</th><td>Registro completo en 3 días, sin depósito en 180 días</td><td>Bono de primera recarga, «recarga desde $5»</td><td>La más alta: es la ventana en que la persona todavía tiene la intención</td></tr>
+          <tr><th scope="row">Registrados sin depósito, de 4 a 30 días</th><td>Registro completo en 30 días, sin los de 0 a 3 días y sin depositantes</td><td>Recompensa recurrente más el bono, con una creadora</td><td>Media, con tope de frecuencia semanal</td></tr>
+          <tr><th scope="row">Visitantes sin registro, de 1 a 30 días</th><td>Visitas al sitio en 30 días, sin registrados</td><td>Recompensa recurrente: una razón para volver y registrarse</td><td>Media</td></tr>
+          <tr><th scope="row">Siempre fuera</th><td>Depositantes de 180 días y lista de autoexcluidos del CRM</td><td>-</td><td>-</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ad-grid xp-bloque" style="--col:420px">
+      <div class="xp-panel xp-panel--hi"><h3>Remarketing sin Advantage+</h3><p>Con Advantage+ el público incluido es solo una sugerencia. En remarketing se usa el público original para que los anuncios no salgan de los segmentos.</p></div>
+      <div class="xp-panel"><h3>UTM propio para el remarketing</h3><p>El análisis de enero a septiembre encontró depósitos atribuidos a dos etiquetas distintas, RETAR y FRONTNUE, que también usan afiliados. Fijar un UTM propio deja ver en Analytics cuánto deposita el remarketing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ad-sec" id="publicos" aria-labelledby="t-publicos">
+  <div class="ad-wrap">
+    <header class="ad-sec-cab"><h2 id="t-publicos">Públicos: personalizados, similares y Advantage+</h2><p>Hoy la cuenta tiene dos listas. Estos son los públicos que se crean y dónde se usa cada uno.</p></header>
+    <div class="ad-tabla xp-tabla xp-tabla--ancha">
+      <table>
+        <caption>Públicos que se crean: tipo, fuente, ventana de tiempo y uso</caption>
+        <thead><tr><th scope="col">Público</th><th scope="col">Tipo</th><th scope="col">Fuente</th><th scope="col">Ventana</th><th scope="col">Uso</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Visitantes del sitio</th><td>Personalizado</td><td>Píxel, visitas</td><td>30 días</td><td>Incluir en remarketing</td></tr>
+          <tr><th scope="row">Registrados</th><td>Personalizado</td><td>Píxel, registro completo</td><td>3, 30 y 180 días</td><td>Excluir de captación; incluir en remarketing si no depositó</td></tr>
+          <tr><th scope="row">Depositantes</th><td>Personalizado</td><td>Píxel, primer depósito y depósitos</td><td>180 días</td><td>Excluir de captación y remarketing; semilla de similares</td></tr>
+          <tr><th scope="row">Interacción en redes y video</th><td>Personalizado</td><td>Perfiles y videos de Astrobet</td><td>90 días</td><td>Remarketing liviano para pedir el registro</td></tr>
+          <tr><th scope="row">Depositantes con valor</th><td>Lista del CRM</td><td>Correo o teléfono y valor depositado</td><td>Actualización semanal</td><td>Semilla de similares por valor</td></tr>
+          <tr><th scope="row">Autoexcluidos</th><td>Lista del CRM</td><td>Correo o teléfono</td><td>Actualización semanal</td><td>Excluir de todas las campañas</td></tr>
+          <tr><th scope="row">Similar al 1% de depositantes</th><td>Similar</td><td>Depositantes de Ecuador</td><td>-</td><td>Sugerencia en adquisición a depósito</td></tr>
+          <tr><th scope="row">Similar de 1 a 3% de alto valor</th><td>Similar</td><td>Depositantes con valor del CRM</td><td>-</td><td>Prueba en adquisición a depósito</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ax-reglas xp-bloque">
+      <div class="is-yes">
+        <h3>Advantage+ sí</h3>
+        <ol>
+          <li><b>Captación de registros</b><p>Hay señal de sobra, unos 1.700 registros al mes, y Meta ya aprendió a encontrarlos.</p></li>
+          <li><b>Adquisición a depósito</b><p>Con los similares de depositantes como sugerencia y los depositantes excluidos como control.</p></li>
+          <li><b>Siempre con controles</b><p>Ecuador, 18 años o más y las exclusiones son límites que Meta respeta. La edad mínima no se negocia en apuestas.</p></li>
+        </ol>
+      </div>
+      <div class="is-no">
+        <h3>Advantage+ no</h3>
+        <ol>
+          <li><b>Remarketing</b><p>La lista tiene que ser un límite. Si se vuelve sugerencia, el remarketing deja de serlo.</p></li>
+          <li><b>Eventos sin volumen</b><p>Si el evento casi no se dispara, Meta amplía el público sin señal para guiarse. Primero se arregla la medición.</p></li>
+          <li><b>Pruebas de producto con públicos chicos</b><p>Casino o Sportsbook necesitan un público definido para que la prueba diga algo del producto.</p></li>
+        </ol>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band wrap" id="evolucion">
-  <div class="head">
-    <h2>Costo por registro, mes a mes</h2>
-    <p class="lede">La inversión mensual se estabilizó desde abril entre USD 3.900 y 4.500. Lo que cambió fue cuánto rinde cada dólar.</p>
-  </div>
-  <figure class="figure grow">
-    <div class="axis"><span>Costo por registro de la cuenta, por mes</span><span>USD</span></div>
-    <div class="bars">
-      <div class="bar-row"><div class="bar-head"><span class="name">ene</span><span class="val">5,76</span></div><div class="bar-track"><i style="width:90.3%"></i></div><div class="bar-foot"><span>USD 1.158 y 201 registros</span></div></div>
-      <div class="bar-row"><div class="bar-head"><span class="name">feb</span><span class="val">6,38</span></div><div class="bar-track"><i style="width:100%"></i></div><div class="bar-foot"><span>USD 2.130 y 334 registros</span></div></div>
-      <div class="bar-row"><div class="bar-head"><span class="name">mar</span><span class="val">4,96</span></div><div class="bar-track"><i style="width:77.7%"></i></div><div class="bar-foot"><span>USD 3.630 y 732 registros</span></div></div>
-      <div class="bar-row"><div class="bar-head"><span class="name">abr</span><span class="val">2,88</span></div><div class="bar-track"><i style="width:45.1%"></i></div><div class="bar-foot"><span>USD 4.210 y 1.463 registros</span></div></div>
-      <div class="bar-row"><div class="bar-head"><span class="name">may</span><span class="val">2,66</span></div><div class="bar-track"><i style="width:41.7%"></i></div><div class="bar-foot"><span>USD 4.212 y 1.583 registros</span></div></div>
-      <div class="bar-row"><div class="bar-head"><span class="name">jun</span><span class="val">1,84</span></div><div class="bar-track"><i style="width:28.8%"></i></div><div class="bar-foot"><span>USD 3.924 y 2.136 registros</span></div></div>
-      <div class="bar-row"><div class="bar-head"><span class="name">jul</span><span class="val">1,67</span></div><div class="bar-track"><i class="is-best" style="width:26.2%"></i></div><div class="bar-foot"><span>USD 4.448 y 2.659 registros, el mejor mes</span></div></div>
-      <div class="bar-row"><div class="bar-head"><span class="name">ago</span><span class="val">2,56</span></div><div class="bar-track"><i style="width:40.1%"></i></div><div class="bar-foot"><span>USD 4.360 y 1.701 registros</span></div></div>
-      <div class="bar-row"><div class="bar-head"><span class="name">sep</span><span class="val">2,40</span></div><div class="bar-track"><i style="width:37.6%"></i></div><div class="bar-foot"><span>USD 4.189 y 1.743 registros</span></div></div>
-      <div class="bar-row"><div class="bar-head"><span class="name">oct</span><span class="val">2,31</span></div><div class="bar-track"><i style="width:36.2%"></i></div><div class="bar-foot"><span>USD 1.547 y 670 registros, del 1 al 11</span></div></div>
+<section class="ad-sec ad-sec--papel" id="medicion" aria-labelledby="t-medicion">
+  <div class="ad-wrap">
+    <header class="ad-sec-cab"><h2 id="t-medicion">Medición del depósito: eventos y cómo implementarlos</h2><p>Para que Meta optimice al depósito necesita verlo bien. Hoy el píxel cuenta el depósito dos veces y casi no ve el primero.</p></header>
+    <dl class="ad-kpis">
+      <div class="ad-kpi"><dt class="ad-kpi__l">Registros</dt><dd class="ad-kpi__n">360</dd><dd class="ad-kpi__m">CompleteRegistration</dd></div>
+      <div class="ad-kpi"><dt class="ad-kpi__l">Depósitos</dt><dd class="ad-kpi__n">567</dd><dd class="ad-kpi__m">evento personalizado Deposito</dd></div>
+      <div class="ad-kpi"><dt class="ad-kpi__l">Compras</dt><dd class="ad-kpi__n">548</dd><dd class="ad-kpi__m">Purchase, casi el mismo conteo</dd></div>
+      <div class="ad-kpi ad-kpi--on"><dt class="ad-kpi__l">Primer depósito</dt><dd class="ad-kpi__n">6</dd><dd class="ad-kpi__m">FTD, el que optimiza el remarketing</dd></div>
+    </dl>
+    <p class="xp-pie">Eventos del píxel en todo el sitio entre el 11 y el 12 de octubre de 2026, 24 horas. Que haya 6 primeros depósitos contra 360 registros indica que FTD no se dispara en todos los primeros depósitos.</p>
+    <div class="ad-tabla xp-tabla xp-bloque">
+      <table>
+        <caption>Eventos del píxel que mide el depósito: cuándo se dispara, qué lleva y para qué sirve</caption>
+        <thead><tr><th scope="col">Evento</th><th scope="col">Cuándo se dispara</th><th scope="col">Qué lleva</th><th scope="col">Para qué sirve</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">CompleteRegistration</th><td>Cuando el registro queda confirmado, no al hacer clic en el botón</td><td>ID del evento</td><td>Captación y públicos de registrados</td></tr>
+          <tr><th scope="row">FTD, primer depósito</th><td>Una sola vez por cuenta, cuando el primer depósito queda aprobado</td><td>Valor, moneda USD e ID del evento</td><td>Optimizar adquisición y remarketing a depósito; costo por primer depósito</td></tr>
+          <tr><th scope="row">Purchase, cada depósito</th><td>Cada depósito aprobado, incluido el primero</td><td>Valor, moneda USD e ID del evento</td><td>Optimizar por valor y armar públicos de depositantes</td></tr>
+          <tr><th scope="row">Deposito, personalizado</th><td>Hoy duplica a Purchase</td><td>-</td><td>Dejar de enviarlo, o de usarlo, para no contar dos veces</td></tr>
+        </tbody>
+      </table>
     </div>
-  </figure>
-  <div class="duo" style="margin-top:var(--s-5)">
-    <div class="panel panel-hi"><h3>Agosto y septiembre: unos 1.700 registros al mes</h3><p>Agosto y septiembre cerraron con unos 1.700 registros al mes. El reto ya no es conseguir registros baratos: es que una parte mayor de ellos deposite.</p></div>
-    <div class="panel"><h3>Meta hoy optimiza al registro, no al depósito</h3><p>Todas las campañas de captación optimizan al registro completo, y por eso el costo bajó tanto. Para que baje el costo del depósito, Meta tiene que poder ver y optimizar el depósito.</p></div>
-  </div>
-</section>
-
-<section class="band wrap" id="hoy">
-  <hr class="divider">
-  <div class="head">
-    <h2>Estructura actual de la cuenta</h2>
-    <p class="lede">Estructura activa leída de la cuenta el 12 de octubre de 2026. La inversión es la de los últimos 30 días.</p>
-  </div>
-  <div class="table-scroll">
-    <table>
-      <thead><tr><th scope="col" style="text-align:left">Campaña</th><th scope="col" style="text-align:left">Trabajo</th><th scope="col" style="text-align:left">Evento que optimiza</th><th scope="col" style="text-align:left">Público</th><th scope="col" style="text-align:left">Atribución</th><th scope="col" style="text-align:left">Inversión, 30 días</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Promociones</th><td style="text-align:left">Captación, con cuatro conjuntos activos, uno por oferta</td><td style="text-align:left">Registro completo</td><td style="text-align:left">Advantage+ con intereses de deportes y apuestas, Ecuador, 18 años o más, sin exclusiones</td><td style="text-align:left">1 día tras clic</td><td class="tnum" style="text-align:left">USD 3.538, 83%</td></tr>
-        <tr><th scope="row">Remarketing - Depósitos</th><td style="text-align:left">Llevar al primer depósito</td><td style="text-align:left">Evento personalizado FTD</td><td style="text-align:left">Lista «RETARGETING» de 10.000 a 12.000 personas, con Advantage+ activo</td><td style="text-align:left">1 día tras clic</td><td class="tnum" style="text-align:left">USD 445, 10%</td></tr>
-        <tr><th scope="row">Agente Astrobet</th><td style="text-align:left">Captar agentes</td><td style="text-align:left">Clics en el enlace</td><td style="text-align:left">Amplio, Ecuador</td><td style="text-align:left">1 día tras clic</td><td class="tnum" style="text-align:left">USD 265, 6%</td></tr>
-        <tr><th scope="row">Casino, Sportsbook y Seguidores</th><td style="text-align:left">Pruebas de producto y comunidad</td><td style="text-align:left">-</td><td style="text-align:left">-</td><td style="text-align:left">-</td><td style="text-align:left">En pausa</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="duo" style="margin-top:var(--s-5)">
-    <div class="panel panel-hi"><h3>No hay campaña de adquisición a depósito</h3><p>Toda la captación optimiza al registro completo. Meta busca a quien se registra, no a quien deposita: el depósito llega solo si el registrado decide hacerlo después.</p></div>
-    <div class="panel"><h3>El remarketing optimiza a FTD, que casi no se registra</h3><p>En las últimas 24 horas el píxel registró 360 registros y 567 depósitos, pero el evento FTD se disparó 6 veces. En todo el año Meta atribuyó al remarketing 12 eventos personalizados de depósito: no hay señal para aprender, y Meta necesita del orden de 50 por semana en cada conjunto.</p></div>
-  </div>
-  <div class="duo" style="margin-top:var(--s-5)">
-    <div class="panel"><h3>Advantage+ está activo en el remarketing</h3><p>Con Advantage+ activo, la lista «RETARGETING» funciona como sugerencia y Meta puede mostrar los anuncios fuera de ella. En remarketing la lista debe ser un límite.</p></div>
-    <div class="panel"><h3>No hay públicos del sitio, similares ni exclusiones</h3><p>La cuenta tiene dos listas cargadas a mano y ningún público de visitantes, registrados o depositantes, ni similares. La captación no excluye a quien ya se registró o depositó, así que parte de la inversión puede volver sobre clientes.</p></div>
-  </div>
-</section>
-
-<section class="band wrap" id="destino">
-  <hr class="divider">
-  <div class="head">
-    <h2>Estructura propuesta: captación, depósito y remarketing</h2>
-    <p class="lede">La captación de registros sigue siendo el motor. Se suman una campaña que busca el depósito desde el primer contacto, un remarketing que solo habla con quien ya conoce la marca y una campaña de contenido que lleva el concepto creativo a Meta.</p>
-  </div>
-  <div class="table-scroll">
-    <table>
-      <thead><tr><th scope="col" style="text-align:left">Campaña</th><th scope="col" style="text-align:left">Evento que optimiza</th><th scope="col" style="text-align:left">Público</th><th scope="col" style="text-align:left">Creatividad</th><th scope="col" style="text-align:left">KPI</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Captación de registros</th><td style="text-align:left">Registro completo</td><td style="text-align:left">Advantage+ con controles: Ecuador, 18 años o más, sin registrados, depositantes ni autoexcluidos</td><td style="text-align:left">Recompensa recurrente, con una familia nueva</td><td style="text-align:left">Costo por registro</td></tr>
-        <tr><th scope="row">Adquisición a depósito, nueva</th><td style="text-align:left">Todos los depósitos con valor al inicio; primer depósito cuando tenga volumen</td><td style="text-align:left">Advantage+ con similares de depositantes como sugerencia y depositantes excluidos</td><td style="text-align:left">Bono de primera recarga con una creadora, «recarga desde $5»</td><td style="text-align:left">Costo por primer depósito y valor depositado</td></tr>
-        <tr><th scope="row">Remarketing a depósito</th><td style="text-align:left">Primer depósito</td><td style="text-align:left">Solo registrados sin depósito y visitantes de 30 días, con Advantage+ apagado</td><td style="text-align:left">Bono de primera recarga como recordatorio</td><td style="text-align:left">Costo por primer depósito</td></tr>
-        <tr><th scope="row">Contenido: fútbol desde el barrio, nueva</th><td style="text-align:left">ThruPlay (reproducción de 15 s)</td><td style="text-align:left">Amplio por región, 18 años o más, sin registrados</td><td style="text-align:left">Series de historias del fútbol local, sin oferta</td><td style="text-align:left">Costo por ThruPlay y costo por registro de quien vio las series</td></tr>
-        <tr><th scope="row">Apoyo: Agente Astrobet</th><td style="text-align:left">Clics en el enlace</td><td style="text-align:left">Amplio, Ecuador</td><td style="text-align:left">Captación de agentes</td><td style="text-align:left">Costo por clic</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <figure class="figure grow" style="margin-top:var(--s-6)">
-    <div class="axis"><span>Reparto inicial propuesto sobre la inversión actual, unos USD 4.250 al mes</span><span>% del presupuesto</span></div>
-    <div class="bars">
-      <div class="bar-row"><div class="bar-head"><span class="name">Captación de registros</span><span class="val">45%</span></div><div class="bar-track"><i class="is-best" style="width:45%"></i></div><div class="bar-foot"><span>Unos USD 1.910 al mes</span></div></div>
-      <div class="bar-row"><div class="bar-head"><span class="name">Adquisición a depósito</span><span class="val">25%</span></div><div class="bar-track"><i style="width:25%"></i></div><div class="bar-foot"><span>Unos USD 1.060 al mes</span></div></div>
-      <div class="bar-row"><div class="bar-head"><span class="name">Remarketing a depósito</span><span class="val">15%</span></div><div class="bar-track"><i style="width:15%"></i></div><div class="bar-foot"><span>Unos USD 640 al mes</span></div></div>
-      <div class="bar-row"><div class="bar-head"><span class="name">Contenido: fútbol desde el barrio</span><span class="val">10%</span></div><div class="bar-track"><i style="width:10%"></i></div><div class="bar-foot"><span>Unos USD 425 al mes, piloto</span></div></div>
-      <div class="bar-row"><div class="bar-head"><span class="name">Apoyo: Agente Astrobet</span><span class="val">5%</span></div><div class="bar-track"><i style="width:5%"></i></div><div class="bar-foot"><span>Unos USD 210 al mes</span></div></div>
+    <div class="ad-grid xp-bloque" style="--col:420px">
+      <div class="xp-panel xp-panel--hi"><h3>Opción recomendada: dataLayer y Google Tag Manager</h3><p>Cuando el depósito se aprueba, el sitio publica un evento en la capa de datos (dataLayer) con el valor, la moneda y un ID. Google Tag Manager lo envía al píxel y a Google Analytics. Es lo más rápido de implementar y no toca el CRM.</p></div>
+      <div class="xp-panel"><h3>Opción complementaria: API de conversiones desde el CRM</h3><p>El CRM, que es quien sabe con certeza que el depósito se aprobó, envía el evento directo a Meta desde el servidor. No depende del navegador ni de bloqueadores. Con el mismo ID que el evento del sitio, Meta cuenta uno solo.</p></div>
     </div>
-  </figure>
-  <div class="duo" style="margin-top:var(--s-5)">
-    <div class="panel panel-hi"><h3>Depósito: un solo conjunto al inicio</h3><p>En los últimos 30 días Meta atribuyó unos 200 eventos de depósito a toda la cuenta. Alcanza para que un conjunto aprenda, no varios. Por eso el depósito arranca en un conjunto, sin dividir por oferta, y con la campaña en objetivo Ventas para poder optimizar por valor más adelante.</p></div>
-    <div class="panel"><h3>Contenido: piloto con el 10%</h3><p>Sale de la captación, que pasa del 55% al 45%. Se escala solo si quien vio las series se registra a un costo igual o menor que la captación en frío. El reparto se revisa cada mes y se mueve como máximo un 15% por vez, para no reiniciar el aprendizaje.</p></div>
+    <p class="xp-pie">El detalle técnico para el equipo de desarrollo está en el instructivo que acompaña este documento.</p>
+    <div class="xp-sub"><h3>Optimización una vez medido el depósito</h3></div>
+    <ol class="ad-pasos">
+      <li class="ad-paso"><span class="ad-n ad-n--lg" aria-hidden="true">1</span><h3>Validar dos semanas</h3><p>Los primeros depósitos que cuenta Meta se comparan con los primeros depósitos del CRM de esos mismos días. Si coinciden en el orden de magnitud, el evento está listo para optimizar.</p></li>
+      <li class="ad-paso"><span class="ad-n ad-n--lg" aria-hidden="true">2</span><h3>Empezar por todos los depósitos con valor</h3><p>La adquisición a depósito arranca optimizando a cada depósito, que tiene más volumen, y excluyendo a los depositantes actuales para que siga siendo adquisición.</p></li>
+      <li class="ad-paso"><span class="ad-n ad-n--lg" aria-hidden="true">3</span><h3>Pasar al primer depósito cuando tenga volumen</h3><p>Cuando el conjunto acumule del orden de 50 primeros depósitos por semana, la optimización pasa a FTD, que es lo que el negocio quiere comprar.</p></li>
+      <li class="ad-paso"><span class="ad-n ad-n--lg" aria-hidden="true">4</span><h3>Atribución de 7 días tras clic para el depósito</h3><p>El depósito llega después del registro, a veces días después. Con una ventana de 1 día, Meta deja de ver depósitos que sí trajo.</p></li>
+      <li class="ad-paso"><span class="ad-n ad-n--lg" aria-hidden="true">5</span><h3>Probar la puja por valor</h3><p>Con el valor del depósito medido, la campaña de depósito puede buscar a quien deposita más, no solo a quien deposita. Se prueba con una parte del presupuesto antes de moverlo todo.</p></li>
+    </ol>
+    <div class="xp-panel xp-bloque"><h3>Google Analytics: tres arreglos pendientes</h3><p>Restablecer el evento de registro, que dejó de contarse en mayo; crear un evento de primer depósito con valor; y excluir la pasarela de pago como sitio de referencia, porque hoy se lleva el crédito de miles de depósitos.</p></div>
   </div>
 </section>
 
-<section class="band wrap" id="roles">
-  <hr class="divider">
-  <div class="head">
-    <h2>Rol de cada campaña</h2>
-    <p class="lede">Meta es el único canal, así que el trabajo se reparte entre campañas: qué queremos de cada una, qué acciones pueden funcionar y por qué es la campaña indicada para ese tramo del journey.</p>
-  </div>
-  <h3 style="margin-top:var(--s-6)">Captación de registros</h3>
-  <p class="note">Actúa en el journey: 1. Descubre, 2. Visita el sitio y 3. Se registra</p>
-  <div class="duo" style="margin-top:var(--s-4)">
-    <div class="panel panel-hi"><h3>Qué queremos</h3><p>Mantener el volumen de registros, unos 1.700 al mes, a un costo cercano al actual (USD 1,97 en los últimos 30 días) y pagando solo por personas nuevas.</p><p><b>KPI:</b> costo por registro y proporción de registros que llegan a depósito.</p></div>
-    <div class="panel"><h3>Acciones que pueden funcionar</h3><p>Excluir registrados, depositantes y autoexcluidos.</p><p>Consolidar los cuatro conjuntos en uno o dos, con las ofertas como anuncios.</p><p>Abrir una familia nueva de recompensa recurrente.</p><p>Excluir Audience Network en su formato clásico.</p><p>Rotar piezas cuando suba la frecuencia, hoy 4,7 en 30 días.</p></div>
-    <div class="panel"><h3>Por qué esta campaña</h3><p>Es la campaña probada: 12.965 registros a USD 2,31 en el año.</p><p>El registro tiene señal de sobra para que Meta optimice.</p><p>Cada registro alimenta los públicos del remarketing.</p></div>
-  </div>
-  <h3 style="margin-top:var(--s-6)">Adquisición a depósito, nueva</h3>
-  <p class="note">Actúa en el journey: 1. Descubre y 4. Primer depósito</p>
-  <div class="duo" style="margin-top:var(--s-4)">
-    <div class="panel panel-hi"><h3>Qué queremos</h3><p>Encontrar desde el primer contacto a personas con probabilidad de depositar, no solo de registrarse.</p><p><b>KPI:</b> costo por primer depósito y valor depositado.</p></div>
-    <div class="panel"><h3>Acciones que pueden funcionar</h3><p>Objetivo Ventas, en un solo conjunto.</p><p>Optimizar a todos los depósitos con valor y pasar a FTD cuando tenga volumen.</p><p>Advantage+ con similares de depositantes como sugerencia.</p><p>Bono de primera recarga con una creadora conocida dentro de la pieza.</p><p>Atribución de 7 días tras clic.</p></div>
-    <div class="panel"><h3>Por qué esta campaña</h3><p>Hoy ninguna campaña busca a quien deposita.</p><p>El depósito llega días después del registro y necesita su propia señal.</p><p>Es la base para optimizar por valor del depósito.</p></div>
-  </div>
-  <h3 style="margin-top:var(--s-6)">Remarketing a depósito</h3>
-  <p class="note">Actúa en el journey: 2. Visita el sitio, 3. Se registra y 4. Primer depósito</p>
-  <div class="duo" style="margin-top:var(--s-4)">
-    <div class="panel panel-hi"><h3>Qué queremos</h3><p>Que quien se registró y no depositó haga su primer depósito en los primeros días.</p><p><b>KPI:</b> costo por primer depósito y proporción de registrados que depositan en 30 días.</p></div>
-    <div class="panel"><h3>Acciones que pueden funcionar</h3><p>Segmentos de 0 a 3 días y de 4 a 30 días desde el registro.</p><p>Advantage+ apagado: la lista es un límite.</p><p>Depositantes y autoexcluidos siempre fuera.</p><p>Mensaje de bono, «recarga desde $5», con una creadora.</p><p>UTM propio para leerlo en Analytics.</p></div>
-    <div class="panel"><h3>Por qué esta campaña</h3><p>El registrado ya mostró intención: es el público más cercano al depósito.</p><p>Unos 1.700 registros al mes mantienen el segmento con volumen.</p><p>Hoy optimiza a un evento que casi no se registra y su lista funciona como sugerencia.</p></div>
-  </div>
-  <h3 style="margin-top:var(--s-6)">Contenido: fútbol desde el barrio, nueva</h3>
-  <p class="note">Actúa en el journey: 1. Descubre y 2. Visita el sitio</p>
-  <div class="duo" style="margin-top:var(--s-4)">
-    <div class="panel panel-hi"><h3>Qué queremos</h3><p>Que Astrobet se reconozca como parte del fútbol de cada región y que quien vea las historias llegue al registro más barato.</p><p><b>KPI:</b> costo por ThruPlay y costo por registro de quien vio las series.</p></div>
-    <div class="panel"><h3>Acciones que pueden funcionar</h3><p>Series de 30 a 60 s en Reels, con cortes de 15 s para Stories.</p><p>Optimizar a ThruPlay, por región y con registrados excluidos.</p><p>Sin oferta en la pieza: cierre con la marca y «juega con responsabilidad».</p><p>Quien vea el 50% entra a la captación como sugerencia.</p><p>Creadores y jugadores de cada región, no deportistas genéricos.</p></div>
-    <div class="panel"><h3>Por qué esta campaña</h3><p>Lleva el concepto creativo a un objetivo que Meta sabe optimizar.</p><p>Crea públicos de video que hoy no existen para captación y remarketing.</p><p>Separa la marca de la conversión: con deportistas, la misma oferta rindió índice 214.</p></div>
-  </div>
-  <h3 style="margin-top:var(--s-6)">Apoyo: Agente Astrobet</h3>
-  <p class="note">Actúa en el journey: 1. Descubre</p>
-  <div class="duo" style="margin-top:var(--s-4)">
-    <div class="panel panel-hi"><h3>Qué queremos</h3><p>Captar agentes para la red de Astrobet con clics de bajo costo.</p><p><b>KPI:</b> costo por clic.</p></div>
-    <div class="panel"><h3>Acciones que pueden funcionar</h3><p>Mantener la campaña de tráfico con su presupuesto acotado.</p><p>Leerla aparte, para que sus clics no se mezclen con la captación de registros.</p></div>
-    <div class="panel"><h3>Por qué esta campaña</h3><p>Sostiene la red de agentes con el 6% de la inversión.</p><p>Su objetivo es distinto al de las demás campañas, por eso se mide por separado.</p></div>
+<section class="ad-sec" id="recorrido" aria-labelledby="t-recorrido">
+  <div class="ad-wrap">
+    <header class="ad-sec-cab"><h2 id="t-recorrido">Journey del usuario: puntos de contacto y rol del CRM</h2><p>Desde que ve el anuncio hasta que vuelve a depositar. El CRM de Astrobet entra desde el registro y le devuelve a Meta las señales que necesita para optimizar.</p></header>
+    <figure class="ad-figura">
+      <figcaption class="ax-figura-cab"><span>Etapas del usuario, campañas, públicos, sitio, CRM, eventos y KPI</span><span><a href="https://lucid.app/lucidchart/4686d5b3-1903-4f60-85e6-2b1c2c484f8e/view">Abrir en Lucid</a></span></figcaption>
+      <div class="ax-scroll"><img class="ax-journey" src="assets/journey-astrobet.png" alt="Journey del usuario de Astrobet en cinco etapas: descubre, visita el sitio, se registra, primer depósito y vuelve a depositar, con la campaña de Meta, el público, el sitio, el CRM, el evento medido y el KPI de cada etapa" loading="lazy"></div>
+    </figure>
+    <details class="ad-datos">
+      <summary>Ver el journey en tabla</summary>
+      <div class="ad-tabla xp-tabla xp-tabla--ancha">
+        <table>
+          <caption>Journey del usuario en cinco etapas, por capa</caption>
+          <thead><tr><th scope="col"><span class="xp-sr">Capa</span></th><th scope="col">Ve el anuncio</th><th scope="col">Visita el sitio</th><th scope="col">Se registra</th><th scope="col">Primer depósito</th><th scope="col">Vuelve a depositar</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Qué hace el usuario</th><td>Ve una recompensa concreta en Facebook o Instagram</td><td>Entra a la landing de la oferta</td><td>Crea su cuenta y valida sus datos</td><td>Recarga desde $5 con el bono de bienvenida</td><td>Juega y recarga de forma recurrente y responsable</td></tr>
+            <tr><th scope="row">Campaña de Meta</th><td>Captación y adquisición a depósito</td><td>Captación; remarketing si no se registra</td><td>Captación</td><td>Adquisición a depósito; remarketing a registrados</td><td>Sin pauta de adquisición: se excluye</td></tr>
+            <tr><th scope="row">Público</th><td>Advantage+ con exclusiones; similares de depositantes</td><td>Visitantes de 30 días</td><td>Registrados de 3 y 30 días</td><td>Registrados sin depósito</td><td>Depositantes: excluidos y semilla de similares</td></tr>
+            <tr><th scope="row">Evento que se mide</th><td>Impresión y clic</td><td>PageView</td><td>CompleteRegistration</td><td>FTD con valor y moneda</td><td>Purchase con valor</td></tr>
+            <tr><th scope="row">Cómo llega a Meta</th><td>Meta lo mide solo</td><td>Píxel</td><td>Píxel y capa de datos</td><td>Capa de datos y API de conversiones</td><td>Capa de datos y API de conversiones</td></tr>
+            <tr><th scope="row">KPI</th><td>Costo por mil, clics por impresión</td><td>Clics que llegan al sitio</td><td>Costo por registro</td><td>Costo por primer depósito</td><td>Valor por depositante</td></tr>
+            <tr><th scope="row">Astrobet, CRM y producto</th><td>-</td><td>Landing rápida y coherente con el anuncio</td><td>Bienvenida y verificación ágil</td><td>Confirma el depósito y dispara el evento</td><td>Retención responsable; listas de depositantes y autoexcluidos para Meta</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <div class="xp-panel xp-panel--hi xp-bloque"><h3>Rol del CRM: devolverle a Meta quién depositó y cuánto</h3><p>Con el depósito medido, Meta recibe quién depositó y cuánto. Con eso optimiza las pujas, arma el remarketing a quien se registró y no depositó, excluye a quien ya es cliente y encuentra personas parecidas a los mejores depositantes.</p></div>
   </div>
 </section>
 
-<section class="band wrap" id="captacion">
-  <hr class="divider">
-  <div class="head">
-    <h2>Captación de registros: qué cambia</h2>
-    <p class="lede">Promociones ya demostró escala. Los cambios cuidan que cada dólar vaya a personas nuevas y que el aprendizaje no se reparta entre demasiados conjuntos.</p>
-  </div>
-  <ol class="orders">
-    <li>
-      <div><h3>Excluir a quien ya se registró o depositó</h3></div>
-      <div><p>Registrados de 180 días, depositantes y autoexcluidos quedan fuera de la captación. En Advantage+ las exclusiones son controles que Meta respeta; los públicos que se incluyen son solo sugerencias.</p></div>
-    </li>
-    <li>
-      <div><h3>Menos conjuntos, más aprendizaje</h3></div>
-      <div><p>Hoy hay cuatro conjuntos activos, uno por oferta. Consolidarlos en uno o dos, con las ofertas como anuncios dentro, concentra los registros y deja que Meta elija la pieza.</p></div>
-    </li>
-    <li>
-      <div><h3>Una familia creativa nueva para la recompensa recurrente</h3></div>
-      <div><p>La mecánica de los 100 giros diarios funciona, pero la pieza RETO se encarece desde agosto. La recomendación del informe creativo es contar el mismo premio de otras formas: el calendario de la semana, un contador de días o un personaje que entrega los giros.</p></div>
-    </li>
-    <li>
-      <div><h3>Mover el presupuesto a las ubicaciones que rinden</h3></div>
-      <div><p>En el análisis de enero a septiembre, Audience Network en su formato clásico costó unas diez veces más por registro que el feed de Facebook, e Instagram Stories fue la ubicación más eficiente. Excluir el formato clásico de Audience Network libera presupuesto sin perder volumen.</p></div>
-    </li>
-  </ol>
-</section>
-
-<section class="band wrap" id="remarketing">
-  <hr class="divider">
-  <div class="head">
-    <h2>Remarketing a depósito: segmentos y mensajes</h2>
-    <p class="lede">El remarketing habla solo con quien ya conoce la marca. Los públicos se arman con el píxel, así que se actualizan solos, sin cargar listas a mano.</p>
-  </div>
-  <div class="table-scroll">
-    <table>
-      <thead><tr><th scope="col" style="text-align:left">Segmento</th><th scope="col" style="text-align:left">Cómo se arma</th><th scope="col" style="text-align:left">Mensaje</th><th scope="col" style="text-align:left">Presión</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Registrados sin depósito, de 0 a 3 días</th><td style="text-align:left">Registro completo en 3 días, sin depósito en 180 días</td><td style="text-align:left">Bono de primera recarga, «recarga desde $5»</td><td style="text-align:left">La más alta: es la ventana en que la persona todavía tiene la intención</td></tr>
-        <tr><th scope="row">Registrados sin depósito, de 4 a 30 días</th><td style="text-align:left">Registro completo en 30 días, sin los de 0 a 3 días y sin depositantes</td><td style="text-align:left">Recompensa recurrente más el bono, con una creadora</td><td style="text-align:left">Media, con tope de frecuencia semanal</td></tr>
-        <tr><th scope="row">Visitantes sin registro, de 1 a 30 días</th><td style="text-align:left">Visitas al sitio en 30 días, sin registrados</td><td style="text-align:left">Recompensa recurrente: una razón para volver y registrarse</td><td style="text-align:left">Media</td></tr>
-        <tr><th scope="row">Siempre fuera</th><td style="text-align:left">Depositantes de 180 días y lista de autoexcluidos del CRM</td><td style="text-align:left">-</td><td style="text-align:left">-</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="duo" style="margin-top:var(--s-5)">
-    <div class="panel panel-hi"><h3>Remarketing sin Advantage+</h3><p>Con Advantage+ el público incluido es solo una sugerencia. En remarketing se usa el público original para que los anuncios no salgan de los segmentos.</p></div>
-    <div class="panel"><h3>UTM propio para el remarketing</h3><p>El análisis de enero a septiembre encontró depósitos atribuidos a dos etiquetas distintas, RETAR y FRONTNUE, que también usan afiliados. Fijar un UTM propio deja ver en Analytics cuánto deposita el remarketing.</p></div>
-  </div>
-</section>
-
-<section class="band wrap" id="publicos">
-  <hr class="divider">
-  <div class="head">
-    <h2>Públicos: personalizados, similares y Advantage+</h2>
-    <p class="lede">Hoy la cuenta tiene dos listas. Estos son los públicos que se crean y dónde se usa cada uno.</p>
-  </div>
-  <div class="table-scroll">
-    <table>
-      <thead><tr><th scope="col" style="text-align:left">Público</th><th scope="col" style="text-align:left">Tipo</th><th scope="col" style="text-align:left">Fuente</th><th scope="col" style="text-align:left">Ventana</th><th scope="col" style="text-align:left">Uso</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Visitantes del sitio</th><td style="text-align:left">Personalizado</td><td style="text-align:left">Píxel, visitas</td><td style="text-align:left">30 días</td><td style="text-align:left">Incluir en remarketing</td></tr>
-        <tr><th scope="row">Registrados</th><td style="text-align:left">Personalizado</td><td style="text-align:left">Píxel, registro completo</td><td style="text-align:left">3, 30 y 180 días</td><td style="text-align:left">Excluir de captación; incluir en remarketing si no depositó</td></tr>
-        <tr><th scope="row">Depositantes</th><td style="text-align:left">Personalizado</td><td style="text-align:left">Píxel, primer depósito y depósitos</td><td style="text-align:left">180 días</td><td style="text-align:left">Excluir de captación y remarketing; semilla de similares</td></tr>
-        <tr><th scope="row">Interacción en redes y video</th><td style="text-align:left">Personalizado</td><td style="text-align:left">Perfiles y videos de Astrobet</td><td style="text-align:left">90 días</td><td style="text-align:left">Remarketing liviano para pedir el registro</td></tr>
-        <tr><th scope="row">Depositantes con valor</th><td style="text-align:left">Lista del CRM</td><td style="text-align:left">Correo o teléfono y valor depositado</td><td style="text-align:left">Actualización semanal</td><td style="text-align:left">Semilla de similares por valor</td></tr>
-        <tr><th scope="row">Autoexcluidos</th><td style="text-align:left">Lista del CRM</td><td style="text-align:left">Correo o teléfono</td><td style="text-align:left">Actualización semanal</td><td style="text-align:left">Excluir de todas las campañas</td></tr>
-        <tr><th scope="row">Similar al 1% de depositantes</th><td style="text-align:left">Similar</td><td style="text-align:left">Depositantes de Ecuador</td><td style="text-align:left">-</td><td style="text-align:left">Sugerencia en adquisición a depósito</td></tr>
-        <tr><th scope="row">Similar de 1 a 3% de alto valor</th><td style="text-align:left">Similar</td><td style="text-align:left">Depositantes con valor del CRM</td><td style="text-align:left">-</td><td style="text-align:left">Prueba en adquisición a depósito</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="rules" style="margin-top:var(--s-6)">
-    <div class="rule-col is-yes">
-      <h3>Advantage+ sí</h3>
-      <ol>
-        <li><div><b>Captación de registros</b><p>Hay señal de sobra, unos 1.700 registros al mes, y Meta ya aprendió a encontrarlos.</p></div></li>
-        <li><div><b>Adquisición a depósito</b><p>Con los similares de depositantes como sugerencia y los depositantes excluidos como control.</p></div></li>
-        <li><div><b>Siempre con controles</b><p>Ecuador, 18 años o más y las exclusiones son límites que Meta respeta. La edad mínima no se negocia en apuestas.</p></div></li>
-      </ol>
-    </div>
-    <div class="rule-col is-no">
-      <h3>Advantage+ no</h3>
-      <ol>
-        <li><div><b>Remarketing</b><p>La lista tiene que ser un límite. Si se vuelve sugerencia, el remarketing deja de serlo.</p></div></li>
-        <li><div><b>Eventos sin volumen</b><p>Si el evento casi no se dispara, Meta amplía el público sin señal para guiarse. Primero se arregla la medición.</p></div></li>
-        <li><div><b>Pruebas de producto con públicos chicos</b><p>Casino o Sportsbook necesitan un público definido para que la prueba diga algo del producto.</p></div></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<section class="band wrap" id="medicion">
-  <hr class="divider">
-  <div class="head">
-    <h2>Medición del depósito: eventos y cómo implementarlos</h2>
-    <p class="lede">Para que Meta optimice al depósito necesita verlo bien. Hoy el píxel cuenta el depósito dos veces y casi no ve el primero.</p>
-  </div>
-  <dl class="tira-cifras">
-    <div><dt>Registros</dt><dd>360<small>CompleteRegistration</small></dd></div>
-    <div><dt>Depósitos</dt><dd>567<small>evento personalizado Deposito</small></dd></div>
-    <div><dt>Compras</dt><dd>548<small>Purchase, casi el mismo conteo</small></dd></div>
-    <div><dt>Primer depósito</dt><dd>6<small>FTD, el que optimiza el remarketing</small></dd></div>
-  </dl>
-  <p class="note" style="margin-top:var(--s-4)">Eventos del píxel en todo el sitio entre el 11 y el 12 de octubre de 2026, 24 horas. Que haya 6 primeros depósitos contra 360 registros indica que FTD no se dispara en todos los primeros depósitos.</p>
-  <div class="table-scroll" style="margin-top:var(--s-5)">
-    <table>
-      <thead><tr><th scope="col" style="text-align:left">Evento</th><th scope="col" style="text-align:left">Cuándo se dispara</th><th scope="col" style="text-align:left">Qué lleva</th><th scope="col" style="text-align:left">Para qué sirve</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">CompleteRegistration</th><td style="text-align:left">Cuando el registro queda confirmado, no al hacer clic en el botón</td><td style="text-align:left">ID del evento</td><td style="text-align:left">Captación y públicos de registrados</td></tr>
-        <tr><th scope="row">FTD, primer depósito</th><td style="text-align:left">Una sola vez por cuenta, cuando el primer depósito queda aprobado</td><td style="text-align:left">Valor, moneda USD e ID del evento</td><td style="text-align:left">Optimizar adquisición y remarketing a depósito; costo por primer depósito</td></tr>
-        <tr><th scope="row">Purchase, cada depósito</th><td style="text-align:left">Cada depósito aprobado, incluido el primero</td><td style="text-align:left">Valor, moneda USD e ID del evento</td><td style="text-align:left">Optimizar por valor y armar públicos de depositantes</td></tr>
-        <tr><th scope="row">Deposito, personalizado</th><td style="text-align:left">Hoy duplica a Purchase</td><td style="text-align:left">-</td><td style="text-align:left">Dejar de enviarlo, o de usarlo, para no contar dos veces</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="duo" style="margin-top:var(--s-5)">
-    <div class="panel panel-hi"><h3>Opción recomendada: dataLayer y Google Tag Manager</h3><p>Cuando el depósito se aprueba, el sitio publica un evento en la capa de datos (dataLayer) con el valor, la moneda y un ID. Google Tag Manager lo envía al píxel y a Google Analytics. Es lo más rápido de implementar y no toca el CRM.</p></div>
-    <div class="panel"><h3>Opción complementaria: API de conversiones desde el CRM</h3><p>El CRM, que es quien sabe con certeza que el depósito se aprobó, envía el evento directo a Meta desde el servidor. No depende del navegador ni de bloqueadores. Con el mismo ID que el evento del sitio, Meta cuenta uno solo.</p></div>
-  </div>
-  <p class="note" style="margin-top:var(--s-4)">El detalle técnico para el equipo de desarrollo está en el instructivo que acompaña este documento.</p>
-  <h3 style="margin-top:var(--s-6)">Optimización una vez medido el depósito</h3>
-  <ol class="orders" style="margin-top:var(--s-4)">
-    <li><div><h3>Validar dos semanas</h3></div><div><p>Los primeros depósitos que cuenta Meta se comparan con los primeros depósitos del CRM de esos mismos días. Si coinciden en el orden de magnitud, el evento está listo para optimizar.</p></div></li>
-    <li><div><h3>Empezar por todos los depósitos con valor</h3></div><div><p>La adquisición a depósito arranca optimizando a cada depósito, que tiene más volumen, y excluyendo a los depositantes actuales para que siga siendo adquisición.</p></div></li>
-    <li><div><h3>Pasar al primer depósito cuando tenga volumen</h3></div><div><p>Cuando el conjunto acumule del orden de 50 primeros depósitos por semana, la optimización pasa a FTD, que es lo que el negocio quiere comprar.</p></div></li>
-    <li><div><h3>Atribución de 7 días tras clic para el depósito</h3></div><div><p>El depósito llega después del registro, a veces días después. Con una ventana de 1 día, Meta deja de ver depósitos que sí trajo.</p></div></li>
-    <li><div><h3>Probar la puja por valor</h3></div><div><p>Con el valor del depósito medido, la campaña de depósito puede buscar a quien deposita más, no solo a quien deposita. Se prueba con una parte del presupuesto antes de moverlo todo.</p></div></li>
-  </ol>
-  <div class="panel" style="margin-top:var(--s-5)"><h3>Google Analytics: tres arreglos pendientes</h3><p>Restablecer el evento de registro, que dejó de contarse en mayo; crear un evento de primer depósito con valor; y excluir la pasarela de pago como sitio de referencia, porque hoy se lleva el crédito de miles de depósitos.</p></div>
-</section>
-
-<section class="band wrap" id="recorrido">
-  <hr class="divider">
-  <div class="head">
-    <h2>Journey del usuario: puntos de contacto y rol del CRM</h2>
-    <p class="lede">Desde que ve el anuncio hasta que vuelve a depositar. El CRM de Astrobet entra desde el registro y le devuelve a Meta las señales que necesita para optimizar.</p>
-  </div>
-  <figure class="figure">
-    <div class="axis"><span>Etapas del usuario, campañas, públicos, sitio, CRM, eventos y KPI</span><span><a href="https://lucid.app/lucidchart/4686d5b3-1903-4f60-85e6-2b1c2c484f8e/view">Abrir en Lucid</a></span></div>
-    <div class="table-scroll"><img src="assets/journey-astrobet.png" alt="Journey del usuario de Astrobet en cinco etapas: descubre, visita el sitio, se registra, primer depósito y vuelve a depositar, con la campaña de Meta, el público, el sitio, el CRM, el evento medido y el KPI de cada etapa" loading="lazy" style="display:block;width:100%;min-width:900px;height:auto"></div>
-  </figure>
-  <details style="margin-top:var(--s-4)">
-  <summary>Ver el journey en tabla</summary>
-  <div class="table-scroll">
-    <table>
-      <thead><tr><th scope="col" style="text-align:left"><span class="sr-only">Capa</span></th><th scope="col" style="text-align:left">Ve el anuncio</th><th scope="col" style="text-align:left">Visita el sitio</th><th scope="col" style="text-align:left">Se registra</th><th scope="col" style="text-align:left">Primer depósito</th><th scope="col" style="text-align:left">Vuelve a depositar</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Qué hace el usuario</th><td style="text-align:left">Ve una recompensa concreta en Facebook o Instagram</td><td style="text-align:left">Entra a la landing de la oferta</td><td style="text-align:left">Crea su cuenta y valida sus datos</td><td style="text-align:left">Recarga desde $5 con el bono de bienvenida</td><td style="text-align:left">Juega y recarga de forma recurrente y responsable</td></tr>
-        <tr><th scope="row">Campaña de Meta</th><td style="text-align:left">Captación y adquisición a depósito</td><td style="text-align:left">Captación; remarketing si no se registra</td><td style="text-align:left">Captación</td><td style="text-align:left">Adquisición a depósito; remarketing a registrados</td><td style="text-align:left">Sin pauta de adquisición: se excluye</td></tr>
-        <tr><th scope="row">Público</th><td style="text-align:left">Advantage+ con exclusiones; similares de depositantes</td><td style="text-align:left">Visitantes de 30 días</td><td style="text-align:left">Registrados de 3 y 30 días</td><td style="text-align:left">Registrados sin depósito</td><td style="text-align:left">Depositantes: excluidos y semilla de similares</td></tr>
-        <tr><th scope="row">Evento que se mide</th><td style="text-align:left">Impresión y clic</td><td style="text-align:left">PageView</td><td style="text-align:left">CompleteRegistration</td><td style="text-align:left">FTD con valor y moneda</td><td style="text-align:left">Purchase con valor</td></tr>
-        <tr><th scope="row">Cómo llega a Meta</th><td style="text-align:left">Meta lo mide solo</td><td style="text-align:left">Píxel</td><td style="text-align:left">Píxel y capa de datos</td><td style="text-align:left">Capa de datos y API de conversiones</td><td style="text-align:left">Capa de datos y API de conversiones</td></tr>
-        <tr><th scope="row">KPI</th><td style="text-align:left">Costo por mil, clics por impresión</td><td style="text-align:left">Clics que llegan al sitio</td><td style="text-align:left">Costo por registro</td><td style="text-align:left">Costo por primer depósito</td><td style="text-align:left">Valor por depositante</td></tr>
-        <tr><th scope="row">Astrobet, CRM y producto</th><td style="text-align:left">-</td><td style="text-align:left">Landing rápida y coherente con el anuncio</td><td style="text-align:left">Bienvenida y verificación ágil</td><td style="text-align:left">Confirma el depósito y dispara el evento</td><td style="text-align:left">Retención responsable; listas de depositantes y autoexcluidos para Meta</td></tr>
-      </tbody>
-    </table>
-  </div>
-  </details>
-  <div class="panel panel-hi" style="margin-top:var(--s-5)"><h3>Rol del CRM: devolverle a Meta quién depositó y cuánto</h3><p>Con el depósito medido, Meta recibe quién depositó y cuánto. Con eso optimiza las pujas, arma el remarketing a quien se registró y no depositó, excluye a quien ya es cliente y encuentra personas parecidas a los mejores depositantes.</p></div>
-</section>
-
-<section class="band wrap" id="creatividad">
-  <hr class="divider">
-  <div class="head">
-    <h2>Creatividad: qué pieza va en cada campaña</h2>
-    <p class="lede">Resumen del <a href="informe-creativo-astrobet-2026.html">informe creativo de enero a octubre</a>. El índice compara el costo por registro de cada pieza con el resto de la cuenta en sus mismos meses: menos de 100 es más barato.</p>
-  </div>
-  <div class="works">
-    <article class="work">
-      <figure><img src="assets/creatividad/p01.jpg" alt="Anuncio RETO: 100 giros diarios con dioses de tragamonedas ilustrados" loading="lazy"></figure>
-      <div class="work-body">
-        <p class="work-kind">Para captación, recompensa recurrente</p>
+<section class="ad-sec ad-sec--papel" id="creatividad" aria-labelledby="t-creatividad">
+  <div class="ad-wrap">
+    <header class="ad-sec-cab"><h2 id="t-creatividad">Creatividad: qué pieza va en cada campaña</h2><p>Resumen del <a href="informe-creativo-astrobet-2026.html">informe creativo de enero a octubre</a>. El índice compara el costo por registro de cada pieza con el resto de la cuenta en sus mismos meses: menos de 100 es más barato.</p></header>
+    <div class="ad-grid" style="--col:240px">
+      <article class="ax-pieza">
+        <figure><img src="assets/creatividad/p01.jpg" alt="Anuncio RETO: 100 giros diarios con dioses de tragamonedas ilustrados" loading="lazy"></figure>
+        <p class="ax-k">Para captación, recompensa recurrente</p>
         <h3>RETO</h3>
         <p>100 giros diarios. La pieza que más escaló; se encarece desde agosto y pide una familia nueva.</p>
-        <div class="work-stats"><span>índice<b>55</b></span><span>por registro<b>USD 1,86</b></span><span>registros<b>9.964</b></span></div>
-      </div>
-    </article>
-    <article class="work">
-      <figure><img src="assets/creatividad/p06.jpg" alt="Anuncio de 100 giros diarios con un modelo frente a tragamonedas" loading="lazy"></figure>
-      <div class="work-body">
-        <p class="work-kind">Para captación, recompensa recurrente</p>
+        <div class="ax-stats"><span>índice<b>55</b></span><span>por registro<b>USD 1,86</b></span><span>registros<b>9.964</b></span></div>
+      </article>
+      <article class="ax-pieza">
+        <figure><img src="assets/creatividad/p06.jpg" alt="Anuncio de 100 giros diarios con un modelo frente a tragamonedas" loading="lazy"></figure>
+        <p class="ax-k">Para captación, recompensa recurrente</p>
         <h3>100 giros diarios, con modelo</h3>
         <p>La misma mecánica con otra ejecución tomó el relevo de RETO.</p>
-        <div class="work-stats"><span>índice<b>88</b></span><span>por registro<b>USD 1,91</b></span><span>registros<b>477</b></span></div>
-      </div>
-    </article>
-    <article class="work">
-      <figure><img src="assets/creatividad/p15.jpg" alt="Anuncio con la creadora Emmy: 30 giros gratis más 500%" loading="lazy"></figure>
-      <div class="work-body">
-        <p class="work-kind">Para depósito, bono con creadora</p>
+        <div class="ax-stats"><span>índice<b>88</b></span><span>por registro<b>USD 1,91</b></span><span>registros<b>477</b></span></div>
+      </article>
+      <article class="ax-pieza">
+        <figure><img src="assets/creatividad/p15.jpg" alt="Anuncio con la creadora Emmy: 30 giros gratis más 500%" loading="lazy"></figure>
+        <p class="ax-k">Para depósito, bono con creadora</p>
         <h3>Emmy, 30 giros más 500%</h3>
         <p>La misma oferta rindió índice 79 con la creadora dentro del diseño, 142 con un modelo genérico y 214 con deportistas.</p>
-        <div class="work-stats"><span>índice<b>79</b></span><span>por registro<b>USD 1,68</b></span><span>registros<b>173</b></span></div>
-      </div>
-    </article>
-    <article class="work">
-      <figure><img src="assets/creatividad/p02.jpg" alt="Video de la creadora Emmy con el rótulo Tu primer depósito desde $5" loading="lazy"></figure>
-      <div class="work-body">
-        <p class="work-kind">Para remarketing, primer depósito</p>
+        <div class="ax-stats"><span>índice<b>79</b></span><span>por registro<b>USD 1,68</b></span><span>registros<b>173</b></span></div>
+      </article>
+      <article class="ax-pieza">
+        <figure><img src="assets/creatividad/p02.jpg" alt="Video de la creadora Emmy con el rótulo Tu primer depósito desde $5" loading="lazy"></figure>
+        <p class="ax-k">Para remarketing, primer depósito</p>
         <h3>Emmy, primer depósito desde $5</h3>
         <p>Habla directo del primer depósito: el mensaje natural para quien ya se registró.</p>
-        <div class="work-stats"><span>índice<b>110</b></span><span>por registro<b>USD 5,76</b></span><span>registros<b>444</b></span></div>
-      </div>
-    </article>
-  </div>
-  <div class="duo" style="margin-top:var(--s-5)">
-    <div class="panel"><h3>Una sola oferta, con la cifra grande</h3><p>Las piezas que ganan ponen la cifra en media pieza y no suman bono, sorteo y partido en un mismo arte.</p></div>
-    <div class="panel"><h3>Video: cerrar con la oferta en pantalla</h3><p>El video consigue cinco veces más clics, pero registra 1,7 de cada 100 contra 13,4 de la imagen. Que termine con la oferta fija en pantalla.</p></div>
-  </div>
-  <div class="duo" style="margin-top:var(--s-5)">
-    <div class="panel"><h3>Sorteos: solo como extra de un premio seguro</h3><p>Un premio incierto convence menos que uno seguro. Recarga, recibe tus giros y además participa.</p></div>
-    <div class="panel"><h3>Piezas distintas para depósito y remarketing</h3><p>La captación vende la recompensa diaria; el depósito y el remarketing venden el bono de primera recarga, mejor con una creadora conocida dentro de la pieza.</p></div>
+        <div class="ax-stats"><span>índice<b>110</b></span><span>por registro<b>USD 5,76</b></span><span>registros<b>444</b></span></div>
+      </article>
+    </div>
+    <div class="ad-grid xp-bloque" style="--col:420px">
+      <div class="xp-panel"><h3>Una sola oferta, con la cifra grande</h3><p>Las piezas que ganan ponen la cifra en media pieza y no suman bono, sorteo y partido en un mismo arte.</p></div>
+      <div class="xp-panel"><h3>Video: cerrar con la oferta en pantalla</h3><p>El video consigue cinco veces más clics, pero registra 1,7 de cada 100 contra 13,4 de la imagen. Que termine con la oferta fija en pantalla.</p></div>
+      <div class="xp-panel"><h3>Sorteos: solo como extra de un premio seguro</h3><p>Un premio incierto convence menos que uno seguro. Recarga, recibe tus giros y además participa.</p></div>
+      <div class="xp-panel"><h3>Piezas distintas para depósito y remarketing</h3><p>La captación vende la recompensa diaria; el depósito y el remarketing venden el bono de primera recarga, mejor con una creadora conocida dentro de la pieza.</p></div>
+    </div>
   </div>
 </section>
 
-<section class="band wrap" id="concepto">
-  <hr class="divider">
-  <div class="head">
-    <h2>Concepto creativo en Meta: el fútbol desde el barrio</h2>
-    <p class="lede">El camino creativo propone que Astrobet deje de hablar sobre fútbol y pase a ser parte de las historias del fútbol ecuatoriano, desde los barrios y las regiones. En Meta eso se baja a una campaña de contenido, a segmentación por territorio y a activaciones que se miden con código. Estas tácticas no reemplazan a la captación: la complementan.</p>
+<section class="ad-sec" id="concepto" aria-labelledby="t-concepto">
+  <div class="ad-wrap">
+    <header class="ad-sec-cab"><h2 id="t-concepto">Concepto creativo en Meta: el fútbol desde el barrio</h2><p>El camino creativo propone que Astrobet deje de hablar sobre fútbol y pase a ser parte de las historias del fútbol ecuatoriano, desde los barrios y las regiones. En Meta eso se baja a una campaña de contenido, a segmentación por territorio y a activaciones que se miden con código. Estas tácticas no reemplazan a la captación: la complementan.</p></header>
+    <div class="xp-sub" style="margin-block-start:0"><h3>Cuatro pilares, cuatro tácticas</h3></div>
+    <div class="ad-tabla xp-tabla">
+      <table>
+        <caption>Cuatro pilares del concepto creativo y su táctica en Meta</caption>
+        <thead><tr><th scope="col">Pilar</th><th scope="col">Táctica en Meta</th><th scope="col">Campaña</th><th scope="col">KPI</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Apropiación del territorio</th><td>Anuncios por región con piezas en sus códigos: equipos, canchas y lenguaje de cada zona</td><td>Captación y Contenido</td><td>Costo por registro por región</td></tr>
+          <tr><th scope="row">Storytelling con propósito</th><td>Series de historias de clubes, jugadores y familias del fútbol local, en Reels y Stories</td><td>Contenido: fútbol desde el barrio</td><td>Costo por ThruPlay y vistas al 50%</td></tr>
+          <tr><th scope="row">Cercanía comunitaria</th><td>Cobertura de torneos barriales con camisetas Astrobet, contada por los propios equipos</td><td>Contenido y remarketing liviano</td><td>Interacción y público de video por torneo</td></tr>
+          <tr><th scope="row">Activación y adquisición</th><td>QR y código propio en cada activación; recarga en el punto cercano como primer depósito</td><td>Captación, depósito y remarketing</td><td>Registros y primeros depósitos por código</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="xp-sub"><h3>Series de contenido para Reels y Stories</h3><p>Historias con continuidad, no posts sueltos. Cada serie crea un público de video que después usan las campañas de conversión.</p></div>
+    <div class="ad-grid" style="--col:300px">
+      <div class="xp-panel xp-panel--hi"><h3>De la cancha del barrio</h3><p>Clubes y jugadores de ligas barriales: el entrenamiento, la familia y el partido del domingo.</p><p><b>Formato:</b> Reel de 45 a 60 s y tres cortes de 15 s. <b>Frecuencia:</b> un episodio por semana.</p><p><b>Alimenta:</b> quien ve el 50% entra a la captación como sugerencia.</p></div>
+      <div class="xp-panel"><h3>Antes de ser figura</h3><p>Trayectorias de referentes ecuatorianos desde sus orígenes, como Piero Hincapié o la cantera de Independiente del Valle.</p><p><b>Formato:</b> Reel de 60 s con material licenciado. <b>Frecuencia:</b> un episodio al mes.</p><p><b>Alimenta:</b> alcance y reconocimiento de marca.</p></div>
+      <div class="xp-panel"><h3>El torneo de diciembre</h3><p>Torneos barriales con camisetas Astrobet: la previa, los partidos y la final, contados por los equipos.</p><p><b>Formato:</b> Stories diarias y un Reel semanal. <b>Frecuencia:</b> diaria durante el torneo.</p><p><b>Alimenta:</b> un público por zona del torneo para el remarketing.</p></div>
+    </div>
+    <p class="xp-pie"><b>Reglas de las series:</b> no llevan oferta ni llamado a apostar; cierran con la marca y «juega con responsabilidad, +18»; los protagonistas son mayores de edad; los derechos de imagen de jugadores y clubes se firman antes de pautar. Las series van separadas de las piezas de conversión: en el informe creativo, la misma oferta rindió índice 79 con una creadora y 214 con deportistas.</p>
   </div>
-  <h3 style="margin-top:var(--s-6)">Cuatro pilares, cuatro tácticas</h3>
-  <div class="table-scroll" style="margin-top:var(--s-4)">
-    <table>
-      <thead><tr><th scope="col" style="text-align:left">Pilar</th><th scope="col" style="text-align:left">Táctica en Meta</th><th scope="col" style="text-align:left">Campaña</th><th scope="col" style="text-align:left">KPI</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Apropiación del territorio</th><td style="text-align:left">Anuncios por región con piezas en sus códigos: equipos, canchas y lenguaje de cada zona</td><td style="text-align:left">Captación y Contenido</td><td style="text-align:left">Costo por registro por región</td></tr>
-        <tr><th scope="row">Storytelling con propósito</th><td style="text-align:left">Series de historias de clubes, jugadores y familias del fútbol local, en Reels y Stories</td><td style="text-align:left">Contenido: fútbol desde el barrio</td><td style="text-align:left">Costo por ThruPlay y vistas al 50%</td></tr>
-        <tr><th scope="row">Cercanía comunitaria</th><td style="text-align:left">Cobertura de torneos barriales con camisetas Astrobet, contada por los propios equipos</td><td style="text-align:left">Contenido y remarketing liviano</td><td style="text-align:left">Interacción y público de video por torneo</td></tr>
-        <tr><th scope="row">Activación y adquisición</th><td style="text-align:left">QR y código propio en cada activación; recarga en el punto cercano como primer depósito</td><td style="text-align:left">Captación, depósito y remarketing</td><td style="text-align:left">Registros y primeros depósitos por código</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <h3 style="margin-top:var(--s-6)">Series de contenido para Reels y Stories</h3>
-  <p class="note">Historias con continuidad, no posts sueltos. Cada serie crea un público de video que después usan las campañas de conversión.</p>
-  <div class="duo" style="margin-top:var(--s-4)">
-    <div class="panel panel-hi"><h3>De la cancha del barrio</h3><p>Clubes y jugadores de ligas barriales: el entrenamiento, la familia y el partido del domingo.</p><p><b>Formato:</b> Reel de 45 a 60 s y tres cortes de 15 s. <b>Frecuencia:</b> un episodio por semana.</p><p><b>Alimenta:</b> quien ve el 50% entra a la captación como sugerencia.</p></div>
-    <div class="panel"><h3>Antes de ser figura</h3><p>Trayectorias de referentes ecuatorianos desde sus orígenes, como Piero Hincapié o la cantera de Independiente del Valle.</p><p><b>Formato:</b> Reel de 60 s con material licenciado. <b>Frecuencia:</b> un episodio al mes.</p><p><b>Alimenta:</b> alcance y reconocimiento de marca.</p></div>
-    <div class="panel"><h3>El torneo de diciembre</h3><p>Torneos barriales con camisetas Astrobet: la previa, los partidos y la final, contados por los equipos.</p><p><b>Formato:</b> Stories diarias y un Reel semanal. <b>Frecuencia:</b> diaria durante el torneo.</p><p><b>Alimenta:</b> un público por zona del torneo para el remarketing.</p></div>
-  </div>
-  <p class="note" style="margin-top:var(--s-4)"><b>Reglas de las series:</b> no llevan oferta ni llamado a apostar; cierran con la marca y «juega con responsabilidad, +18»; los protagonistas son mayores de edad; los derechos de imagen de jugadores y clubes se firman antes de pautar. Las series van separadas de las piezas de conversión: en el informe creativo, la misma oferta rindió índice 79 con una creadora y 214 con deportistas.</p>
-  <h3 style="margin-top:var(--s-6)">Territorio: por región y por punto de recarga</h3>
-  <p class="note">La presencia comercial se vuelve segmentación. Hoy la cuenta pauta a todo Ecuador con las mismas piezas.</p>
-  <div class="duo" style="margin-top:var(--s-4)">
-    <div class="panel"><h3>Cada región con su pieza</h3><p>Anuncios por zona, Costa, Sierra y Amazonía, con equipos, canchas y lenguaje locales. Se lee el costo por registro de cada zona y el presupuesto sigue a la que rinde.</p></div>
-    <div class="panel panel-hi"><h3>Radio alrededor de los puntos de recarga</h3><p>Anuncios de primer depósito a 1 a 5 km de los puntos: «recarga en la tienda de tu barrio desde $5». Une el territorio con el depósito, el paso que hoy falta.</p></div>
-    <div class="panel"><h3>Lectura por zona</h3><p>Costo por registro y por primer depósito por provincia, comparando zonas con activación y sin activación en las mismas semanas.</p></div>
-  </div>
-  <p class="note" style="margin-top:var(--s-4)">«La red de recargas y pagos más grande de Ecuador» es un dato del brief: se valida antes de usarlo como afirmación en un anuncio.</p>
-  <h3 style="margin-top:var(--s-6)">Activaciones de calle que se miden en Meta</h3>
-  <p class="note">Cada activación lleva un QR y un código propio: su registro y su primer depósito se leen igual que una campaña.</p>
-  <ol class="orders">
-    <li><div><h3>Activación o torneo</h3></div><div><p>Camisetas en torneos barriales, brigadas y puntos de recarga.</p></div></li>
-    <li><div><h3>QR con UTM y código</h3></div><div><p>Un código por activación, zona y fecha, y la UTM con el mismo nombre.</p></div></li>
-    <li><div><h3>Registro con el código</h3></div><div><p>El CRM guarda el código de origen de cada registro.</p></div></li>
-    <li><div><h3>Primer depósito</h3></div><div><p>En línea o en el punto de recarga, ligado al mismo código.</p></div></li>
-    <li><div><h3>De vuelta a Meta</h3></div><div><p>La API de conversiones envía el registro y el primer depósito con el código, y los asistentes forman un público para el remarketing.</p></div></li>
-  </ol>
-  <div class="duo" style="margin-top:var(--s-5)">
-    <div class="panel panel-hi"><h3>Comparar contra la pauta digital</h3><p>El brief cita USD 6 por adquisición como ejemplo, no como meta. La comparación real es el costo por primer depósito de la activación (producción y premios entre los primeros depósitos con su código) frente al de la campaña de depósito.</p></div>
-    <div class="panel"><h3>Revisión legal antes de lanzar</h3><p>El combo futbolero o cualquier premio condicionado al registro o al depósito pasa por cumplimiento: regulación de Ecuador, protección de menores y juego responsable.</p></div>
-  </div>
-  <h3 style="margin-top:var(--s-6)">Calendario del piloto, de noviembre a enero</h3>
-  <p class="note">Corre en paralelo al plan de medios. Lo que no se pueda medir con código o con el píxel no se escala.</p>
-  <ol class="orders">
-    <li><div><h3>Noviembre: medir y producir</h3></div><div><p>Medición del primer depósito en las semanas 1 y 2. Primer episodio de cada serie, anuncios por región en dos zonas piloto, y QR y códigos listos.</p></div></li>
-    <li><div><h3>Diciembre: torneos barriales</h3></div><div><p>Camisetas con QR en los torneos de diciembre y cobertura diaria en Stories. Anuncios por radio en los puntos de recarga de esas zonas.</p></div></li>
-    <li><div><h3>Enero: leer y escalar</h3></div><div><p>Costo por registro de quien vio las series frente a la captación en frío, y costo por primer depósito por zona y por código. Se escala lo que gane.</p></div></li>
-  </ol>
-  <div class="panel" style="margin-top:var(--s-5)"><h3>Por definir con Astrobet</h3><p>Regiones y barrios prioritarios; presupuesto de producción y activaciones, aparte de la pauta; alianzas con clubes, torneos y jugadores; derechos de imagen; revisión legal de patrocinios y promociones; y validación del dato de la red de recargas.</p></div>
 </section>
 
-<section class="band wrap" id="plan">
-  <hr class="divider">
-  <div class="head">
-    <h2>Plan de implementación</h2>
-    <p class="lede">La campaña de depósito no se enciende hasta que el evento de primer depósito esté validado.</p>
+<section class="ad-sec ad-sec--papel" aria-label="Territorio y activaciones">
+  <div class="ad-wrap">
+    <div class="xp-sub"><h3>Territorio: por región y por punto de recarga</h3><p>La presencia comercial se vuelve segmentación. Hoy la cuenta pauta a todo Ecuador con las mismas piezas.</p></div>
+    <div class="ad-grid" style="--col:300px">
+      <div class="xp-panel"><h3>Cada región con su pieza</h3><p>Anuncios por zona, Costa, Sierra y Amazonía, con equipos, canchas y lenguaje locales. Se lee el costo por registro de cada zona y el presupuesto sigue a la que rinde.</p></div>
+      <div class="xp-panel xp-panel--hi"><h3>Radio alrededor de los puntos de recarga</h3><p>Anuncios de primer depósito a 1 a 5 km de los puntos: «recarga en la tienda de tu barrio desde $5». Une el territorio con el depósito, el paso que hoy falta.</p></div>
+      <div class="xp-panel"><h3>Lectura por zona</h3><p>Costo por registro y por primer depósito por provincia, comparando zonas con activación y sin activación en las mismas semanas.</p></div>
+    </div>
+    <p class="xp-pie">«La red de recargas y pagos más grande de Ecuador» es un dato del brief: se valida antes de usarlo como afirmación en un anuncio.</p>
+    <div class="xp-sub"><h3>Activaciones de calle que se miden en Meta</h3><p>Cada activación lleva un QR y un código propio: su registro y su primer depósito se leen igual que una campaña.</p></div>
+    <ol class="ad-pasos">
+      <li class="ad-paso"><span class="ad-n ad-n--lg" aria-hidden="true">1</span><h3>Activación o torneo</h3><p>Camisetas en torneos barriales, brigadas y puntos de recarga.</p></li>
+      <li class="ad-paso"><span class="ad-n ad-n--lg" aria-hidden="true">2</span><h3>QR con UTM y código</h3><p>Un código por activación, zona y fecha, y la UTM con el mismo nombre.</p></li>
+      <li class="ad-paso"><span class="ad-n ad-n--lg" aria-hidden="true">3</span><h3>Registro con el código</h3><p>El CRM guarda el código de origen de cada registro.</p></li>
+      <li class="ad-paso"><span class="ad-n ad-n--lg" aria-hidden="true">4</span><h3>Primer depósito</h3><p>En línea o en el punto de recarga, ligado al mismo código.</p></li>
+      <li class="ad-paso"><span class="ad-n ad-n--lg" aria-hidden="true">5</span><h3>De vuelta a Meta</h3><p>La API de conversiones envía el registro y el primer depósito con el código, y los asistentes forman un público para el remarketing.</p></li>
+    </ol>
+    <div class="ad-grid xp-bloque" style="--col:420px">
+      <div class="xp-panel xp-panel--hi"><h3>Comparar contra la pauta digital</h3><p>El brief cita USD 6 por adquisición como ejemplo, no como meta. La comparación real es el costo por primer depósito de la activación (producción y premios entre los primeros depósitos con su código) frente al de la campaña de depósito.</p></div>
+      <div class="xp-panel"><h3>Revisión legal antes de lanzar</h3><p>El combo futbolero o cualquier premio condicionado al registro o al depósito pasa por cumplimiento: regulación de Ecuador, protección de menores y juego responsable.</p></div>
+    </div>
   </div>
-  <ol class="orders">
-    <li><div><h3>Medición, semanas 1 y 2</h3></div><div><p>El equipo de desarrollo de Astrobet implementa el primer depósito y cada depósito con valor. Se deja de duplicar el depósito y se corrigen los tres puntos de Google Analytics.</p></div></li>
-    <li><div><h3>Públicos y exclusiones, semanas 2 y 3</h3></div><div><p>Se crean los públicos del sitio, las listas del CRM y los similares. Captación excluye registrados, depositantes y autoexcluidos, y se consolidan sus conjuntos.</p></div></li>
-    <li><div><h3>Depósito y remarketing, semanas 3 y 4</h3></div><div><p>Se enciende la adquisición a depósito con el evento validado y se rehace el remarketing con los segmentos, Advantage+ apagado y un UTM propio.</p></div></li>
-    <li><div><h3>Lectura y ajuste, desde el segundo mes</h3></div><div><p>Con cuatro semanas de datos limpios se fija la meta de costo por primer depósito y se revisa el reparto, moviendo como máximo un 15% por mes.</p></div></li>
-    <li><div><h3>Piloto creativo, de noviembre a enero</h3></div><div><p>Series, anuncios por región y activaciones con código, en paralelo y con la medición del primer depósito ya funcionando. El detalle está en la sección de concepto creativo.</p></div></li>
-  </ol>
+</section>
+
+<section class="ad-sec" aria-label="Calendario del piloto">
+  <div class="ad-wrap">
+    <div class="xp-sub"><h3>Calendario del piloto, de noviembre a enero</h3><p>Corre en paralelo al plan de medios. Lo que no se pueda medir con código o con el píxel no se escala.</p></div>
+    <ol class="ad-pasos">
+      <li class="ad-paso"><span class="ad-n ad-n--lg" aria-hidden="true">1</span><h3>Noviembre: medir y producir</h3><p>Medición del primer depósito en las semanas 1 y 2. Primer episodio de cada serie, anuncios por región en dos zonas piloto, y QR y códigos listos.</p></li>
+      <li class="ad-paso"><span class="ad-n ad-n--lg" aria-hidden="true">2</span><h3>Diciembre: torneos barriales</h3><p>Camisetas con QR en los torneos de diciembre y cobertura diaria en Stories. Anuncios por radio en los puntos de recarga de esas zonas.</p></li>
+      <li class="ad-paso"><span class="ad-n ad-n--lg" aria-hidden="true">3</span><h3>Enero: leer y escalar</h3><p>Costo por registro de quien vio las series frente a la captación en frío, y costo por primer depósito por zona y por código. Se escala lo que gane.</p></li>
+    </ol>
+    <div class="xp-panel xp-bloque"><h3>Por definir con Astrobet</h3><p>Regiones y barrios prioritarios; presupuesto de producción y activaciones, aparte de la pauta; alianzas con clubes, torneos y jugadores; derechos de imagen; revisión legal de patrocinios y promociones; y validación del dato de la red de recargas.</p></div>
+  </div>
+</section>
+
+<section class="ad-sec ad-sec--oscuro" id="plan" aria-labelledby="t-plan">
+  <div class="ad-wrap">
+    <header class="ad-sec-cab"><h2 id="t-plan">Plan de implementación</h2><p>La campaña de depósito no se enciende hasta que el evento de primer depósito esté validado.</p></header>
+    <ol class="ad-pasos">
+      <li class="ad-paso"><span class="ad-n ad-n--lg" aria-hidden="true">1</span><h3>Medición, semanas 1 y 2</h3><p>El equipo de desarrollo de Astrobet implementa el primer depósito y cada depósito con valor. Se deja de duplicar el depósito y se corrigen los tres puntos de Google Analytics.</p></li>
+      <li class="ad-paso"><span class="ad-n ad-n--lg" aria-hidden="true">2</span><h3>Públicos y exclusiones, semanas 2 y 3</h3><p>Se crean los públicos del sitio, las listas del CRM y los similares. Captación excluye registrados, depositantes y autoexcluidos, y se consolidan sus conjuntos.</p></li>
+      <li class="ad-paso"><span class="ad-n ad-n--lg" aria-hidden="true">3</span><h3>Depósito y remarketing, semanas 3 y 4</h3><p>Se enciende la adquisición a depósito con el evento validado y se rehace el remarketing con los segmentos, Advantage+ apagado y un UTM propio.</p></li>
+      <li class="ad-paso"><span class="ad-n ad-n--lg" aria-hidden="true">4</span><h3>Lectura y ajuste, desde el segundo mes</h3><p>Con cuatro semanas de datos limpios se fija la meta de costo por primer depósito y se revisa el reparto, moviendo como máximo un 15% por mes.</p></li>
+      <li class="ad-paso"><span class="ad-n ad-n--lg" aria-hidden="true">5</span><h3>Piloto creativo, de noviembre a enero</h3><p>Series, anuncios por región y activaciones con código, en paralelo y con la medición del primer depósito ya funcionando. El detalle está en la sección de concepto creativo.</p></li>
+    </ol>
+  </div>
 </section>
 
 </main>
 
-<section class="colophon wrap">
-  <dl>
-    <dt>Cuenta</dt><dd>Astrobet Ecuador, Meta Ads</dd>
-    <dt>Período</dt><dd>1 de enero a 11 de octubre de 2026. Estructura y eventos del píxel leídos el 12 de octubre de 2026</dd>
-    <dt>Registro</dt><dd>Registro completo del píxel de Meta (complete_registration), por fecha de conversión</dd>
-    <dt>Costo por registro</dt><dd>Inversión de toda la cuenta dividida entre registros; por eso difiere un poco del costo de las campañas de captación del informe creativo</dd>
-    <dt>Depositantes</dt><dd>Usuarios con depósito cuyo primer contacto fue Meta, según Google Analytics, del análisis de enero a septiembre</dd>
-    <dt>Moneda</dt><dd>USD a 3.400 COP por dólar, la misma tasa del informe creativo. El análisis de Meta de enero a septiembre usó 4.000, así que sus dólares no se comparan directo con estos</dd>
-    <dt>Reparto propuesto</dt><dd>Punto de partida sobre la inversión de los últimos 30 días; se ajusta con los primeros datos de depósito</dd>
-    <dt>Concepto creativo</dt><dd>Camino creativo de Astrobet Ecuador, octubre de 2026. Los USD 6 por adquisición son un ejemplo del brief, no un KPI, y el dato de la red de recargas está por validar</dd>
-  </dl>
+<section class="ad-sec" aria-label="Fuentes y definiciones">
+  <div class="ad-wrap">
+    <dl class="ad-ficha xp-ficha-ancha">
+      <div><dt>Cuenta</dt><dd>Astrobet Ecuador, Meta Ads</dd></div>
+      <div><dt>Período</dt><dd>1 de enero a 11 de octubre de 2026. Estructura y eventos del píxel leídos el 12 de octubre de 2026</dd></div>
+      <div><dt>Registro</dt><dd>Registro completo del píxel de Meta (complete_registration), por fecha de conversión</dd></div>
+      <div><dt>Costo por registro</dt><dd>Inversión de toda la cuenta dividida entre registros; por eso difiere un poco del costo de las campañas de captación del informe creativo</dd></div>
+      <div><dt>Depositantes</dt><dd>Usuarios con depósito cuyo primer contacto fue Meta, según Google Analytics, del análisis de enero a septiembre</dd></div>
+      <div><dt>Moneda</dt><dd>USD a 3.400 COP por dólar, la misma tasa del informe creativo. El análisis de Meta de enero a septiembre usó 4.000, así que sus dólares no se comparan directo con estos</dd></div>
+      <div><dt>Reparto propuesto</dt><dd>Punto de partida sobre la inversión de los últimos 30 días; se ajusta con los primeros datos de depósito</dd></div>
+      <div><dt>Concepto creativo</dt><dd>Camino creativo de Astrobet Ecuador, octubre de 2026. Los USD 6 por adquisición son un ejemplo del brief, no un KPI, y el dato de la red de recargas está por validar</dd></div>
+    </dl>
+  </div>
 </section>
 
-<footer class="footer">
-  <span>Astrobet Ecuador, estrategia Meta hacia el depósito</span>
-  <span>Juega con responsabilidad, +18</span>
+<footer class="ad-foot">
+  <div class="ad-foot__in">
+    <span>Astrobet Ecuador, estrategia Meta hacia el depósito</span>
+    <span>Juega con responsabilidad, +18</span>
+  </div>
 </footer>
 
 </body>
